@@ -3,6 +3,15 @@
 > Puerta de entrada. Si algo no está acá, no es el trabajo de hoy.
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)
 
+## Plan propuesto (2026-12-20) — 👁 esperando OK del usuario
+
+Pedido: (1) la constelación de "Tu estrella" al tocar se va muy arriba y no se ve bien; (2) cambiar la música de fondo.
+Medido con CDP: a 390×844 el asterismo aterriza en `top: -101 px` y sólo se ven **4 de 9 estrellas**; además, con el
+teclado abierto el formulario no scrollea (contenedor de 440 px, botones tapados). Propuesta en
+[`docs/plan-ajustes-2026-12-20.md`](docs/plan-ajustes-2026-12-20.md): **C1** (rincón propio de la constelación, dentro
+de la pantalla) + **C2** (formulario a prueba de teclado) + **M1** (nueva pista, mismo archivo, sin tocar código) +
+**M2** opcional (loop sin corte). **Sin código hasta OK.**
+
 ## Plan nuevo (2026-12-20) — ✅ construido, sin push · falta publicar el servidor
 
 Decidido por el usuario: **vestimenta libre** ("vengan como quieran" + "Tiana va de azul noche", fuera la paleta),

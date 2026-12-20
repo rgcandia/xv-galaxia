@@ -26,6 +26,7 @@
 | **¿Qué queda pendiente?** | [`../TASK.md`](../TASK.md) | backlog abierto e ideas anotadas |
 | **¿Cambió el elenco o el contenido?** | [`guia-contenido-2026-11-21.md`](guia-contenido-2026-11-21.md) | el rumbo del rediseño y sus tramos |
 | **¿Qué se pidió el 2026-12-20?** | [`plan-cambios-2026-12-20.md`](plan-cambios-2026-12-20.md) | **el plan abierto**: vestimenta libre, lugar real, música de fondo, cápsula del tiempo, canción de invitados y confirmación (tramos `D1`–`Q4`) |
+| **¿Qué ajustes se pidieron al final (constelación + música)?** | [`plan-ajustes-2026-12-20.md`](plan-ajustes-2026-12-20.md) | 👁 **propuesta**: la constelación que se va arriba + formulario con teclado + opciones de música de fondo (tramos `C1`, `C2`, `M1`, `M2`) |
 
 ---
 
