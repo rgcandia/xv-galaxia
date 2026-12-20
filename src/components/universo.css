@@ -201,6 +201,94 @@
   color: var(--c-white);
 }
 
+/* --- La banda sonora (B1) ------------------------------------------------ */
+.campo.canciones {
+  margin-top: 22px;
+}
+
+.buscando {
+  margin-top: 16px;
+  opacity: 0.7;
+}
+
+.temas {
+  max-width: 420px;
+  margin: 22px auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.tema {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.08);
+}
+
+.tema-datos {
+  flex: 1;
+  min-width: 0;
+}
+
+.tema-nombre {
+  margin: 0;
+  overflow: hidden;
+  color: var(--c-white);
+  font-size: 0.95rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tema-artista {
+  margin: 2px 0 0;
+  overflow: hidden;
+  color: rgba(226, 232, 240, 0.55);
+  font-size: 0.72rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tema-acciones {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.escuchar {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--glass-brd);
+  border-radius: 50%;
+  background: rgba(11, 19, 43, 0.5);
+  color: var(--c-cyan);
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+
+.elegir {
+  padding: 6px 2px;
+  border: 0;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.42);
+  background: none;
+  color: var(--c-cyan);
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.elegir:disabled {
+  opacity: 0.5;
+}
+
+.musica-eco .vestimenta {
+  margin-bottom: 8px;
+}
+
 /* --- Tu estrella (E1) ---------------------------------------------------- */
 .estrella-form {
   margin-top: 4px;

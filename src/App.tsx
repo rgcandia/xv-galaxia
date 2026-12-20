@@ -394,6 +394,14 @@ export default function App() {
             setVolverDe(vista)
             setVista('mapa')
           }}
+          /* B1 · Mientras suena un adelanto de 30 s, la música de fondo se
+             calla; al terminar, vuelve si estaba encendida. */
+          alPrevio={(activo) => {
+            const m = musicaRef.current
+            if (!m) return
+            if (activo) m.pausar()
+            else if (sonando) m.reanudar()
+          }}
         />
       ))}
 

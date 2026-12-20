@@ -409,6 +409,22 @@ export default function Mapa({
           {cielo && cielo.estrellas > 0 ? ` · ${cielo.estrellas}` : ''}
         </span>
       </button>
+
+      {/* ☄️ El cometa — la banda sonora (B1). */}
+      <button
+        type="button"
+        data-vista="musica"
+        className={`cuerpo cometa ${
+          saliendo === 'musica' || llegando === 'musica' ? 'is-elegido' : ''
+        } ${enCasa === 'musica' ? 'en-casa' : ''}`}
+        onClick={(e) => viajar('musica', e.currentTarget)}
+      >
+        <span className="astro" aria-hidden="true" />
+        <span className="astro-nombre">
+          {p.musica.nav}
+          {cielo && cielo.temas > 0 ? ` · ${cielo.temas}` : ''}
+        </span>
+      </button>
     </section>
   )
 }

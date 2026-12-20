@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react'
 import { evento } from '../evento'
 import Confirmacion from './Confirmacion'
+import Musica from './Musica'
 import './universo.css'
 
-export type Vista = 'mapa' | 'cuando' | 'vestimenta' | 'regalos' | 'confirmar'
+export type Vista = 'mapa' | 'cuando' | 'vestimenta' | 'regalos' | 'confirmar' | 'musica'
 
 /* S8-b · El cuerpo que vuela y el cuerpo que queda de fondo son EL MISMO:
    mismo `.astro`, mismas capas, mismo terminador. Si el del rincón fuera una
@@ -16,6 +17,7 @@ const CUERPO: Record<Vista, string> = {
   vestimenta: 'jupiter',
   regalos: 'saturno',
   confirmar: 'constelacion',
+  musica: 'cometa',
 }
 
 function Titulo({ eyebrow, children }: { eyebrow: string; children: React.ReactNode }) {
@@ -31,7 +33,15 @@ function Titulo({ eyebrow, children }: { eyebrow: string; children: React.ReactN
  * Etapa 3 · Una sección por pantalla (sin scroll vertical).
  * Se entra desde el mapa de planetas y se vuelve con el botón de arriba.
  */
-export default function Universo({ vista, onVolver }: { vista: Vista; onVolver: () => void }) {
+export default function Universo({
+  vista,
+  onVolver,
+  alPrevio,
+}: {
+  vista: Vista
+  onVolver: () => void
+  alPrevio?: (sonandoPrevio: boolean) => void
+}) {
   const [copiado, setCopiado] = useState(false)
   const [saliendo, setSaliendo] = useState(false)
   const saliendoRef = useRef(false)
@@ -61,7 +71,7 @@ export default function Universo({ vista, onVolver }: { vista: Vista; onVolver: 
     window.setTimeout(onVolver, 380)
   }
 
-  const { nucleo, orbita, senal, estrella } = evento.secciones
+  const { nucleo, orbita, senal, estrella, musica } = evento.secciones
 
   async function copiarAlias() {
     try {
@@ -144,6 +154,13 @@ export default function Universo({ vista, onVolver }: { vista: Vista; onVolver: 
               <p className="vestimenta">{orbita.estilo}</p>
               <p className="dato-chico">{orbita.texto}</p>
             </div>
+          </>
+        )}
+
+        {vista === 'musica' && (
+          <>
+            <Titulo eyebrow={musica.eyebrow}>{musica.titulo}</Titulo>
+            <Musica alPrevio={alPrevio} />
           </>
         )}
 

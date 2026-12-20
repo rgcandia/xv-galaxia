@@ -73,6 +73,16 @@ export const evento = {
       titulo: 'Un mensaje al universo',
       texto: 'Tu presencia es el regalo. Si además querés dejarme algo:',
     },
+    /** B1 · La banda sonora: cada invitado busca y propone un tema para el DJ
+        (pedido del usuario, 2026-12-20). La búsqueda usa iTunes Search: gratis,
+        sin cuenta y con 30 s de escucha dentro de la propia web (§4 del plan). */
+    musica: {
+      nav: 'La banda sonora',
+      eyebrow: 'Banda sonora',
+      titulo: '¿Qué tema pasaría el DJ?',
+      texto: 'Buscá la canción, escuchá un pedacito y elegila. Una por persona.',
+      gracias: 'ya viaja para el DJ.',
+    },
     /** E1 · Confirmación de asistencia (pedido del usuario, 2026-12-20).
         Se pide nombre y apellido, y sólo "¿venís? sí/no". Sin teléfono ni mail. */
     estrella: {

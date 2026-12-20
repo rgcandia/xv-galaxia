@@ -68,6 +68,29 @@ export async function enviarTema(datos: {
 
 /* ── Memoria del invitado en su propio dispositivo ─────────────────────────── */
 const CLAVE_RSVP = 'xv-galaxia:rsvp'
+const CLAVE_TEMA = 'xv-galaxia:tema'
+
+export type TemaElegido = { tema: string; artista: string }
+
+export function leerTemaElegido(): TemaElegido | null {
+  try {
+    const crudo = localStorage.getItem(CLAVE_TEMA)
+    if (!crudo) return null
+    const t = JSON.parse(crudo) as Partial<TemaElegido>
+    if (!t || typeof t.tema !== 'string' || typeof t.artista !== 'string') return null
+    return { tema: t.tema, artista: t.artista }
+  } catch {
+    return null
+  }
+}
+
+export function guardarTemaElegido(t: TemaElegido) {
+  try {
+    localStorage.setItem(CLAVE_TEMA, JSON.stringify(t))
+  } catch {
+    /* sin storage: el tema igual salió al servidor */
+  }
+}
 
 export function leerConfirmacion(): Confirmacion | null {
   try {

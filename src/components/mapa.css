@@ -166,6 +166,15 @@
   border-radius: 50%;
 }
 
+/* Los halos y los terminadores son pseudo-elementos decorativos: no tienen que
+   robarle el toque a otro cuerpo (el halo de la Luna, `inset: -30%`, tapaba al
+   cometa y el toque abría "La cita" en vez de la música). */
+.astro::before,
+.astro::after,
+.superficie::before {
+  pointer-events: none;
+}
+
 .astro-nombre {
   font-size: 0.62rem;
   letter-spacing: 0.2em;
@@ -457,6 +466,46 @@
   }
 }
 
+/* ☄️ COMETA — "La banda sonora" (B1). Cabeza de luz + cola difusa: 0 KB. */
+.cometa {
+  top: 25%;
+  left: 5%;
+}
+
+.cometa .astro {
+  width: clamp(54px, 16vw, 68px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 64% 62%,
+    #fff 0 16%,
+    rgba(196, 232, 255, 0.9) 30%,
+    rgba(120, 180, 255, 0.35) 52%,
+    transparent 72%
+  );
+  box-shadow: 0 0 26px -4px rgba(150, 205, 255, 0.65);
+}
+
+.cometa .astro::before {
+  content: '';
+  position: absolute;
+  right: 70%;
+  top: 42%;
+  width: 260%;
+  height: 18%;
+  transform: translateY(-50%) rotate(-18deg);
+  transform-origin: 100% 50%;
+  border-radius: 999px;
+  background: linear-gradient(
+    to left,
+    rgba(206, 232, 255, 0.85),
+    rgba(130, 175, 255, 0.35) 40%,
+    transparent 85%
+  );
+  filter: blur(5px);
+  pointer-events: none;
+}
+
 @keyframes pulso {
   0%,
   100% {
@@ -694,6 +743,12 @@
     entrar 0.75s ease 0.54s backwards;
 }
 
+.cuerpo.cometa {
+  animation:
+    flotar 13s ease-in-out -3s infinite alternate,
+    entrar 0.75s ease 0.66s backwards;
+}
+
 .cuerpo.constelacion {
   animation:
     flotar 12s ease-in-out -1.5s infinite alternate,
@@ -879,6 +934,11 @@
     left: calc(50% + 45px);
   }
 
+  .cometa {
+    top: 23%;
+    left: calc(50% - 205px);
+  }
+
   .constelacion {
     right: auto;
     left: calc(50% - 205px);
@@ -942,6 +1002,10 @@
 
   .cuerpo.saturno {
     animation: flotar 19s ease-in-out -6s infinite alternate;
+  }
+
+  .cuerpo.cometa {
+    animation: flotar 23s ease-in-out infinite alternate;
   }
 
   .cuerpo.constelacion {
