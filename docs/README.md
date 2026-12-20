@@ -27,7 +27,8 @@
 | **¿Cambió el elenco o el contenido?** | [`guia-contenido-2026-11-21.md`](guia-contenido-2026-11-21.md) | el rumbo del rediseño y sus tramos |
 | **¿Qué se pidió el 2026-12-20?** | [`plan-cambios-2026-12-20.md`](plan-cambios-2026-12-20.md) | **el plan abierto**: vestimenta libre, lugar real, música de fondo, cápsula del tiempo, canción de invitados y confirmación (tramos `D1`–`Q4`) |
 | **¿Qué ajustes se pidieron al final (constelación + música)?** | [`plan-ajustes-2026-12-20.md`](plan-ajustes-2026-12-20.md) | ✅ **hecho y publicado** (push 2026-12-20): la constelación con rincón propio (`C1`, `D-96`), el formulario a prueba de teclado (`C2`, `D-97`) y la música de fondo nueva, *Cornfield Chase* (`M1`, `D-98`); `M2` opcional |
-| **¿Y la música definitiva + el texto del DJ?** | [`plan-musica-2026-12-20.md`](plan-musica-2026-12-20.md) | 👁 **propuesta**: el tema con órgano de *Interstellar* + loop limpio (sin "ruido de radio vieja") y el texto "Elegí un tema para escuchar en el cumple" (`T1`, `M3`) |
+| **¿Y la música definitiva + el texto del DJ?** | [`plan-musica-2026-12-20.md`](plan-musica-2026-12-20.md) | ✅ **aprobado** ("ok, sisi"): el tema con órgano de *Interstellar* + loop limpio y el texto "Elegí un tema para escuchar en el cumple" (`T1`, `M3`) — en cola |
+| **¿Y las cifras públicas + la vuelta del planeta/constelación?** | [`plan-cifras-y-vuelta-2026-12-20.md`](plan-cifras-y-vuelta-2026-12-20.md) | 👁 **propuesta**: sacar los números visibles (`N1`), API pública sólo con topes (`N2`), medir y arreglar la vuelta (`V0`, `V1`) |
 
 ---
 

@@ -1,9 +1,23 @@
-# AHORA · 2026-12-20 19:10 · cierre del día
+# AHORA · 2026-12-20 19:25 · cierre del día
 
 > Puerta de entrada. Si algo no está acá, no es el trabajo de hoy.
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)
 
-## Plan nuevo (2026-12-20 19:10) — 👁 propuesta, esperando OK: la música de Interstellar + el texto del DJ
+## Plan nuevo (2026-12-20 19:25) — 👁 propuesta, esperando OK: las cifras sólo para el admin + la vuelta del planeta/constelación
+
+Pedido: (1) que **no aparezca el número** de canciones ni de invitados en ningún lado (sólo en `/admin`); (2) el
+**planeta y la constelación nueva**, al volver, "se acomodan y hacen un movimiento raro".
+Plan: [`docs/plan-cifras-y-vuelta-2026-12-20.md`](docs/plan-cifras-y-vuelta-2026-12-20.md).
+Propone: **N1** sacar los 4 números visibles (mapa, confirmación, música) · **N2** la API pública devuelve sólo
+el tope de luces (9/10) · **V0** medir la vuelta con CDP · **V1** arreglar los 3 desfases encontrados en el código
+(puntos del asterismo 3 px fijos vs caja 172 px → pop de escala; `derivar` mueve el rincón ±10 px; rincón
+duplicado en CSS y `rincon.ts`). **Sin código hasta OK.**
+
+## Plan de música + texto del DJ (2026-12-20) — ✅ aprobado (usuario: "ok, sisi") · en cola: T1 + M3
+
+Plan: [`docs/plan-musica-2026-12-20.md`](docs/plan-musica-2026-12-20.md). `T1` (texto: "Elegí un tema para
+escuchar en el cumple") y `M3` (tema con órgano de Interstellar, loop limpio, 64–96 kbps; OK para bajar las
+pistas oficiales con yt-dlp). Antes de reemplazar: 2 recortes de prueba para escuchar.
 
 Pedido: la música que quedó "sólo tiene piano, no parece la de Interstellar" y se oye "un ruido como de radio
 vieja"; y el texto "¿Qué tema pasaría el DJ?" está mal. Plan: [`docs/plan-musica-2026-12-20.md`](docs/plan-musica-2026-12-20.md).
