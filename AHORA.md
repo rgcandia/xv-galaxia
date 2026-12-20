@@ -1,9 +1,9 @@
-# AHORA · 2026-12-20 20:05 · cierre del día (último push `16796b4`→`666a04b`, 1 deploy; nuevo push de R1+M4+llave en camino)
+# AHORA · 2026-12-20 20:00 · cierre del día (último push `666a04b`→`43bc36e`, 1 deploy: R1 + M4 + llave fácil)
 
 > Puerta de entrada. Si algo no está acá, no es el trabajo de hoy.
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)
 
-> 🆕 **Redacción + música + llave de `/admin` — ✅ en `main` (2026-12-20, commits `796058b` `R1`, `8067ba8` `M4` y el de docs), aprobados por el usuario** ("hacé tu recomendación, incluso el C3; así lo veo directo en main"):
+> 🆕 **Redacción + música + llave de `/admin` — ✅ publicados (2026-12-20, push `666a04b`→`43bc36e`, 1 deploy; commits `796058b` `R1`, `8067ba8` `M4`, `43bc36e` docs), aprobados por el usuario** ("hacé tu recomendación, incluso el C3; así lo veo directo en main"):
 > - **R1** (`796058b`): `Vení como quieras` · `Qué me pongo` (título y destino del mapa) · `Recepción desde las 20:30 hs` · `Si querés hacerme un regalo` / `Tu presencia es el regalo. Si querés sumar algo más:` · `ya está en la lista.` · botón `Sumar` · el pie `Te espero para volar juntos.` pasa al eco de la confirmación **sólo si «Sí, voy»** · vestimenta **opción A** (se deja Júpiter, `D-101`).
 > - **M4** (`8067ba8`): la música de fondo es **`Day One (Interstellar Theme)` 159,4–192,4 s** —respiración, **clímax 166–182**, cola—, loop de **33,0 s**, `public/media/ambiente3.m4a` (304 789 bytes, −17,7 LUFS, pico −1,5 dBFS, 72 kbps), se borra `ambiente2.m4a`; **4 recortes de prueba** en `public/media/prueba-c1…c4.m4a` (C1 piano · C2 primer clímax · C3 clímax fuerte · C4 entrada del órgano), **temporales**: el usuario escucha y confirma el tramo (`D-100`).
 > - **Llave de `/admin` fácil** (`D-102`): ya no es el string aleatorio de 32 caracteres; es corta (palabra + año), en `servidor/datos/llave.txt` (fuera del repo). Ruta: `https://galaxia-api.alejndrogcandia.online/admin?llave=…` (local: `http://127.0.0.1:5198/admin?llave=…`); sin llave, 404.
