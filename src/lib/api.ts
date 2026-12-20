@@ -55,13 +55,38 @@ export async function leerCielo(): Promise<{ estrellas: number; temas: number }>
 }
 
 /** POST /api/musica → {ok, temas}. */
+const CLAVE_DISPOSITIVO = 'xv-galaxia:dispositivo'
+
+/** D-93 · Id aleatorio de este navegador: con él el servidor reemplaza tu tema
+    anterior en vez de sumar otro (un tema por dispositivo). */
+export function idDispositivo(): string {
+  try {
+    let id = localStorage.getItem(CLAVE_DISPOSITIVO)
+    if (!id) {
+      id =
+        typeof crypto !== 'undefined' && 'randomUUID' in crypto
+          ? crypto.randomUUID()
+          : `d-${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`
+      localStorage.setItem(CLAVE_DISPOSITIVO, id)
+    }
+    return id
+  } catch {
+    /* modo privado sin storage: el servidor se comporta como antes (suma) */
+    return ''
+  }
+}
+
 export async function enviarTema(datos: {
   tema: string
   artista: string
   url?: string
   hp?: string
 }): Promise<{ temas: number }> {
-  const r = await pedir<{ ok?: boolean; temas: number; error?: string }>('/api/musica', datos)
+  const dispositivo = idDispositivo()
+  const r = await pedir<{ ok?: boolean; temas: number; error?: string }>('/api/musica', {
+    ...datos,
+    dispositivo,
+  })
   if (!r.ok) throw new Error(r.error || 'no se pudo enviar')
   return { temas: r.temas }
 }

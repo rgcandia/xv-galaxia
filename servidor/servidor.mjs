@@ -298,13 +298,29 @@ async function postMusica(req, res) {
     return
   }
 
+  /* D-93 · Un tema por dispositivo: si viene `dispositivo`, su tema anterior se
+     saca antes de sumar el nuevo (cambiar de tema reemplaza, no acumula). */
+  const disp =
+    typeof cuerpo.dispositivo === 'string'
+      ? cuerpo.dispositivo.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64)
+      : ''
+
   const clave = normalizar(`${artista} ${tema}`)
+  if (disp) {
+    const mio = datos.temas.find((t) => t.dispositivo === disp)
+    if (mio && mio.clave !== clave) {
+      datos.temas = datos.temas.filter((t) => t !== mio)
+    }
+  }
   const existente = datos.temas.find((t) => t.clave === clave)
   const ahora = new Date().toISOString()
   if (existente) {
     existente.actualizado = ahora
+    if (disp && !existente.dispositivo) existente.dispositivo = disp
   } else {
-    datos.temas.push({ clave, tema, artista, url, fecha: ahora })
+    const fila = { clave, tema, artista, url, fecha: ahora }
+    if (disp) fila.dispositivo = disp
+    datos.temas.push(fila)
   }
   escribir(ARCHIVO_MUSICA, datos)
   json(res, 200, { ok: true, temas: datos.temas.length })

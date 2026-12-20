@@ -26,7 +26,7 @@ Después de mirarlo en el celular el usuario reportó bugs; se verificaron con C
 locales, sin push.** Decidido: la **música de fondo se queda** (`D-91`) y **V2 = opción A** (`D-94`).
 Confirmado: (1) **la sección ¿Venís? no deja escribir el nombre** — colisión de clase `.estrella` (portada.css, estrella de carga de 11 px) con el contenedor de `Confirmacion`; (2) **música de fondo resucita** tras apagarla con un adelanto sonando (closure viejo en `Musica`) y **"Saltar" no desbloquea el audio** (iOS); (3) **temas acumulables** por dispositivo; (4) la **constelación se ve como un círculo negro con puntitos**.
 Barrido de toda la invitación (360×640, 390×844, 1366×768): **sólo el formulario de confirmación está roto**; mapa, portada y las otras 4 secciones entran sin scroll.
-Tramos: ~~FIX-1~~ ✅ (confirmación visible: inputs de 300 px, eco completo, 360×640 y 390×844) → ~~FIX-2~~ ✅ → ~~FIX-3~~ ✅ → **FIX-4** 🔵 → V2.
+Tramos: ~~FIX-1~~ ✅ (confirmación visible: inputs de 300 px, eco completo, 360×640 y 390×844) → ~~FIX-2~~ ✅ → ~~FIX-3~~ ✅ → ~~FIX-4~~ ✅ → **V2** 🔵.
 
 ## Dónde estamos
 
