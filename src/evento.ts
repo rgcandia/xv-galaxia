@@ -53,11 +53,16 @@ export const evento = {
       nav: 'La cita',
       eyebrow: 'Núcleo',
       titulo: 'Cuándo y dónde',
+      // 🟡 hora y recepción: provisionales (faltan los datos reales).
       hora: '21:00 hs',
       recepcion: 'Recepción a las 20:30',
-      lugar: 'Salón Estelar',
-      direccion: 'Av. de los Constituyentes 4500, CABA',
-      maps: 'https://maps.google.com/?q=Av.+de+los+Constituyentes+4500,+CABA',
+      /* D2 · Lugar confirmado por el usuario (2026-12-20): la ficha de Google
+         Maps "La Teresa Eventos" existe con esta dirección. El link de Maps que
+         pasó el usuario tiene las coords caídas en Del Viso: cuando confirme el
+         pin, se cambia `maps` por el link exacto del lugar. */
+      lugar: 'La Teresa Eventos',
+      direccion: 'Calle 237, B1629 Pilar Centro',
+      maps: 'https://www.google.com/maps/search/?api=1&query=La+Teresa+Eventos%2C+Calle+237%2C+B1629+Pilar+Centro%2C+Buenos+Aires',
     },
     orbita: {
       nav: 'El brillo',

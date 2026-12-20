@@ -132,7 +132,7 @@ Los tres cuerpos que ya existen **quedan igual**; se suman **tres objetos nuevos
 | **E2** | El cielo (contador) | `GET /api/cielo` → total de estrellas y temas; objeto clickeable en el mapa | el total se ve vivo sin exponer datos | ✅ hecho |
 | **B1** | La banda sonora | buscador **iTunes dentro de la web** (preview 30 s, elegir tema) + `POST /api/musica` | el invitado encuentra, escucha y elige un tema sin salir del sitio | ✅ hecho (`D-87`) |
 | **V1** | El cielo de Tiana (mapa) | los 3 objetos nuevos clickeables (constelación, cometa, planeta) + contadores | cada objeto lleva a su sección y se lee bien en celular | ✅ hecho (constelación + cometa; el planeta espera las fotos) |
-| **D2** | Lugar real | `lugar`, `direccion`, `maps` de La Teresa Eventos + hora | *La cita* muestra el lugar y *Cómo llegar* abre Google Maps | ⏳ falta hora/pin |
+| **D2** | Lugar real | `lugar`, `direccion`, `maps` de La Teresa Eventos + hora | *La cita* muestra el lugar y *Cómo llegar* abre Google Maps | ✅ lugar y dirección cargados; 🟡 falta hora, recepción, fecha y pin |
 | **M0–M1** | Cápsula del tiempo | fotos → AVIF/WebP ≤80 KB sin EXIF → planeta "La memoria" | se abre la cápsula sin romper el peso | ⏸️ stand by |
 | **Q4** | QA + datos finales | celular real, 4G, ahorro, reduced-motion, dirección confirmada | link listo para mandar | ⏳ |
 

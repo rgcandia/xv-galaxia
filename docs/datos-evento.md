@@ -11,11 +11,11 @@
 | **Cómo le dicen** | _(falta)_ | ⬜ |
 | **Fecha de la fiesta** | **2 de febrero** (2027) | 🟡 provisional |
 | **Hora** | _(falta)_ | ⬜ |
-| **Lugar** | **La Teresa Eventos** | 🟡 dato del usuario (2026-12-20) |
+| **Lugar** | **La Teresa Eventos** | ✅ cargado en `evento.ts` (D2, 2026-12-20) |
 | **Dirección + Maps** | **Calle 237, B1629 Pilar Centro, Pcia. de Buenos Aires** — ficha de Google Maps "La Teresa Eventos" ✅ (link del usuario) | 🟡 falta confirmar el pin (las coords del link caen en Del Viso) |
 | **Dress code** | **Libre** — "vengan como quieran" · Tiana va de **azul noche** · sin paleta | ✅ decidido 2026-12-20 |
 | **Regalos** | **Alias / CBU** (transferencia) — falta el alias concreto | 🟡 falta el dato |
-| **RSVP** | _(falta definir: ¿pases por familia?)_ | ⬜ |
+| **RSVP** | **Nombre y apellido + ¿venís? sí/no** — servidor propio; cada confirma enciende una estrella | ✅ decidido 2026-12-20 (`D-85`, `D-86`) |
 | **Fotos de ella** | _(faltan 3-4)_ | ⬜ |
 | **Canción / frase que la identifica** | _(falta)_ | ⬜ |
 
