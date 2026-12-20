@@ -5,10 +5,11 @@
 
 ## Plan nuevo (2026-12-20) — 📋 propuesto, espera OK
 
-Pedido del usuario: **vestimenta libre** (Tiana de azul noche), **lugar: La Teresa Eventos, Calle 237,
-Pilar Centro** (⚠️ dirección **sin confirmar online**), **música de fondo** (arranca al tocar "Iniciar
-viaje" pero entra recién al terminar el video, con botón de sonido), **cápsula del tiempo** con fotos de
-Tiana de chica, **canción de invitados** y **confirmación de asistencia** ("Tu estrella").
+Pedido del usuario: **vestimenta libre** (sin paleta; Tiana de azul noche — decidido), **lugar: La Teresa
+Eventos, Calle 237, B1629 Pilar Centro** (✅ ficha de Google Maps recibida; falta confirmar pin y hora),
+**música de fondo** (entra al terminar el video, con botón de sonido), **cápsula del tiempo** (⏸️ stand by,
+faltan fotos), **canción de invitados** (A: playlist colaborativa de Spotify / B: buscador con Web API) y
+**confirmación** (solo nombre + ¿venís? Sí/No; backend a decidir: Apps Script o servidor propio).
 Detalle, tramos y preguntas abiertas: [`docs/plan-cambios-2026-12-20.md`](docs/plan-cambios-2026-12-20.md).
 
 ## Dónde estamos
