@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react'
 import { evento } from '../evento'
+import Confirmacion from './Confirmacion'
 import './universo.css'
 
-export type Vista = 'mapa' | 'cuando' | 'vestimenta' | 'regalos'
+export type Vista = 'mapa' | 'cuando' | 'vestimenta' | 'regalos' | 'confirmar'
 
 /* S8-b · El cuerpo que vuela y el cuerpo que queda de fondo son EL MISMO:
    mismo `.astro`, mismas capas, mismo terminador. Si el del rincón fuera una
@@ -14,6 +15,7 @@ const CUERPO: Record<Vista, string> = {
   cuando: 'luna',
   vestimenta: 'jupiter',
   regalos: 'saturno',
+  confirmar: 'constelacion',
 }
 
 function Titulo({ eyebrow, children }: { eyebrow: string; children: React.ReactNode }) {
@@ -59,7 +61,7 @@ export default function Universo({ vista, onVolver }: { vista: Vista; onVolver: 
     window.setTimeout(onVolver, 380)
   }
 
-  const { nucleo, orbita, senal } = evento.secciones
+  const { nucleo, orbita, senal, estrella } = evento.secciones
 
   async function copiarAlias() {
     try {
@@ -142,6 +144,13 @@ export default function Universo({ vista, onVolver }: { vista: Vista; onVolver: 
               <p className="vestimenta">{orbita.estilo}</p>
               <p className="dato-chico">{orbita.texto}</p>
             </div>
+          </>
+        )}
+
+        {vista === 'confirmar' && (
+          <>
+            <Titulo eyebrow={estrella.eyebrow}>{estrella.titulo}</Titulo>
+            <Confirmacion />
           </>
         )}
 

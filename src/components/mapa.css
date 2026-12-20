@@ -406,6 +406,29 @@
   filter: blur(0.3px);
 }
 
+/* ✨ CONSTELACIÓN — "Tu estrella" (E1). Un puñado de estrellas: 0 KB de imagen.
+   Es el cuarto cuerpo del mapa y el destino de la confirmación. */
+.constelacion {
+  bottom: 5%;
+  left: 5%;
+}
+
+.constelacion .astro {
+  width: clamp(92px, 28vw, 118px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(120, 170, 255, 0.14) 0%, transparent 62%),
+    radial-gradient(circle at 22% 66%, #fff 0 1.5px, rgba(190, 225, 255, 0.55) 2.5px, transparent 7px),
+    radial-gradient(circle at 38% 40%, #fff 0 1.1px, rgba(190, 225, 255, 0.45) 2px, transparent 6px),
+    radial-gradient(circle at 54% 52%, #fff 0 1.7px, rgba(190, 225, 255, 0.6) 3px, transparent 8px),
+    radial-gradient(circle at 64% 24%, #fff 0 1.2px, rgba(190, 225, 255, 0.5) 2px, transparent 6px),
+    radial-gradient(circle at 78% 44%, #fff 0 1.4px, rgba(190, 225, 255, 0.5) 2.5px, transparent 7px),
+    radial-gradient(circle at 84% 72%, #fff 0 1px, rgba(190, 225, 255, 0.45) 2px, transparent 5px),
+    radial-gradient(circle at 44% 82%, #fff 0 1.2px, rgba(190, 225, 255, 0.45) 2px, transparent 6px);
+  box-shadow: 0 0 46px -10px rgba(160, 205, 255, 0.45);
+}
+
 @keyframes pulso {
   0%,
   100% {
@@ -643,6 +666,12 @@
     entrar 0.75s ease 0.54s backwards;
 }
 
+.cuerpo.constelacion {
+  animation:
+    flotar 12s ease-in-out -1.5s infinite alternate,
+    entrar 0.75s ease 0.76s backwards;
+}
+
 /* ── S9 · El velo de la vuelta ─────────────────────────────────────────────
    El "apagón" de la ida, dado vuelta: el negro con el que termina la sección
    (`#03040a`, el fondo de `.universo`) se disuelve sobre el mapa mientras el
@@ -821,6 +850,11 @@
     right: auto;
     left: calc(50% + 45px);
   }
+
+  .constelacion {
+    right: auto;
+    left: calc(50% - 205px);
+  }
 }
 
 /* ── L7 · El anillo en su lugar ─────────────────────────────────────────────
@@ -880,6 +914,10 @@
 
   .cuerpo.saturno {
     animation: flotar 19s ease-in-out -6s infinite alternate;
+  }
+
+  .cuerpo.constelacion {
+    animation: flotar 22s ease-in-out infinite alternate;
   }
 
   .luna .astro::before {

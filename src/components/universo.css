@@ -201,6 +201,100 @@
   color: var(--c-white);
 }
 
+/* --- Tu estrella (E1) ---------------------------------------------------- */
+.estrella-form {
+  margin-top: 4px;
+}
+
+.campo {
+  display: block;
+  max-width: 300px;
+  margin: 18px auto 0;
+  text-align: left;
+}
+
+.campo span {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 240, 0.55);
+}
+
+.campo input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 2px;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--glass-brd);
+  background: transparent;
+  color: var(--c-white);
+  font-family: var(--font-ui);
+  font-size: 1.05rem;
+  outline: none;
+}
+
+.campo input:focus {
+  border-bottom-color: rgba(0, 240, 255, 0.5);
+}
+
+/* Honeypot: fuera de la pantalla. Una persona no lo ve; un bot lo completa. */
+.trampa {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.respuestas {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 26px;
+}
+
+.respuestas button,
+.cambiar {
+  padding: 9px 2px;
+  border: 0;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.42);
+  background: none;
+  color: var(--c-cyan);
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.respuestas button.no {
+  color: rgba(226, 232, 240, 0.6);
+  border-bottom-color: var(--glass-brd);
+}
+
+.respuestas button:disabled {
+  opacity: 0.5;
+}
+
+.error {
+  margin-top: 16px;
+  color: var(--c-gold);
+}
+
+.estrella-eco .vestimenta {
+  margin-bottom: 8px;
+}
+
+.cambiar {
+  margin-top: 18px;
+  font-size: 0.62rem;
+  color: rgba(226, 232, 240, 0.55);
+  border-bottom-color: var(--glass-brd);
+}
+
 /* --- Regalos ------------------------------------------------------------- */
 .alias {
   margin: 20px 0 6px;

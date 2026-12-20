@@ -73,6 +73,18 @@ export const evento = {
       titulo: 'Un mensaje al universo',
       texto: 'Tu presencia es el regalo. Si además querés dejarme algo:',
     },
+    /** E1 · Confirmación de asistencia (pedido del usuario, 2026-12-20).
+        Se pide nombre y apellido, y sólo "¿venís? sí/no". Sin teléfono ni mail. */
+    estrella: {
+      nav: 'Tu estrella',
+      eyebrow: 'Tu estrella',
+      titulo: '¿Venís?',
+      texto: 'Dejá tu nombre y apellido. Cada persona que confirma enciende una estrella.',
+      si: 'Sí, voy',
+      no: 'No puedo',
+      graciasSi: 'Tu estrella ya está encendida.',
+      graciasNo: 'Gracias por avisar.',
+    },
     pie: 'Te espero para volar juntos.',
   },
 

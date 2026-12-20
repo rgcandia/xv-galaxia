@@ -1,0 +1,91 @@
+/**
+ * E1 · Puente con el servidor propio de la confirmación (`servidor/`, E0).
+ *
+ * En desarrollo habla con el server local (`localhost:5198`); en producción
+ * con `https://api.galaxia.orangetech.com.ar` (se puede pisar con `VITE_API`).
+ * La API pública NUNCA devuelve nombres: sólo totales (`estrellas`, `temas`).
+ */
+const BASE =
+  (import.meta.env.VITE_API as string | undefined) ||
+  (import.meta.env.DEV ? 'http://localhost:5198' : 'https://api.galaxia.orangetech.com.ar')
+
+const ESPERA_MS = 9000
+
+async function pedir<T>(ruta: string, cuerpo?: unknown): Promise<T> {
+  const ctrl = new AbortController()
+  const reloj = window.setTimeout(() => ctrl.abort(), ESPERA_MS)
+  try {
+    const r = await fetch(BASE + ruta, {
+      method: cuerpo ? 'POST' : 'GET',
+      headers: cuerpo ? { 'Content-Type': 'application/json' } : undefined,
+      body: cuerpo ? JSON.stringify(cuerpo) : undefined,
+      signal: ctrl.signal,
+    })
+    const datos = (await r.json().catch(() => null)) as (T & { ok?: boolean; error?: string }) | null
+    if (!r.ok || !datos) {
+      throw new Error(datos?.error || `error ${r.status}`)
+    }
+    return datos
+  } finally {
+    window.clearTimeout(reloj)
+  }
+}
+
+export type Asistencia = 'si' | 'no'
+
+export type Confirmacion = {
+  nombre: string
+  apellido: string
+  asistencia: Asistencia
+}
+
+/** POST /api/rsvp → {ok, estrellas}. `hp` es el campo trampa (va vacío). */
+export async function enviarRsvp(
+  datos: Confirmacion & { hp?: string },
+): Promise<{ estrellas: number }> {
+  const r = await pedir<{ ok?: boolean; estrellas: number; error?: string }>('/api/rsvp', datos)
+  if (!r.ok) throw new Error(r.error || 'no se pudo enviar')
+  return { estrellas: r.estrellas }
+}
+
+/** GET /api/cielo → sólo totales. */
+export async function leerCielo(): Promise<{ estrellas: number; temas: number }> {
+  const r = await pedir<{ estrellas: number; temas: number }>('/api/cielo')
+  return { estrellas: Number(r.estrellas) || 0, temas: Number(r.temas) || 0 }
+}
+
+/** POST /api/musica → {ok, temas}. */
+export async function enviarTema(datos: {
+  tema: string
+  artista: string
+  url?: string
+  hp?: string
+}): Promise<{ temas: number }> {
+  const r = await pedir<{ ok?: boolean; temas: number; error?: string }>('/api/musica', datos)
+  if (!r.ok) throw new Error(r.error || 'no se pudo enviar')
+  return { temas: r.temas }
+}
+
+/* ── Memoria del invitado en su propio dispositivo ─────────────────────────── */
+const CLAVE_RSVP = 'xv-galaxia:rsvp'
+
+export function leerConfirmacion(): Confirmacion | null {
+  try {
+    const crudo = localStorage.getItem(CLAVE_RSVP)
+    if (!crudo) return null
+    const c = JSON.parse(crudo) as Partial<Confirmacion>
+    if (!c || typeof c.nombre !== 'string' || typeof c.apellido !== 'string') return null
+    if (c.asistencia !== 'si' && c.asistencia !== 'no') return null
+    return { nombre: c.nombre, apellido: c.apellido, asistencia: c.asistencia }
+  } catch {
+    return null
+  }
+}
+
+export function guardarConfirmacion(c: Confirmacion) {
+  try {
+    localStorage.setItem(CLAVE_RSVP, JSON.stringify(c))
+  } catch {
+    /* sin storage: la confirmación igual salió al servidor */
+  }
+}

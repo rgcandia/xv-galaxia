@@ -350,6 +350,19 @@ export default function Mapa({
         </span>
         <span className="astro-nombre">{p.senal.nav}</span>
       </button>
+
+      {/* ✨ La constelación — confirmación de asistencia (E1). */}
+      <button
+        type="button"
+        data-vista="confirmar"
+        className={`cuerpo constelacion ${
+          saliendo === 'confirmar' || llegando === 'confirmar' ? 'is-elegido' : ''
+        } ${enCasa === 'confirmar' ? 'en-casa' : ''}`}
+        onClick={(e) => viajar('confirmar', e.currentTarget)}
+      >
+        <span className="astro" aria-hidden="true" />
+        <span className="astro-nombre">{p.estrella.nav}</span>
+      </button>
     </section>
   )
 }
