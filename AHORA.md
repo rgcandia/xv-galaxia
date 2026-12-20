@@ -13,7 +13,7 @@ y fecha), **música de fondo** (entra al terminar el video, con botón de sonido
 apellido sobre el servidor propio** (`servidor/`, API `api.galaxia.orangetech.com.ar`, listado `/admin` + CSV +
 mail por confirmación), **cada confirmación enciende una estrella** (solo totales, nunca nombres) y **el cielo
 de Tiana**: constelación (confirmación) · cometa (música) · planeta (fotos), clickeables hacia su sección.
-Tramos: ~~D1~~ ✅ → ~~A1~~ ✅ → ~~E0~~ 🟡 código listo (falta publicar: túnel + casilla) → ~~E1~~ ✅ → **E2** → B1 → V1 → D2 → M → Q4. Próximo: **E2** (contador del cielo en el mapa).
+Tramos: ~~D1~~ ✅ → ~~A1~~ ✅ → ~~E0~~ 🟡 código listo (falta publicar: túnel + casilla) → ~~E1~~ ✅ → ~~E2~~ ✅ → **B1** → V1 → D2 → M → Q4. Próximo: **B1** (buscador de música dentro de la web).
 Detalle y preguntas abiertas: [`docs/plan-cambios-2026-12-20.md`](docs/plan-cambios-2026-12-20.md).
 
 ## Dónde estamos
