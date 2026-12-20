@@ -1,9 +1,9 @@
-# AHORA · 2026-12-20 19:10 · cierre del día (push `e6a76df`→`16796b4`, 1 deploy)
+# AHORA · 2026-12-20 19:15 · cierre del día (último push `16796b4`→`666a04b`, 1 deploy)
 
 > Puerta de entrada. Si algo no está acá, no es el trabajo de hoy.
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)
 
-> 🆕 **Pendiente de push:** favicon (estrella de 4 puntas dorada, opción A) en `public/favicon.svg` + `public/apple-touch-icon.png` + `index.html` — commit local, falta OK para pushear.
+> 🆕 **Favicon (opción A, estrella de 4 puntas dorada) — ✅ publicado** en el push del 2026-12-20 (`666a04b`): `public/favicon.svg` + `public/apple-touch-icon.png` 180×180 + `index.html`.
 >
 ## Plan cifras + vuelta (2026-12-20) — ✅ publicado (`N1` `c13a01e`, `N2` `39046b3`, `V1` `6586a78`, push `e6a76df`→`16796b4`)
 
