@@ -1,6 +1,6 @@
 # Plan · Cambios pedidos (2026-12-20) · v3
 
-> **Estado:** ✅ **construido** — D1, A1, E1, E2, B1, V1 y D2 hechos (un commit por tramo, en local, **sin push**).
+> **Estado:** ✅ **construido y publicado** — D1, A1, E1, E2, B1, V1 y D2 hechos (un commit por tramo) y publicados en el push del 2026-12-20 (`87f00f2`→`e6a76df`, 1 deploy).
 > `E0` ✅ **publicado**: API en `https://galaxia-api.alejndrogcandia.online` (túnel propio + `systemd --user`); **sin mail** (`D-89`): el listado se ve en la ruta protegida `/admin?llave=…`.
 > `M` (cápsula) ⏸️ stand by hasta que lleguen las fotos. `Q4` pendiente: QA en celular real + datos que faltan.
 > **Fecha:** 2026-12-20 (v5, 14:50)

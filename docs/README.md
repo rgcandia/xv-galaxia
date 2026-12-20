@@ -6,7 +6,7 @@
 > cosa, qué falta y qué pasó. **La doc es la herramienta de soporte**: lo que no está acá hay que
 > reconstruirlo leyendo código a las apuradas.
 >
-> **Estado del índice:** 2026-11-21. Si agregás un doc y no lo enlazás acá, queda invisible.
+> **Estado del índice:** 2026-12-20. Si agregás un doc y no lo enlazás acá, queda invisible.
 
 ---
 
@@ -26,7 +26,7 @@
 | **¿Qué queda pendiente?** | [`../TASK.md`](../TASK.md) | backlog abierto e ideas anotadas |
 | **¿Cambió el elenco o el contenido?** | [`guia-contenido-2026-11-21.md`](guia-contenido-2026-11-21.md) | el rumbo del rediseño y sus tramos |
 | **¿Qué se pidió el 2026-12-20?** | [`plan-cambios-2026-12-20.md`](plan-cambios-2026-12-20.md) | **el plan abierto**: vestimenta libre, lugar real, música de fondo, cápsula del tiempo, canción de invitados y confirmación (tramos `D1`–`Q4`) |
-| **¿Qué ajustes se pidieron al final (constelación + música)?** | [`plan-ajustes-2026-12-20.md`](plan-ajustes-2026-12-20.md) | 👁 **propuesta**: la constelación que se va arriba + formulario con teclado + opciones de música de fondo (tramos `C1`, `C2`, `M1`, `M2`) |
+| **¿Qué ajustes se pidieron al final (constelación + música)?** | [`plan-ajustes-2026-12-20.md`](plan-ajustes-2026-12-20.md) | ✅ **hecho y publicado** (push 2026-12-20): la constelación con rincón propio (`C1`, `D-96`), el formulario a prueba de teclado (`C2`, `D-97`) y la música de fondo nueva, *Cornfield Chase* (`M1`, `D-98`); `M2` opcional |
 
 ---
 
@@ -37,6 +37,8 @@
 | [`plan-invitacion-xv-2026-11-21.md`](plan-invitacion-xv-2026-11-21.md) | **El plan que manda.** Fases, alcance, presupuesto de peso. | Al abrir/cerrar cada fase |
 | [`guia-contenido-2026-11-21.md`](guia-contenido-2026-11-21.md) | **El rearmado del universo.** Elenco nuevo, contenido, confirmación con estrella, tramos y reglas de peso/privacidad. | Al abrir/cerrar cada tramo del rediseño |
 | [`plan-cambios-2026-12-20.md`](plan-cambios-2026-12-20.md) | **El plan abierto (dic 2026).** Vestimenta libre, lugar, música de fondo, cápsula del tiempo, canción de invitados, confirmación. | Al aprobar/cerrar cada tramo `D`, `A`, `E`, `B`, `M` |
+| [`plan-arreglos-2026-12-20.md`](plan-arreglos-2026-12-20.md) | **Arreglos del cielo (dic 2026).** Confirmación que no dejaba escribir, música que resucitaba, temas acumulables, constelación abierta (`FIX-1`–`FIX-5`, `V2`). | Al cerrar cada tramo `FIX` / `V2` |
+| [`plan-ajustes-2026-12-20.md`](plan-ajustes-2026-12-20.md) | **Ajustes finales (dic 2026).** Constelación que se iba arriba (`C1`), formulario con teclado (`C2`), música nueva (`M1`, `M2`). ✅ publicado. | Al cerrar `C1`, `C2`, `M1`, `M2` |
 | [`decisiones.md`](decisiones.md) | **El ADR.** La decisión manda sobre el plan. | Al decidir algo que cruza más de una fase |
 | [`bitacora.md`](bitacora.md) | **El diario.** Qué pasó, cuándo, con qué commit. | **Al cerrar cada tramo: una línea** |
 | [`entornos.md`](entornos.md) | **Dónde corre**: puerto, comandos, deploy, aislamiento. | Cuando cambie el deploy o el puerto |

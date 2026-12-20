@@ -1,17 +1,21 @@
-# AHORA · 2026-11-21 22:05 · cierre del día
+# AHORA · 2026-12-20 17:45 · cierre del día
 
 > Puerta de entrada. Si algo no está acá, no es el trabajo de hoy.
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)
 
-## Plan de ajustes (2026-12-20) — 🔵 aprobado, en ejecución (sin push)
+## Plan de ajustes (2026-12-20) — ✅ cerrado y publicado (push `87f00f2`→`e6a76df`, 1 deploy)
 
 Pedido: (1) la constelación de "Tu estrella" al tocar se va muy arriba y no se ve bien; (2) cambiar la música de fondo.
 Aprobado por el usuario: **música = opción B (Interstellar, Zimmer)** y *"arranca"*.
 Plan: [`docs/plan-ajustes-2026-12-20.md`](docs/plan-ajustes-2026-12-20.md).
 Tramos: ~~C1~~ ✅ (rincón propio de la constelación, 9 de 9 estrellas visibles, `D-96`) → ~~C2~~ ✅ (formulario a prueba de
-teclado, `D-97`) → ~~M1~~ ✅ (música nueva: *Cornfield Chase* de Interstellar, loop de 46,5 s y 283 KB en `ambiente.m4a`, `D-98`) → **M2** opcional (loop sin corte, sólo si en el celular se escucha el salto). Commits locales.
+teclado, `D-97`) → ~~M1~~ ✅ (música nueva: *Cornfield Chase* de Interstellar, loop de 46,5 s y 283 KB en `ambiente.m4a`, `D-98`) → **M2** opcional (loop sin corte, sólo si en el celular se escucha el salto).
+**Publicado** en `https://galaxia.orangetech.com.ar` (push `87f00f2`→`e6a76df`, 4 commits, **1 deploy**, verificado en
+producción: bundle `index-B2r5I8DJ.js` con `--alto-vista`, `interactive-widget=resizes-content` en el HTML y
+`/media/ambiente.m4a` de 289 552 bytes = *Cornfield Chase*). **Falta:** verlo en celular real (Q4) y, sólo si se
+escucha el salto del loop, hacer M2.
 
-## Plan nuevo (2026-12-20) — ✅ construido, sin push · falta publicar el servidor
+## Plan nuevo (2026-12-20) — ✅ construido y publicado (push 2026-12-20) · faltan hora/fecha, pin y QA en celular real
 
 Decidido por el usuario: **vestimenta libre** ("vengan como quieran" + "Tiana va de azul noche", fuera la paleta),
 **lugar: La Teresa Eventos, Calle 237, B1629 Pilar Centro** (✅ ficha de Google Maps; falta confirmar pin, hora
@@ -22,25 +26,24 @@ apellido sobre el servidor propio** (`servidor/`, API `api.galaxia.orangetech.co
 mail por confirmación), **cada confirmación enciende una estrella** (solo totales, nunca nombres) y **el cielo
 de Tiana**: constelación (confirmación) · cometa (música) · planeta (fotos), clickeables hacia su sección.
 Tramos: ~~D1~~ ✅ → ~~A1~~ ✅ → ~~E0~~ 🟡 código listo (falta publicar: túnel + casilla) → ~~E1~~ ✅ → ~~E2~~ ✅ → ~~B1~~ ✅ → ~~V1~~ ✅ → ~~D2~~ ✅ → M (⏸️ stand by, faltan fotos) → **Q4** (QA en celular real).
-**Hecho hoy (8 commits en `main`, sin push):** vestimenta libre (`D-83`) · música de fondo `ambiente.m4a` 254 KB con fundido y botón (`D-84`) · servidor propio de confirmación + `/admin` + CSV + mail SMTP mínimo (`D-85`) · "Tu estrella": Nombre + Apellido + Sí/No, sin teléfono ni mail (`D-86`) · buscador de música con iTunes dentro de la web, preview 30 s (`D-87`) · **el cielo de Tiana**: constelación (una estrella por confirmación) + cometa (una chispa por tema) · lugar real La Teresa Eventos.
+**Hecho hoy (8 commits en `main`, ya publicados en el push del 2026-12-20):** vestimenta libre (`D-83`) · música de fondo `ambiente.m4a` 254 KB con fundido y botón (`D-84`) · servidor propio de confirmación + `/admin` + CSV + mail SMTP mínimo (`D-85`) · "Tu estrella": Nombre + Apellido + Sí/No, sin teléfono ni mail (`D-86`) · buscador de música con iTunes dentro de la web, preview 30 s (`D-87`) · **el cielo de Tiana**: constelación (una estrella por confirmación) + cometa (una chispa por tema) · lugar real La Teresa Eventos.
 **API publicada:** `https://galaxia-api.alejndrogcandia.online` → `127.0.0.1:5198`, por **túnel propio** (`xv-galaxia`) y `systemd --user` (`xv-galaxia-api` + `xv-galaxia-tunel`, con linger activo; `D-88`). `api.galaxia.orangetech.com.ar` quedó descartado (otra cuenta de Cloudflare; subdominio de dos niveles sin TLS).
-**Para cerrar:** (1) ~~casilla SMTP~~ **no se manda mail** (`D-89`: el listado se ve en `/admin?llave=…`); (2) hora, recepción, fecha y pin del lugar; (3) ver en celular real (Q4); (4) push con OK.
+**Para cerrar:** (1) ~~casilla SMTP~~ **no se manda mail** (`D-89`: el listado se ve en `/admin?llave=…`); (2) hora, recepción, fecha y pin del lugar; (3) ver en celular real (Q4); (4) ~~push con OK~~ ✅ (push del 2026-12-20).
 Detalle y preguntas abiertas: [`docs/plan-cambios-2026-12-20.md`](docs/plan-cambios-2026-12-20.md).
 
-## Plan abierto (2026-12-20, ✅ aprobado) — 🔵 arreglos del cielo en curso
+## Plan de arreglos del cielo (2026-12-20, ✅ aprobado) — ✅ cerrado y publicado (push 2026-12-20)
 
 Después de mirarlo en el celular el usuario reportó bugs; se verificaron con Chromium headless (CDP) y se escribió
-[`docs/plan-arreglos-2026-12-20.md`](docs/plan-arreglos-2026-12-20.md) (v2). **Aprobado: se ejecuta en commits
-locales, sin push.** Decidido: la **música de fondo se queda** (`D-91`) y **V2 = opción A** (`D-94`).
+[`docs/plan-arreglos-2026-12-20.md`](docs/plan-arreglos-2026-12-20.md) (v2). **Aprobado y ejecutado en commits locales; publicado en el push del 2026-12-20.** Decidido: la **música de fondo se queda** (`D-91`) y **V2 = opción A** (`D-94`).
 Confirmado: (1) **la sección ¿Venís? no deja escribir el nombre** — colisión de clase `.estrella` (portada.css, estrella de carga de 11 px) con el contenedor de `Confirmacion`; (2) **música de fondo resucita** tras apagarla con un adelanto sonando (closure viejo en `Musica`) y **"Saltar" no desbloquea el audio** (iOS); (3) **temas acumulables** por dispositivo; (4) la **constelación se ve como un círculo negro con puntitos**.
 Barrido de toda la invitación (360×640, 390×844, 1366×768): **sólo el formulario de confirmación está roto**; mapa, portada y las otras 4 secciones entran sin scroll.
-Tramos: ~~FIX-1~~ ✅ (confirmación visible: inputs de 300 px, eco completo, 360×640 y 390×844) → ~~FIX-2~~ ✅ → ~~FIX-3~~ ✅ → ~~FIX-4~~ ✅ → ~~V2~~ ✅ → ~~FIX-5~~ ✅ (una confirmación por dispositivo, `D-95`). **Tanda cerrada (6 commits locales, sin push).**
+Tramos: ~~FIX-1~~ ✅ (confirmación visible: inputs de 300 px, eco completo, 360×640 y 390×844) → ~~FIX-2~~ ✅ → ~~FIX-3~~ ✅ → ~~FIX-4~~ ✅ → ~~V2~~ ✅ → ~~FIX-5~~ ✅ (una confirmación por dispositivo, `D-95`). **Tanda cerrada (6 commits) y publicada en el push del 2026-12-20.**
 
 ## Dónde estamos
 
 **Fase:** `F3` (el universo) cerrada + `F6-a` (desktop) v1 + **el viaje reescrito** (`S7`, `S8`).
 **Dominio:** **`galaxia.orangetech.com.ar`** (el viejo `xv-galaxia.` ya no resuelve).
-**Estado:** **cerrado y en producción** (13 commits, `3ec60c2..` + el push de hoy). El planeta
+**Estado:** **cerrado y en producción** (13 commits, `3ec60c2..` + el push del 2026-12-20, `87f00f2`→`e6a76df`). El planeta
 **vuela** al rincón y **vuelve** sin parpadeo (`S24`: el traspaso del aterrizaje se hace en un solo
 cuadro con `flushSync`, `D-78`), el final del video **se apaga en negro dejando encendido el núcleo de
 la galaxia** (`S28`, `D-81`) y la portada ya tiene su jerarquía definitiva: `Mis 15` de kicker en
@@ -53,8 +56,7 @@ sigue encendida del otro lado, así que la transición no se lee como corte (`D-
 la frase **"Una noche en el cosmos"**, con `Mis 15` de kicker arriba y `Tiana` de firma.
 La portada ganó peso sin recuperar la caja: kicker en champagne, scrim detrás del bloque de arriba y abajo del
 CTA una sola señal: la barrita que titila (`S30`/`S31`, `D-82`).
-**Pendiente al arrancar la próxima:** mirar todo en **celular real** (S22–S24 eran de celular) y la
-**música con botón**, ya decidida en estilo y forma pero sin empezar.
+**Pendiente al arrancar la próxima:** mirar todo en **celular real** (S22–S24 eran de celular). La **música con botón** ya está hecha y publicada (ver el plan de ajustes de arriba, `D-98`).
 
 ### Antes: el final del video (`S25` → corregido en `S26`)
 Al llegar al corte **no se pausa** el video: sube a 2,2× **mientras se apaga** hasta `brightness(0.35)`,

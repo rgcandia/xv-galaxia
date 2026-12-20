@@ -1,6 +1,6 @@
 # Plan · Ajustes pedidos (2026-12-20) · constelación + música de fondo
 
-> **Estado:** ✅ **aprobado** (usuario: *"el de interestelar, me gustó. arranca"*) — en ejecución: ~~C1~~ ✅ → ~~C2~~ ✅ → ~~M1~~ ✅ → (M2 si hace falta en celular real). Commits locales, sin push.
+> **Estado:** ✅ **cerrado y publicado** (usuario: *"el de interestelar, me gustó. arranca"*; después *"ok hacé el push y anotá todo"*): ~~C1~~ ✅ → ~~C2~~ ✅ → ~~M1~~ ✅ → (**M2** queda opcional, sólo si en el celular real se escucha el salto del loop). Push `87f00f2`→`e6a76df` (4 commits, **1 deploy**), verificado en `galaxia.orangetech.com.ar` el 2026-12-20. Bitácora: [`bitacora.md`](bitacora.md).
 > **Fecha:** 2026-12-20
 > **Manda / lo reemplaza:** complementa [`plan-arreglos-2026-12-20.md`](plan-arreglos-2026-12-20.md) y [`plan-cambios-2026-12-20.md`](plan-cambios-2026-12-20.md) (toca los tramos `V2` y `A1`). Las decisiones nuevas se anotan en [`decisiones.md`](decisiones.md).
 
@@ -122,7 +122,7 @@ suave** es además el que menos choca con los adelantos de 30 s de "La banda son
 | 3 | **M1** · nueva pista de fondo | 1 asset | — | 1 |
 | 4 | **M2** · loop sin corte (si hace falta) | 1 | 30 | 1 |
 
-Un tramo = un commit local en `main`, `npm run build` verde, una línea en la bitácora. **Sin push** hasta OK.
+Un tramo = un commit local en `main`, `npm run build` verde, una línea en la bitácora. **Publicado el 2026-12-20** en un solo push (`87f00f2`→`e6a76df`, 4 commits = 1 deploy).
 
 ---
 

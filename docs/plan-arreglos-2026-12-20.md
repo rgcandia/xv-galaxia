@@ -1,6 +1,6 @@
 # Plan · Arreglos y verificaciones (2026-12-20) · v2
 
-> **Estado:** ✅ **aprobado (2026-12-20 15:15)** — se ejecuta en **commits locales**, sin push.
+> **Estado:** ✅ **cerrado y publicado** (aprobado 2026-12-20 15:15; `FIX-1`…`FIX-5` y `V2` commiteados en local y publicados en el push del 2026-12-20, `87f00f2`→`e6a76df`, 1 deploy).
 > **Decidido:** la **música de fondo se queda** y se arregla (`FIX-2`) · **V2 = opción A**
 > (constelación abierta en el cielo, sin disco) · orden FIX-1 → FIX-2 → FIX-3 → FIX-4 → V2.
 > **Cómo se verificó:** Chromium headless con CDP contra el dev local (`localhost:5199`) y la API
