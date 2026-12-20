@@ -23,9 +23,13 @@ trabajan desde acá.
 | `U4` La llegada | `Q1` |
 | `U5` El latido que invita a tocar | `Q2` |
 
-> **2026-12-20 · pedido nuevo** ([`plan-cambios-2026-12-20.md`](docs/plan-cambios-2026-12-20.md)):
-> cápsula del tiempo con fotos de Tiana de chica (`M0`–`M1`), lugar "La Teresa Eventos" (`D2`),
-> vestimenta libre (`D1`), música de fondo (`A1`), canción de invitados (`B1`) y confirmación (`E0`–`E2`).
+> **2026-12-20 · pedido nuevo — plan v3** ([`plan-cambios-2026-12-20.md`](docs/plan-cambios-2026-12-20.md)):
+> vestimenta libre "vengan como quieran" + "Tiana va de azul noche" (`D1`), lugar "La Teresa Eventos" (`D2`),
+> música de fondo (`A1`), **canción de invitados con buscador dentro de la web** — iTunes Search, gratis y sin
+> registro (`B1`), **confirmación con nombre y apellido en el servidor propio** (`E0`–`E1`, listado `/admin` + CSV
+> + mail por confirmación; rompe el "sin backend" del descartado de abajo), **cada confirmación enciende una
+> estrella** (`E2`) y **el cielo de Tiana**: constelación / cometa / planeta clickeables que llevan a cada sección
+> (`V1`). Cápsula del tiempo con fotos de Tiana de chica (`M0`–`M1`, ⏸️ stand by).
 > **Propuesto, esperando OK** — no se construye desde acá.
 
 ## 🟡 Ideas anotadas (no se construyen)
@@ -55,5 +59,6 @@ trabajan desde acá.
 - **El porcentaje en la carga** — lo reemplazan las tres estrellas (`D-37`).
 - **Three.js / R3F real** — se evalúa recién si el 2.5D no alcanza. Es el riesgo #1 de crashes en el WebView de WhatsApp.
 - **Lenis (scroll con inercia)** — pelea con el pull-to-refresh. Solo se reconsidera para desktop.
-- **Base de datos propia / backend Node** — la confirmación va a Apps Script + Sheet. Cero infra.
+- **Base de datos propia / backend Node** — la confirmación iba a Apps Script + Sheet. Cero infra.
+  ⚠️ Revisado 2026-12-20: el usuario pidió **servidor propio** para la confirmación (plan v3 §5, `E0`).
 - **Tailwind** — CSS plano con variables cubre el caso y pesa 0 en runtime.

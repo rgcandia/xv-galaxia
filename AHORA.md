@@ -3,14 +3,18 @@
 > Puerta de entrada. Si algo no está acá, no es el trabajo de hoy.
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)
 
-## Plan nuevo (2026-12-20) — 📋 propuesto, espera OK
+## Plan nuevo (2026-12-20, v3) — 📋 propuesto, espera OK
 
-Pedido del usuario: **vestimenta libre** (sin paleta; Tiana de azul noche — decidido), **lugar: La Teresa
-Eventos, Calle 237, B1629 Pilar Centro** (✅ ficha de Google Maps recibida; falta confirmar pin y hora),
-**música de fondo** (entra al terminar el video, con botón de sonido), **cápsula del tiempo** (⏸️ stand by,
-faltan fotos), **canción de invitados** (A: playlist colaborativa de Spotify / B: buscador con Web API) y
-**confirmación** (solo nombre + ¿venís? Sí/No; backend a decidir: Apps Script o servidor propio).
-Detalle, tramos y preguntas abiertas: [`docs/plan-cambios-2026-12-20.md`](docs/plan-cambios-2026-12-20.md).
+Decidido por el usuario: **vestimenta libre** ("vengan como quieran" + "Tiana va de azul noche", fuera la paleta),
+**lugar: La Teresa Eventos, Calle 237, B1629 Pilar Centro** (✅ ficha de Google Maps; falta confirmar pin, hora
+y fecha), **música de fondo** (entra al terminar el video, con botón de sonido), **cápsula del tiempo**
+(⏸️ stand by, faltan fotos), **canción de invitados**: buscador **dentro de la web** con **iTunes Search**
+(gratis, sin registro, preview de 30 s — Spotify descartado: exige token y cuenta), **confirmación con nombre y
+apellido sobre el servidor propio** (`servidor/`, API `api.galaxia.orangetech.com.ar`, listado `/admin` + CSV +
+mail por confirmación), **cada confirmación enciende una estrella** (solo totales, nunca nombres) y **el cielo
+de Tiana**: constelación (confirmación) · cometa (música) · planeta (fotos), clickeables hacia su sección.
+Tramos: **D1** → A1 → E0 → E1 → E2 → B1 → V1 → D2 → M → Q4. Próximo: **D1** (esperando OK).
+Detalle y preguntas abiertas: [`docs/plan-cambios-2026-12-20.md`](docs/plan-cambios-2026-12-20.md).
 
 ## Dónde estamos
 

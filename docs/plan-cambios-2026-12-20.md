@@ -1,94 +1,143 @@
-# Plan · Cambios pedidos (2026-12-20)
+# Plan · Cambios pedidos (2026-12-20) · v3
 
 > **Estado:** 📋 plan propuesto · **ningún tramo se construye sin OK explícito**
-> **Fecha:** 2026-12-20 (actualizado 14:10)
+> **Fecha:** 2026-12-20 (v3, 14:20)
 > **Manda / lo reemplaza:** manda sobre la parte de **contenido** de [`guia-contenido-2026-11-21.md`](guia-contenido-2026-11-21.md) que toque; el [`plan-invitacion-xv-2026-11-21.md`](plan-invitacion-xv-2026-11-21.md) sigue mandando en fases, cronograma y presupuesto de peso. Las decisiones que salgan de acá se anotan en [`decisiones.md`](decisiones.md).
 
 ---
 
-## 0. El pedido del usuario (2026-12-20)
+## 0. Lo que decidió el usuario (2026-12-20, 3ª vuelta)
 
-1. **Vestimenta:** que vengan **como quieran**. La cumpleañera va vestida de **azul noche**. **Se saca la paleta** (confirmado por el usuario).
-2. **Lugar:** **La Teresa Eventos**, **Calle 237, Pilar Centro** — ✅ link de Google Maps recibido.
-3. **Música de fondo:** instrumental ambiental *"que sea linda, después cambiamos"*.
-4. **Cápsula del tiempo:** fotos de Tiana de chica — **⏸️ stand by** (las fotos llegan después).
-5. **Canción de invitados:** el usuario pregunta si hay **API de Spotify** para elegir el tema que pase el DJ.
-6. **Confirmación de asistencia:** **solo "¿venís?" (Sí/No)**. Pregunta: ¿hace falta un servidor? ¿se puede usar el **servidor propio**?
+1. **Vestimenta:** *"vengan como quieran"* + **"Tiana va de azul noche"**. Fuera la paleta. ✅ decidido.
+2. **Cada persona que confirma enciende una estrella.** ✅ decidido.
+3. **Confirmación:** **nombre y apellido** + ¿venís? (Sí/No), sobre **el servidor propio** ("no gastamos nada, solo tiempo, y queda más profesional"). Quiere **poder ver el listado** de alguna manera **y/o un mail por cada invitado que confirma**. ✅ decidido el backend.
+4. **Música de invitados:** buscador **dentro de la propia web**, con opciones **que no sean Spotify**, fáciles y gratuitas. *"Si Spotify es gratuito lo hacemos."* → comparativa abajo (§4).
+5. **Resultado final:** fotos, confirmaciones y música **visualizados como estrella / planeta / cometa**, clickeables, que lleven a su sección (§6).
+6. **Cápsula (fotos de chica):** ⏸️ stand by hasta que lleguen las fotos.
+7. **Música de fondo:** instrumental lindo, *"después cambiamos"*. ✅ decidido.
 
 ---
 
 ## 1. La dirección — ✅ validada con el link del usuario
 
-- Link de Google Maps (`La Teresa Eventos`, place `0x95bc9b325f963867:0x6004b1f7caeb192a`): la ficha existe con la dirección
+- Ficha de Google Maps `La Teresa Eventos` (`0x95bc9b325f963867:0x6004b1f7caeb192a`) con dirección
   **"Calle 237, B1629 Pilar Centro, Provincia de Buenos Aires"**.
-- ⚠️ **A mirar:** las coordenadas que devuelve el HTML de ese link caen en **Barrio Armenia, Del Viso (B1664)** (puede ser sólo el centro del mapa). Confirmar que el pin marque el lugar.
+- ⚠️ Las coords del HTML caen en **Barrio Armenia, Del Viso (B1664)** (puede ser sólo el centro del mapa). Confirmar pin.
 - **Falta:** hora y recepción · fecha (2/2/2027 sigue provisional y cae martes).
-- **Link para el botón "Cómo llegar":** `https://www.google.com/maps/search/?api=1&query=La+Teresa+Eventos%2C+Calle+237%2C+B1629+Pilar+Centro%2C+Buenos+Aires` (o el link del usuario).
+- **Link sugerido para "Cómo llegar":** `https://www.google.com/maps/search/?api=1&query=La+Teresa+Eventos%2C+Calle+237%2C+B1629+Pilar+Centro%2C+Buenos+Aires`
 
-## 2. Vestimenta — decisión cerrada
+## 2. Vestimenta — cerrado
 
-- **Sale la paleta de colores** y sale el "blanco reservado".
-- Queda: **"Vengan como quieran"** + una línea: **"Tiana va de azul noche."**
-- **Recomendación sobre "elegante sport":** no como regla, sino como **sugerencia suave**:
-  *"Vengan como quieran — si les gusta la idea, elegante sport."* Así no obliga a nadie ni deja a alguien
-  "mal vestido".
+- Sale la paleta y sale el "blanco reservado". Queda: **"Vengan como quieran."** + **"Tiana va de azul noche."**
+- Opcional (a confirmar): sumar la sugerencia suave *"si les gusta la idea, elegante sport"*. Si no, no va.
 
 ## 3. Música de fondo
 
-- Igual que lo propuesto: el tap de "Iniciar viaje" **desbloquea** el audio (lo exige el navegador), pero la
-  música **entra con fade cuando termina el video**; botón de sonido siempre visible que recuerda la elección.
-- Pista: instrumental ambiental libre (Pixabay/Suno), mono ~96–128 kbps, loop 30–45 s, ≤ 300 KB.
-  **"Algo lindo y fácil de cambiar"**: el archivo es uno (`public/media/ambiente.m4a`) y se reemplaza sin tocar código.
+Sin cambios: el tap de **"Iniciar viaje"** desbloquea el audio (lo exige el navegador) y la música **entra con
+fade al terminar el video**; botón de sonido siempre visible que recuerda la elección (`localStorage`);
+`ambiente.m4a` mono 96–128 kbps, loop 30–45 s, **≤ 300 KB**, reemplazable sin tocar código; `saveData` la apaga.
 
-## 4. Canción de invitados — ¿Spotify API?
+## 4. Canción de invitados — buscar DENTRO de la web, gratis
 
-**Sí hay API de Spotify (`Web API`), pero conviene mirar las dos formas:**
+**Probado hoy desde el servidor** (con `Origin: https://galaxia.orangetech.com.ar`):
 
-| Opción | Cómo funciona | Pro | Contra |
+| Opción | Cuenta / clave | ¿Se llama desde el navegador? | ¿Suena en la web? | Catálogo | Veredicto |
+|---|---|---|---|---|---|
+| **iTunes Search API (Apple)** | **ninguna** (sin registro, sin clave) | ✅ **sí** (`Access-Control-Allow-Origin: *`) | ✅ preview de **30 s** (`previewUrl`) | comercial, enorme, `country=AR` | 🟢 **la más fácil y gratis** |
+| **Deezer API** | ninguna | ❌ no (sin cabecera CORS → por nuestro servidor) | ✅ preview 30 s | comercial | 🟡 plan B |
+| **Spotify Web API** | app de desarrollo **gratis**, pero exige **token** (hoy: 401 sin token) → lo pide nuestro servidor | ❌ (por servidor) | ⚠️ link a Spotify (escuchar = cuenta gratis); `preview_url` puede venir vacío | comercial | 🟡 $0 pero más piezas y el invitado necesita cuenta |
+| **MusicBrainz** | ninguna | ❌ (sin CORS → servidor) | ❌ sólo metadatos, 1 req/s | abierto | 🟡 para normalizar nombres |
+| **Audius / Jamendo** | ninguna / clave gratis | ❌ | ✅ | catálogo no comercial | 🔴 no sirve para temas de moda |
+
+**Recomendación: iTunes Search API, directo desde la web.**
+- El invitado escribe *"tema o artista"*, ve 5–8 resultados (tema, artista, disco, tapa, **escuchar 30 s**, **elegir**),
+  elige uno y listo. **No sale de la invitación, no crea cuenta, no instala nada, cuesta $0.**
+- Al escuchar el preview, **se pausa la música de fondo** (un solo medio a la vez) y vuelve al terminar.
+- Al elegir se guarda **artista + tema + link** por `POST /api/musica` en **nuestro servidor** (§5).
+  Un tema por persona (se puede cambiar); **el sitio nunca muestra nombres ni la lista**.
+- Si algún día Apple no alcanza: la misma pantalla puede pedirle la búsqueda a **Deezer vía nuestro servidor**
+  (cambia una línea, sin tocar la UI).
+- **Spotify queda descartado por ahora**: es gratis como *app de desarrollador*, pero exige token, backend
+  y que el invitado tenga cuenta de Spotify para escuchar. iTunes da lo mismo sin nada de eso.
+
+## 5. Confirmación — en el SERVIDOR PROPIO
+
+**Qué se pide (mínimo):** **Nombre**, **Apellido**, **¿Venís? Sí / No**. Nada más (sin cantidad de pases, sin mail).
+
+### Arquitectura
+- Carpeta nueva **`servidor/`** dentro de este repo (Node 22, **fuera de `src/`**, no entra al build de Vite).
+- Acceso: `https://api.galaxia.orangetech.com.ar` por **Cloudflare Tunnel** → servicio local en
+  **puerto 5198** (libre; el 5199 es del dev de Vite), como **servicio systemd de usuario** (sin sudo).
+  ⚠️ A definir en `E0`: el túnel actual (su `config.yml` no es legible sin sudo) o **túnel propio** de xv-galaxia.
+- Datos: **`servidor/datos/rsvp.json`** y **`musica.json`** (escritura atómica: temporal + `rename`; copia diaria).
+  Con ~150 invitados sobra JSON; cero dependencias de base. `servidor/datos/` va en `.gitignore`.
+- Endpoints chicos:
+  - `POST /api/rsvp` → guarda una confirmación; responde **sólo** `{ok, estrellas}` (total, nunca nombres).
+  - `GET /api/cielo` → `{estrellas, temas}` para el mapa (§6).
+  - `POST /api/musica` → guarda el tema elegido; responde `{ok, temas}`.
+  - `GET /admin?llave=…` → **listado en HTML** (fecha · apellido y nombre · Sí/No · total) con botón **CSV** (`/admin/lista.csv?llave=…`).
+    `llave` larga y aleatoria en variable del servicio (nunca en el repo), `X-Robots-Tag: noindex`.
+- **Reglas de cuidado:** CORS sólo `https://galaxia.orangetech.com.ar` (+ `http://localhost:5199` en dev);
+  freno por IP (10 envíos/min); campo trampa (honeypot) invisible; cuerpo ≤ 2 KB; validación de texto
+  (2–40 letras, se normaliza a "Apellido, Nombre"); **si el mismo apellido+nombre confirma dos veces, se actualiza, no se duplica**.
+- **Mail por confirmación (a definir si entra en `E0` o va aparte):** cada "Sí" (y los "No", si se quiere) dispara
+  un mail al anfitrión: *"Confirmó: Pérez, Ana · 20/12 14:32 · total: 12"*. Sale por SMTP (casilla + contraseña de
+  aplicación) con `nodemailer` en `servidor/`; si el mail falla, **la confirmación se guarda igual**.
+  Necesita que el usuario pase la casilla y el token/contraseña de aplicación.
+- **Rompe la regla "sin backend propio" (`D-06`/`D-46`)** → se anota decisión nueva (el usuario eligió su servidor).
+
+## 6. El resultado final — "el cielo de Tiana" (cómo se ve lo que va pasando)
+
+Los tres cuerpos que ya existen **quedan igual**; se suman **tres objetos nuevos** que **son la sección y su resultado**:
+
+| Objeto | Sección | Qué se ve al mirar el mapa | Qué pasa al tocar |
 |---|---|---|---|
-| **A · Playlist colaborativa (recomendada para ya)** | El usuario crea una playlist en Spotify y la marca **colaborativa**; en la sección "La banda sonora" va el **link / QR**. Cada invitado agrega el tema desde su Spotify y el DJ ve la lista en Spotify. | **0 backend, 0 código, 0 mantenimiento, $0**. La mejor lista la ve el DJ directo. | Requiere cuenta de Spotify (gratis sirve) y salir del sitio. |
-| **B · Buscador dentro de la invitación** | El invitado escribe "tema — artista"; el sitio busca con **Spotify Web API** (`/v1/search`), elige de la lista y el tema queda guardado (planilla o servidor propio). | Todo dentro de la invitación, sin cuenta Spotify. | Necesita **Client ID + Secret** (app de Spotify gratis) y **un proxy/backend** para no exponer el Secret; más tramos y mantenimiento; respetar límites de la API. |
+| 🌕 **Luna** | **La cita** (cuándo y dónde) | — | abre La cita |
+| 🪐 **Júpiter** | **El brillo** (cómo venir) | — | abre El brillo |
+| 💍 **Saturno** | **Un detalle** (regalos) | — | abre Un detalle |
+| ✨ **Constelación "Tu estrella"** | **Confirmación** | **una estrella por cada persona que confirmó**; la constelación se enciende y crece con cada "Sí" | abre la tarjeta para confirmar · muestra el total ("12 estrellas") |
+| ☄️ **Cometa "La banda sonora"** | **Música de invitados** | la cola del cometa suma **una chispa por cada tema propuesto** | abre el buscador de música |
+| 🌑 **Planeta "La memoria"** | **Cápsula de fotos** (⏸️ stand by) | cuando estén las fotos: **una luna chica por foto** orbitando el planeta | abre la cápsula |
 
-**Recomendación:** **A** ahora (se puede construir en un tramo minúsculo), y **B** sólo si el usuario quiere el buscador embebido. En los dos casos, `evento.ts` guarda el link/flag.
+- **El resultado final es el mapa**: cuantas más confirmaciones y más temas, más se enciende el cielo. No hay
+  pantalla aparte: los objetos *son* la metadata viva, con su nombre y el número al lado (ej. *"Tu estrella · 12"*).
+- **Privacidad (`D-42`/`D-44`) se mantiene:** el sitio muestra **sólo totales**, nunca nombres de invitados.
+  Los nombres viven en el servidor, se ven en `/admin` y en el mail/CVS.
+- **Los objetos nuevos son más chicos** y viven en la franja de abajo del mapa, con la etiqueta siempre legible en
+  celular (el mapa no hace scroll; tres cuerpos grandes + tres objetos chicos con etiqueta). Si en el celular
+  queda apretado, se agrupan en una **constelación-franja** clickeable que lleva a cada sección. Ajuste fino en `V1`.
+- **Solo mirar** siempre: confirmar o proponer un tema es opcional; navegar el cielo no pide nada.
 
-## 5. Confirmación de asistencia — ¿servidor?
-
-**No hace falta un servidor** para 100 invitados, pero **sí se puede usar el servidor propio**. Dos caminos:
-
-| Opción | Cómo | Pro | Contra |
-|---|---|---|---|
-| **1 · Google Apps Script + Google Sheet** (recomendada) | Apps Script `doPost` escribe en una planilla. Cero infra. | $0, sin mantenimiento, la lista se ve en Google. | Otro dominio; difícil de versionar. |
-| **2 · Servidor propio (`server-tic`)** | Endpoint chico (ej. Node + SQLite o JSON) detrás del túnel de Cloudflare, subdominio o path propio (`https://…/api/rsvp`), CORS sólo para `galaxia.orangetech.com.ar`, freno por IP/día, honeypot y export CSV. | Control y datos propios; ya hay servidor y experiencias parecidas. | Hay que mantener backup, permisos y disponibilidad; **rompe la regla actual** ("sin backend propio", `D-06`) → se anota decisión nueva. |
-
-- **Qué se pide (mínimo, como pidió el usuario):** **nombre completo** + **¿venís? (Sí / No)** + fecha.
-  Sin cantidad de pases. Sin mostrar nombres en pantalla: al confirmar **se enciende una estrella** y se
-  muestra solo el **total** (`D-42`/`D-44`); los nombres sólo en la planilla/base. "Solo mirar" siempre.
-- **Decisión del usuario:** ¿opción **1** (Apps Script) o **2** (servidor propio)? Si es la 2: ¿en qué
-  dominio/path y qué se usa para guardar (SQLite recomendado / JSON / otra)?
-
----
-
-## 6. Los tramos (uno por commit, en este orden)
+## 7. Los tramos (uno por commit, en este orden)
 
 | # | Tramo | Qué entra | Terminado cuando | Estado |
 |---|---|---|---|---|
-| **D1** | Vestimenta libre | "Vengan como quieras" + "Tiana va de azul noche"; **sale la paleta** | *Cómo venir* lo dice y no queda ninguna regla de dress code | 🟢 listo para arrancar |
-| **D2** | Lugar real | `lugar`, `direccion`, `maps` de La Teresa Eventos + hora (falta) | *La cita* muestra el lugar y *Cómo llegar* abre Google Maps | ⏳ falta hora/pin |
+| **D1** | Vestimenta libre | "Vengan como quieran" + "Tiana va de azul noche"; **sale la paleta** (`evento.ts` + `Universo.tsx`) | *Cómo venir* lo dice y no queda ninguna regla de dress code | 🟢 listo |
 | **A1** | Música de fondo | `ambiente.m4a` + desbloqueo en el tap + fade al terminar el video + botón de sonido + memoria | no suena nada antes del gesto; al terminar el video entra en loop; se apaga/prende | 🟢 listo |
-| **E0** | Backend confirmación | Apps Script **o** endpoint en server propio (según decisión) | un "Sí/No" con nombre llega y el repetido no duplica | ⏳ decisión |
-| **E1** | Confirmación + estrella | tarjeta suave con "Solo mirar"; al enviar se enciende una estrella; se recuerda | confirmás y ves tu estrella; al volver a entrar no pregunta | ⏳ |
-| **E2** | El cielo (contador) | píldora fija con el total de estrellas (nunca nombres) | se ve vivo sin exponer datos | ⏳ |
-| **B1** | La banda sonora | link/QR de playlist colaborativa **o** buscador Spotify (opción A/B) | el invitado llega a la playlist o propone el tema | ⏳ decisión A/B |
-| **M0–M1** | Cápsula del tiempo | fotos → AVIF/WebP ≤80 KB sin EXIF → 4º destino en el mapa | ⏸️ stand by (fotos llegan después) | ⏸️ |
+| **E0** | Backend propio | `servidor/` (rsvp, cielo, musica, admin+CSV), CORS, freno, honeypot, systemd, túnel; mail si hay casilla | un "Sí" con nombre llega, se ve en `/admin` y en CSV; repetido no duplica | ⏳ definiciones (túnel, casilla) |
+| **E1** | Confirmación + estrella | tarjeta suave con "Solo mirar"; nombre + apellido + Sí/No; al enviar **se enciende una estrella**; se recuerda | confirmás, ves tu estrella encendida, al volver no pregunta | ⏳ |
+| **E2** | El cielo (contador) | `GET /api/cielo` → total de estrellas y temas; objeto clickeable en el mapa | el total se ve vivo sin exponer datos | ⏳ |
+| **B1** | La banda sonora | buscador **iTunes dentro de la web** (preview 30 s, elegir tema) + `POST /api/musica` | el invitado encuentra, escucha y elige un tema sin salir del sitio | ⏳ |
+| **V1** | El cielo de Tiana (mapa) | los 3 objetos nuevos clickeables (constelación, cometa, planeta) + contadores | cada objeto lleva a su sección y se lee bien en celular | ⏳ |
+| **D2** | Lugar real | `lugar`, `direccion`, `maps` de La Teresa Eventos + hora | *La cita* muestra el lugar y *Cómo llegar* abre Google Maps | ⏳ falta hora/pin |
+| **M0–M1** | Cápsula del tiempo | fotos → AVIF/WebP ≤80 KB sin EXIF → planeta "La memoria" | se abre la cápsula sin romper el peso | ⏸️ stand by |
 | **Q4** | QA + datos finales | celular real, 4G, ahorro, reduced-motion, dirección confirmada | link listo para mandar | ⏳ |
 
-**Orden sugerido:** D1 → A1 → E0 → E1 → E2 → B1 → D2 (cuando estén hora/pin) → M (cuando lleguen fotos) → Q4.
+**Orden sugerido:** D1 → A1 → E0 → E1 → E2 → B1 → V1 → D2 → M → Q4.
 
-## 7. Reglas que no cambian
+## 8. Lo que necesito del usuario para seguir
+
+1. **OK para arrancar D1** (vestimenta) — es un tramo chico, 2 archivos.
+2. ¿Va la sugerencia *"si les gusta la idea, elegante sport"* o sólo "vengan como quieran" + "Tiana va de azul noche"?
+3. **Hora y recepción** del evento + **confirmar el pin** de La Teresa (¿es sobre Calle 237, Pilar Centro, o Del Viso?) y la fecha real.
+4. **Para E0:** ¿túnel actual o túnel propio para `api.galaxia.orangetech.com.ar`? ¿y la **casilla de mail** (para avisarme de cada confirmación)?
+5. **Música:** ¿arranco con iTunes Search (recomendada) o preferís que el buscador pregunte a Deezer vía nuestro servidor?
+
+## 9. Reglas que no cambian
 
 - Un tramo = un commit, `npm run build` verde, **sin push** hasta OK (1 push = 1 deploy de los 500/mes).
 - Primera pantalla ≤ 600 KB · cápsula ≤ 1,8 MB diferida · un solo medio suena a la vez.
 - Fotos de una menor: `noindex`, nombres neutros, sin EXIF/GPS.
 - Cero datos de invitados en el repo · todo apagable desde `evento.ts`.
 - `prefers-reduced-motion` y `saveData` no se rompen nunca.
-- Cambiar de backend (a server propio) se anota en `decisiones.md` (`D-06`/`D-46`).
+- Decisiones nuevas que salen de acá: backend propio (`D-06`/`D-46`), música por iTunes Search, el cielo de Tiana (`D-42`/`D-44` se mantienen).
