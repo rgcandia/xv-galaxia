@@ -241,6 +241,19 @@ async function postRsvp(req, res) {
   }
 
   const clave = normalizar(`${apellido} ${nombre}`)
+  /* D-95 · Una confirmación por dispositivo: si viene `dispositivo` y ese
+     navegador ya había confirmado con otro nombre, se saca su fila anterior
+     antes de seguir (una estrella por celular; cambiar de nombre reemplaza). */
+  const disp =
+    typeof cuerpo.dispositivo === 'string'
+      ? cuerpo.dispositivo.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64)
+      : ''
+  if (disp) {
+    const mio = datos.personas.find((p) => p.dispositivo === disp)
+    if (mio && mio.clave !== clave) {
+      datos.personas = datos.personas.filter((p) => p !== mio)
+    }
+  }
   const existente = datos.personas.find((p) => p.clave === clave)
   const antes = existente ? existente.asistencia : null
   const ahora = new Date().toISOString()
@@ -249,14 +262,17 @@ async function postRsvp(req, res) {
     // Confirma dos veces: se actualiza, no se duplica.
     existente.asistencia = asistencia
     existente.actualizado = ahora
+    if (disp) existente.dispositivo = disp
   } else {
-    datos.personas.push({
+    const fila = {
       clave,
       nombre,
       apellido,
       asistencia,
       fecha: ahora,
-    })
+    }
+    if (disp) fila.dispositivo = disp
+    datos.personas.push(fila)
   }
   escribir(ARCHIVO_RSVP, datos)
 

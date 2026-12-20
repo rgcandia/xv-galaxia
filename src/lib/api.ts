@@ -43,7 +43,13 @@ export type Confirmacion = {
 export async function enviarRsvp(
   datos: Confirmacion & { hp?: string },
 ): Promise<{ estrellas: number }> {
-  const r = await pedir<{ ok?: boolean; estrellas: number; error?: string }>('/api/rsvp', datos)
+  /* D-95 · Igual que la música (D-93): la confirmación viaja con el id de este
+     navegador, así un celular enciende una sola estrella aunque cambie el nombre. */
+  const dispositivo = idDispositivo()
+  const r = await pedir<{ ok?: boolean; estrellas: number; error?: string }>('/api/rsvp', {
+    ...datos,
+    dispositivo,
+  })
   if (!r.ok) throw new Error(r.error || 'no se pudo enviar')
   return { estrellas: r.estrellas }
 }

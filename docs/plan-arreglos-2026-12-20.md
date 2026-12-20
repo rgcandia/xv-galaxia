@@ -114,6 +114,7 @@ interno de WhatsApp, `prefers-reduced-motion`, contraste de textos, accesibilida
 | 3 | **FIX-3** · adelantos a prueba de iOS/4G | 2 | 60 | 1 | ✅ |
 | 4 | **FIX-4** · un tema por dispositivo | 3 | 50 | 1 | ✅ |
 | 5 | **V2** · constelación abierta (opción A) | 4 | 90 | 1 | ✅ |
+| 6 | **FIX-5** · una confirmación por dispositivo (RSVP con id) | 3 | 25 | 1 | ✅ |
 
 **Regla de esta tanda:** un tramo = un commit local en `main`, build verde (`npm run build`), una línea en
 `docs/bitacora.md` y `AHORA.md` al día. **Sin push** hasta que el usuario lo pida (1 push = 1 deploy).
