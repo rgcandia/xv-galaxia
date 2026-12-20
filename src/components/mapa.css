@@ -450,6 +450,18 @@
   animation: titilar-punto 3.2s ease-in-out infinite;
 }
 
+/* V1 · Una chispa en la cola del cometa por cada tema propuesto. */
+.cometa .astro .chispa {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  margin: -1px 0 0 -1px;
+  border-radius: 50%;
+  background: #dcefff;
+  box-shadow: 0 0 6px 1px rgba(170, 215, 255, 0.8);
+  animation: titilar-punto 4.2s ease-in-out infinite;
+}
+
 @keyframes titilar-punto {
   0%,
   100% {

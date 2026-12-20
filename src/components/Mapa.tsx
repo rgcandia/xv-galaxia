@@ -419,7 +419,17 @@ export default function Mapa({
         } ${enCasa === 'musica' ? 'en-casa' : ''}`}
         onClick={(e) => viajar('musica', e.currentTarget)}
       >
-        <span className="astro" aria-hidden="true" />
+        <span className="astro" aria-hidden="true">
+          {/* V1 · La cola suma una chispa por cada tema propuesto. */}
+          {cielo &&
+            Array.from({ length: Math.min(cielo.temas, 10) }).map((_, i) => (
+              <i
+                key={i}
+                className="chispa"
+                style={{ left: `${46 - (i + 1) * 9}%`, top: `${50 - (i + 1) * 2.6}%` }}
+              />
+            ))}
+        </span>
         <span className="astro-nombre">
           {p.musica.nav}
           {cielo && cielo.temas > 0 ? ` · ${cielo.temas}` : ''}
