@@ -13,8 +13,8 @@ import {
  *
  * Pide sólo nombre, apellido y "¿venís? sí/no": nada de teléfono, mail ni
  * cantidad de pases (decisión 2026-12-20). El servidor guarda los nombres y
- * devuelve sólo el total de estrellas; acá se muestra el nombre que la persona
- * escribió (es su propio dispositivo) y el total.
+ * guarda la respuesta sin devolver cifras (N1); acá se muestra el nombre que
+ * la persona escribió (es su propio dispositivo).
  * Si la persona vuelve a entrar, recuerda su respuesta y deja cambiarla.
  */
 export default function Confirmacion() {
@@ -26,7 +26,6 @@ export default function Confirmacion() {
   const [error, setError] = useState('')
   const [mia, setMia] = useState<MiConfirmacion | null>(() => leerConfirmacion())
   const [editando, setEditando] = useState(false)
-  const [estrellas, setEstrellas] = useState<number | null>(null)
 
   async function confirmar(asistencia: Asistencia) {
     const n = nombre.replace(/\s+/g, ' ').trim()
@@ -38,12 +37,11 @@ export default function Confirmacion() {
     setEnviando(true)
     setError('')
     try {
-      const r = await enviarRsvp({ nombre: n, apellido: a, asistencia, hp: trampa })
+      await enviarRsvp({ nombre: n, apellido: a, asistencia, hp: trampa })
       const nueva: MiConfirmacion = { nombre: n, apellido: a, asistencia }
       guardarConfirmacion(nueva)
       setMia(nueva)
       setEditando(false)
-      setEstrellas(r.estrellas)
     } catch {
       setError('No se pudo enviar. Revisá la conexión y probá de nuevo.')
     } finally {
@@ -150,11 +148,6 @@ export default function Confirmacion() {
             {mia!.nombre} {mia!.apellido} ·{' '}
             {mia!.asistencia === 'si' ? 'Sí, voy' : 'No puedo'}
           </p>
-          {estrellas !== null && (
-            <p className="dato-chico">
-              {estrellas === 1 ? '1 estrella encendida' : `${estrellas} estrellas encendidas`}
-            </p>
-          )}
           <button type="button" className="cambiar" onClick={cambiar}>
             Cambiar respuesta
           </button>

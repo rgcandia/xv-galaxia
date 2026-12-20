@@ -4,7 +4,7 @@ import { enviarTema, guardarTemaElegido, leerTemaElegido, type TemaElegido } fro
 import { buscarTemas, type TemaItunes } from '../lib/itunes'
 
 /**
- * B1 · "La banda sonora": el invitado busca un tema y lo propone para el DJ.
+ * B1 · "La banda sonora": el invitado busca un tema y lo suma a la lista del cumple.
  *
  * - Búsqueda mientras escribe (espera 650 ms y cancela lo anterior).
  * - Cada resultado se puede **escuchar 30 s** (preview de iTunes): mientras
@@ -28,7 +28,6 @@ export default function Musica({
   const [enviando, setEnviando] = useState(false)
   const [mia, setMia] = useState<TemaElegido | null>(() => leerTemaElegido())
   const [editando, setEditando] = useState(false)
-  const [temasTotal, setTemasTotal] = useState<number | null>(null)
   /* D-92 · Un solo elemento de audio reutilizable para todos los adelantos
      (antes se creaba un `new Audio` por clic: quedaban elementos vivos y en
      iOS `pause()` a veces no alcanzaba). `sonandoPrevioRef` evita avisarle dos
@@ -203,12 +202,11 @@ export default function Musica({
     setEnviando(true)
     setError('')
     try {
-      const r = await enviarTema({ tema: t.tema, artista: t.artista, url: t.url })
+      await enviarTema({ tema: t.tema, artista: t.artista, url: t.url })
       const elegido: TemaElegido = { tema: t.tema, artista: t.artista }
       guardarTemaElegido(elegido)
       setMia(elegido)
       setEditando(false)
-      setTemasTotal(r.temas)
     } catch {
       setError('No se pudo guardar tu tema. Probá de nuevo en un rato.')
     } finally {
@@ -303,11 +301,6 @@ export default function Musica({
           <p className="dato-chico">
             {mia!.artista} — {sec.gracias}
           </p>
-          {temasTotal !== null && (
-            <p className="dato-chico">
-              {temasTotal === 1 ? '1 tema propuesto' : `${temasTotal} temas propuestos`}
-            </p>
-          )}
           <button type="button" className="cambiar" onClick={cambiar}>
             Cambiar tema
           </button>

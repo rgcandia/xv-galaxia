@@ -384,7 +384,6 @@ export default function Mapa({
         </span>
         <span className="astro-nombre">
           {p.estrella.nav}
-          {cielo && cielo.estrellas > 0 ? ` · ${cielo.estrellas}` : ''}
         </span>
       </button>
 
@@ -410,7 +409,6 @@ export default function Mapa({
         </span>
         <span className="astro-nombre">
           {p.musica.nav}
-          {cielo && cielo.temas > 0 ? ` · ${cielo.temas}` : ''}
         </span>
       </button>
     </section>
