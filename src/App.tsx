@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Starfield from './components/Starfield'
 import Mapa from './components/Mapa'
 import Sonido from './components/Sonido'
@@ -39,21 +39,32 @@ export default function App() {
      `sonando` es el estado visible del botón. */
   const musicaRef = useRef<Musica | null>(null)
   const [sonando, setSonando] = useState(false)
+  /* D-90 · El estado también vive en un ref: `alPrevio` se pasa a `Universo`
+     (y de ahí a `Musica`) y el `useEffect` de limpieza de `Musica` lo captura
+     en el primer render. Con el `useState` solo, esa captura vieja tenía
+     `sonando=true` y al salir de la sección reanudaba la música aunque la
+     hubieras apagado. El ref siempre lee el valor de ahora. */
+  const sonandoRef = useRef(false)
 
   function musica(): Musica {
     if (!musicaRef.current) musicaRef.current = crearMusica()
     return musicaRef.current
   }
 
+  function cambiaSonando(v: boolean) {
+    sonandoRef.current = v
+    setSonando(v)
+  }
+
   function alternarSonido() {
     const m = musica()
-    if (sonando) {
+    if (sonandoRef.current) {
       recuerdaMusica(false)
-      setSonando(false)
+      cambiaSonando(false)
       m.apagar(450)
     } else {
       recuerdaMusica(true)
-      setSonando(true)
+      cambiaSonando(true)
       void m.encender(700)
     }
   }
@@ -63,10 +74,18 @@ export default function App() {
     if (fase !== 'revelado' || !quiereMusica()) return
     musica()
       .encender(2600)
-      .then(() => setSonando(true))
-      .catch(() => setSonando(false))
+      .then(() => cambiaSonando(true))
+      .catch(() => cambiaSonando(false))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fase])
+
+  /* Estable a propósito (dependencias vacías): lee el estado por el ref. */
+  const alPrevio = useCallback((activo: boolean) => {
+    const m = musicaRef.current
+    if (!m) return
+    if (activo) m.pausar()
+    else if (sonandoRef.current) m.reanudar()
+  }, [])
 
   /* Si la pestaña se va a segundo plano, la música se calla y vuelve al volver. */
   useEffect(() => {
@@ -74,11 +93,11 @@ export default function App() {
       const m = musicaRef.current
       if (!m) return
       if (document.hidden) m.pausar()
-      else if (sonando) m.reanudar()
+      else if (sonandoRef.current) m.reanudar()
     }
     document.addEventListener('visibilitychange', onVis)
     return () => document.removeEventListener('visibilitychange', onVis)
-  }, [sonando])
+  }, [])
 
   const enViaje = fase === 'warp' || fase === 'flash'
 
@@ -208,7 +227,11 @@ export default function App() {
     window.setTimeout(() => setFase('revelado'), DUR_TRAGAR)
   }
 
+  /* D-90 · Saltar también es un gesto válido: si el invitado se saltea el
+     video, el audio tiene que quedar desbloqueado igual (si no, en iOS la
+     música no arranca nunca). */
   function saltar() {
+    musica().desbloquear()
     entrar()
   }
 
@@ -396,12 +419,7 @@ export default function App() {
           }}
           /* B1 · Mientras suena un adelanto de 30 s, la música de fondo se
              calla; al terminar, vuelve si estaba encendida. */
-          alPrevio={(activo) => {
-            const m = musicaRef.current
-            if (!m) return
-            if (activo) m.pausar()
-            else if (sonando) m.reanudar()
-          }}
+          alPrevio={alPrevio}
         />
       ))}
 

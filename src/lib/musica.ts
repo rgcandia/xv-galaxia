@@ -87,24 +87,33 @@ export function crearMusica() {
     else if (audio) audio.volume = Math.max(0, Math.min(1, v))
   }
 
+  /* D-90 · En iOS el contexto no queda en 'suspended' después de una
+     interrupción (llamada, otra app, bloqueo): queda en 'interrupted'. Se pide
+     resume() siempre que no esté corriendo; si ya corre, no hace nada. */
   function reanudarContexto() {
-    if (!ctx || ctx.state !== 'suspended') return
+    if (!ctx || ctx.state === 'running') return
     const r = ctx.resume()
     if (r && typeof r.catch === 'function') r.catch(() => {})
   }
 
+  /* D-90 · El fundido va con setInterval y no con requestAnimationFrame: con
+     la pestaña oculta el rAF no corre y el fundido quedaba a mitad de camino
+     (la música se quedaba con el volumen de ese instante para siempre). El
+     intervalo se clampa a ~1 s en segundo plano, pero termina igual. */
   function fundir(hasta: number, ms: number, fin?: () => void) {
     const id = ++fundido
     const desde = volumen
     const t0 = performance.now()
-    const paso = (ahora: number) => {
+    const paso = () => {
       if (id !== fundido) return
-      const t = Math.min(1, (ahora - t0) / ms)
+      const t = Math.min(1, (performance.now() - t0) / ms)
       aplicar(desde + (hasta - desde) * t)
-      if (t < 1) requestAnimationFrame(paso)
-      else fin?.()
+      if (t < 1) return
+      window.clearInterval(reloj)
+      fin?.()
     }
-    requestAnimationFrame(paso)
+    const reloj = window.setInterval(paso, 16)
+    paso()
   }
 
   return {
