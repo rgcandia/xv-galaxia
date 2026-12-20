@@ -220,8 +220,6 @@ export default function Universo({
               </button>
               <p className="dato-chico">{evento.regalos.titular}</p>
             </div>
-
-            <p className="pie">{evento.secciones.pie}</p>
           </>
         )}
       </div>

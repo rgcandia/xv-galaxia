@@ -148,6 +148,9 @@ export default function Confirmacion() {
             {mia!.nombre} {mia!.apellido} ·{' '}
             {mia!.asistencia === 'si' ? 'Sí, voy' : 'No puedo'}
           </p>
+          {mia!.asistencia === 'si' && (
+            <p className="pie-eco">{evento.secciones.pie}</p>
+          )}
           <button type="button" className="cambiar" onClick={cambiar}>
             Cambiar respuesta
           </button>

@@ -281,7 +281,7 @@ export default function Musica({
                       onClick={() => elegir(t)}
                       disabled={enviando}
                     >
-                      Elegir
+                      Sumar
                     </button>
                   </div>
                 </li>

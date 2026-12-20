@@ -55,7 +55,7 @@ export const evento = {
       titulo: 'Cuándo y dónde',
       // 🟡 hora y recepción: provisionales (faltan los datos reales).
       hora: '21:00 hs',
-      recepcion: 'Recepción a las 20:30',
+      recepcion: 'Recepción desde las 20:30 hs',
       /* D2 · Lugar confirmado por el usuario (2026-12-20): la ficha de Google
          Maps "La Teresa Eventos" existe con esta dirección. El link de Maps que
          pasó el usuario tiene las coords caídas en Del Viso: cuando confirme el
@@ -65,18 +65,18 @@ export const evento = {
       maps: 'https://www.google.com/maps/search/?api=1&query=La+Teresa+Eventos%2C+Calle+237%2C+B1629+Pilar+Centro%2C+Buenos+Aires',
     },
     orbita: {
-      nav: 'El brillo',
+      nav: 'Qué me pongo',
       eyebrow: 'Órbita',
-      titulo: 'Cómo venir',
+      titulo: 'Qué me pongo',
       /** D-83 · Vestimenta libre (pedido del usuario, 2026-12-20): fuera la paleta y el "blanco reservado". */
-      estilo: 'Vengan como quieras',
+      estilo: 'Vení como quieras',
       texto: 'Tiana va de azul noche.',
     },
     senal: {
       nav: 'Un detalle',
       eyebrow: 'Señal',
-      titulo: 'Un mensaje al universo',
-      texto: 'Tu presencia es el regalo. Si además querés dejarme algo:',
+      titulo: 'Si querés hacerme un regalo',
+      texto: 'Tu presencia es el regalo. Si querés sumar algo más:',
     },
     /** B1 · La banda sonora: cada invitado busca y suma un tema para el cumple
         (pedido del usuario, 2026-12-20). La búsqueda usa iTunes Search: gratis,
@@ -86,7 +86,7 @@ export const evento = {
       eyebrow: 'Banda sonora',
       titulo: 'Elegí un tema para escuchar en el cumple',
       texto: 'Buscá la canción, escuchá un pedacito y sumala. Una por persona.',
-      gracias: 'la sumamos a la lista.',
+      gracias: 'ya está en la lista.',
     },
     /** E1 · Confirmación de asistencia (pedido del usuario, 2026-12-20).
         Se pide nombre y apellido, y sólo "¿venís? sí/no". Sin teléfono ni mail. */
