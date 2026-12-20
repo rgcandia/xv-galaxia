@@ -277,7 +277,7 @@ async function postRsvp(req, res) {
   escribir(ARCHIVO_RSVP, datos)
 
   const total = estrellas()
-  json(res, 200, { ok: true, estrellas: total })
+  json(res, 200, { ok: true, estrellas: Math.min(total, TOPE_ESTRELLAS) })
 
   // Aviso al anfitrión: sólo si cambió de estado a "sí" (o es nueva y dice "si").
   if (asistencia === 'si' && antes !== 'si') {
@@ -286,11 +286,16 @@ async function postRsvp(req, res) {
 }
 
 /* ── GET /api/cielo ───────────────────────────────────────────────────────── */
+/* N2 · La API pública sólo devuelve el TOPE que dibuja las luces (9 estrellas
+   del asterismo, 10 chispas del cometa). Los totales reales se ven únicamente
+   en /admin (con la llave). */
+const TOPE_ESTRELLAS = 9
+const TOPE_TEMAS = 10
 function getCielo(_req, res) {
   const p = rsvps().personas
   json(res, 200, {
-    estrellas: p.filter((x) => x.asistencia === 'si').length,
-    temas: temas().temas.length,
+    estrellas: Math.min(p.filter((x) => x.asistencia === 'si').length, TOPE_ESTRELLAS),
+    temas: Math.min(temas().temas.length, TOPE_TEMAS),
   })
 }
 
@@ -301,7 +306,7 @@ async function postMusica(req, res) {
 
   const datos = temas()
   if (typeof cuerpo.hp === 'string' && cuerpo.hp.trim() !== '') {
-    json(res, 200, { ok: true, temas: datos.temas.length })
+    json(res, 200, { ok: true, temas: Math.min(datos.temas.length, TOPE_TEMAS) })
     return
   }
 
@@ -339,7 +344,7 @@ async function postMusica(req, res) {
     datos.temas.push(fila)
   }
   escribir(ARCHIVO_MUSICA, datos)
-  json(res, 200, { ok: true, temas: datos.temas.length })
+  json(res, 200, { ok: true, temas: Math.min(datos.temas.length, TOPE_TEMAS) })
 }
 
 /* ── Admin: listado HTML + CSV ────────────────────────────────────────────── */

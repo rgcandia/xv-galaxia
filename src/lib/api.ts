@@ -3,7 +3,8 @@
  *
  * En desarrollo habla con el server local (`localhost:5198`); en producción
  * con `https://galaxia-api.alejndrogcandia.online` (túnel propio del server; se puede pisar con
- * `VITE_API`). La API pública NUNCA devuelve nombres: sólo totales (`estrellas`, `temas`).
+ * `VITE_API`). La API pública NUNCA devuelve nombres ni totales reales: sólo el tope de luces
+ * (`estrellas` ≤ 9, `temas` ≤ 10; N2). Los totales se ven en `/admin`.
  */
 const BASE =
   (import.meta.env.VITE_API as string | undefined) ||
@@ -54,7 +55,7 @@ export async function enviarRsvp(
   return { estrellas: r.estrellas }
 }
 
-/** GET /api/cielo → sólo totales. */
+/** GET /api/cielo → sólo el tope que dibuja las luces (N2). */
 export async function leerCielo(): Promise<{ estrellas: number; temas: number }> {
   const r = await pedir<{ estrellas: number; temas: number }>('/api/cielo')
   return { estrellas: Number(r.estrellas) || 0, temas: Number(r.temas) || 0 }
