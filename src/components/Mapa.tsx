@@ -4,7 +4,7 @@ import { evento } from '../evento'
 import type { Vista } from './Universo'
 import Fugaces from './Fugaces'
 import Starfield from './Starfield'
-import { medirRincon } from '../lib/rincon'
+import { medirRincon, medirRinconDeSalida } from '../lib/rincon'
 import { leerCielo } from '../lib/api'
 import Asterismo, { ASTERISMO } from './Asterismo'
 import './mapa.css'
@@ -188,7 +188,8 @@ export default function Mapa({
     const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const dur = reducido ? DUR_VUELO.reducido : DUR_VUELO.normal
     const r = astro.getBoundingClientRect()
-    const rincon = medirRincon(volverDe)
+    /* V1 · desde donde estaba el cuerpo en la sección (incluye `derivar`) */
+    const rincon = medirRinconDeSalida(volverDe)
 
     /* S23 · La caja conserva el tamaño de CASA (no el del rincón) y se centra
        dentro del rincón. Así el `.astro` nunca cambia de tamaño de maquetado:

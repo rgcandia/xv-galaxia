@@ -460,10 +460,12 @@
 }
 
 .asterismo .punto {
+  /* V1 · proporcional a la caja (≈3 px a 109 px): así el punto no cambia de
+     tamaño cuando el asterismo viaja a la caja grande del rincón (172 px). */
   position: absolute;
-  width: 3px;
-  height: 3px;
-  margin: -1.5px 0 0 -1.5px;
+  width: 2.75%;
+  height: 2.75%;
+  translate: -50% -50%;
   border-radius: 50%;
   background: rgba(190, 225, 255, 0.42);
 }

@@ -37,3 +37,24 @@ export function medirRincon(vista?: string): Rincon {
     tam,
   }
 }
+
+/* V1 · El rincón de la sección respira con `derivar` (±8/10 px) y el CSS puede
+   variar con la barra de scroll o `--alto-vista`. Antes de irse, `Universo`
+   guarda dónde estaba DE VERDAD el planeta/asterismo en el rincón; la vuelta
+   arranca de ahí (un solo cuadro de diferencia con el último de la sección) y
+   el rincón teórico queda de respaldo. Se consume una sola vez. */
+let salida: { vista: string; rincon: Rincon } | null = null
+
+export function recordarSalida(vista: string): void {
+  const el = document.querySelector<HTMLElement>('.universo .planeta-fondo')
+  if (!el) return
+  const r = el.getBoundingClientRect()
+  if (!r.width) return
+  salida = { vista, rincon: { left: r.left, top: r.top, tam: r.width } }
+}
+
+export function medirRinconDeSalida(vista: string): Rincon {
+  const real = salida && salida.vista === vista ? salida.rincon : null
+  salida = null
+  return real ? { ...real } : medirRincon(vista)
+}

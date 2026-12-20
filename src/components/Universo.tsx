@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { recordarSalida } from '../lib/rincon'
 import { evento } from '../evento'
 import Confirmacion from './Confirmacion'
 import Musica from './Musica'
@@ -96,6 +97,7 @@ export default function Universo({
       /* sin audio */
     }
 
+    recordarSalida(vista) // V1 · el rincón real (con `derivar`) para la vuelta
     setSaliendo(true)
     window.setTimeout(onVolver, 380)
   }
