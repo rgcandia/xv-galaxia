@@ -1,4 +1,4 @@
-# AHORA · 2026-12-20 21:30 · último push `43bc36e`→`dee352b` (M5); abierto: plan música *Peace* (M6, 🟡 propuesta)
+# AHORA · 2026-12-20 21:32 · cierre del día · M6 (*Peace*) aplicado y en push
 
 > Puerta de entrada. Si algo no está acá, no es el trabajo de hoy.
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)
@@ -10,7 +10,8 @@
 > - **M5** (2026-12-20, mismo día, OK del usuario): la música pasó al **tema casi entero** — *Day One* **53–193 s**, loop de 140 s, `public/media/ambiente4.m4a` (1,15 MB, 64 kbps, −21,1 LUFS, pico −1,8 dBFS); se borraron `ambiente3.m4a` y los recortes `prueba-c*.m4a` (`D-103`). Página ~2,7 MB (tope 3 MB); el audio entra recién al terminar el video.
 > - **Falta:** que el usuario escuche la música nueva en el celular real (Q4).
 
-> 🆕 **Música: *Peace* (Jeremy Zuckerman) — 🟡 propuesta verificada, sin código hasta OK** (2026-12-20 21:30).
+> 🆕 **Música: *Peace* (Jeremy Zuckerman) — ✅ aplicada y en `main`** (2026-12-20 21:32, `M6`, opción A aprobada: "apliquemos tu recomendación").
+> *Peace* (Avatar: TLA – Book 3: Fire), tramo **141–347 s** = **206 s** con los tres clímax y el final, `public/media/ambiente5.m4a` (48 kbps, 1,28 MB, −19,7 LUFS, pico −1,5 dBFS), se borra `ambiente4.m4a`, `D-104`. Página ~2,95 MB (tope 3 MB). **Falta:** escucharlo en el celular real (Q4).
 > Pedido: "me pidieron cambiar la música, poner de fondo Peace de Jeremy Zuckerman… armame un plan, verificalo".
 > Plan: [`docs/plan-musica-peace-2026-12-20.md`](docs/plan-musica-peace-2026-12-20.md). Verificado: existe (*Avatar: The Last Airbender – Book 3: Fire*, track 37/38, 357 s), se bajó (`material/raw/audio/peace-oficial.webm`, 358 s) y **es la misma grabación que el adelanto de Apple Music** (correlación 1,00 en 149 s). Peso: la página hoy está en 2,80 MB y el tope es 3 MB → el audio nuevo tiene que quedar ≤ ~1,3 MB.
 > Opciones medidas: **A (recomendada)** 141–347 s = 206 s a 48 kbps = 1,28 MB (los 3 clímax y el final; página ~2,98 MB) · B 106–347 s · C el tema completo 0–347 s (2,16 MB, página 3,6 MB) · D 266–347 s (0,67 MB). Tramo `M6`: `ambiente5.m4a`, `musica.ts`, `D-104`, bitácora, push (1 deploy).

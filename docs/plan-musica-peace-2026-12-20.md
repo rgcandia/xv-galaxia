@@ -1,6 +1,6 @@
 # Plan · Música de fondo = *Peace* (Jeremy Zuckerman) — 2026-12-20
 
-> **Estado:** 🟡 **propuesta verificada, sin código hasta OK del usuario.**
+> **Estado:** ✅ **aplicado** (2026-12-20, OK del usuario: "apliquemos tu recomendación"): opción **A**, `M6`, `public/media/ambiente5.m4a` (206 s, 1 279 906 bytes, −19,7 LUFS, pico −1,5 dBFS), `D-104`. Detalle en `docs/bitacora.md`.
 > Pedido: *"me pidieron cambiar la música, poner de fondo Peace de Jeremy Zuckerman. ¿Es posible? Armame un plan, verificalo."*
 > Nada de esto tocó la web ni producción: la verificación se hizo en `/tmp` y en `material/raw/audio/` (fuera de git).
 
@@ -57,7 +57,7 @@ Conclusión: **tiene 3 clímax y un final real** (se apaga en 346–357). No es 
 **Recomendación: A.** Es *Peace* casi entera (falta sólo la intro de 106 s), caen los tres clímax y respeta el tope de 3 MB. El arranque en 141 s es un fade de 1 s que entra al primer clímax; el final se apaga solo en 346–347 y el loop vuelve a 141 s.
 Si el pedido es "el tema completo sí o sí", es **C** (la página quedaría en 3,6 MB; se puede bajar a 40 kbps → 1,8 MB si hiciera falta).
 
-## 5 · Tramo `M6` (si hay OK)
+## 5 · Tramo `M6` ✅ aplicado
 
 | Paso | Archivo | Qué |
 |---|---|---|

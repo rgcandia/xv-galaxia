@@ -14,10 +14,10 @@
  * - La preferencia se guarda en `localStorage`; por defecto encendida, salvo
  *   que el navegador pida ahorro de datos.
  */
-/* M5 · nombre nuevo a propósito: los `ambiente*.m4a` anteriores quedan en la
+/* M6 · nombre nuevo a propósito: los `ambiente*.m4a` anteriores quedan en la
    caché de los navegadores hasta 7 días (ver docs/entornos.md).
-   Day One (Interstellar Theme), 53–193 s: el tema casi entero (D-103). */
-const SRC = '/media/ambiente4.m4a'
+   Peace (Jeremy Zuckerman), 141–347 s: 206 s con los tres clímax (D-104). */
+const SRC = '/media/ambiente5.m4a'
 const VOLUMEN = 0.5
 const CLAVE = 'xv-galaxia:musica'
 
