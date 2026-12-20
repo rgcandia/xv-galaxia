@@ -1,7 +1,9 @@
 # Plan · Cambios pedidos (2026-12-20) · v3
 
-> **Estado:** 📋 plan propuesto · **ningún tramo se construye sin OK explícito**
-> **Fecha:** 2026-12-20 (v3, 14:20)
+> **Estado:** ✅ **construido** — D1, A1, E1, E2, B1, V1 y D2 hechos (un commit por tramo, en local, **sin push**).
+> `E0` código listo y probado, **falta publicarlo** (túnel `api.galaxia.orangetech.com.ar` + casilla SMTP).
+> `M` (cápsula) ⏸️ stand by hasta que lleguen las fotos. `Q4` pendiente: QA en celular real + datos que faltan.
+> **Fecha:** 2026-12-20 (v4, 14:45)
 > **Manda / lo reemplaza:** manda sobre la parte de **contenido** de [`guia-contenido-2026-11-21.md`](guia-contenido-2026-11-21.md) que toque; el [`plan-invitacion-xv-2026-11-21.md`](plan-invitacion-xv-2026-11-21.md) sigue mandando en fases, cronograma y presupuesto de peso. Las decisiones que salgan de acá se anotan en [`decisiones.md`](decisiones.md).
 
 ---

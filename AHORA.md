@@ -3,7 +3,7 @@
 > Puerta de entrada. Si algo no está acá, no es el trabajo de hoy.
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)
 
-## Plan nuevo (2026-12-20, v3) — 📋 propuesto, espera OK
+## Plan nuevo (2026-12-20) — ✅ construido, sin push · falta publicar el servidor
 
 Decidido por el usuario: **vestimenta libre** ("vengan como quieran" + "Tiana va de azul noche", fuera la paleta),
 **lugar: La Teresa Eventos, Calle 237, B1629 Pilar Centro** (✅ ficha de Google Maps; falta confirmar pin, hora
@@ -13,7 +13,9 @@ y fecha), **música de fondo** (entra al terminar el video, con botón de sonido
 apellido sobre el servidor propio** (`servidor/`, API `api.galaxia.orangetech.com.ar`, listado `/admin` + CSV +
 mail por confirmación), **cada confirmación enciende una estrella** (solo totales, nunca nombres) y **el cielo
 de Tiana**: constelación (confirmación) · cometa (música) · planeta (fotos), clickeables hacia su sección.
-Tramos: ~~D1~~ ✅ → ~~A1~~ ✅ → ~~E0~~ 🟡 código listo (falta publicar: túnel + casilla) → ~~E1~~ ✅ → ~~E2~~ ✅ → ~~B1~~ ✅ → ~~V1~~ ✅ → ~~D2~~ ✅ → M (⏸️ stand by) → **Q4** (QA en celular real + datos que faltan).
+Tramos: ~~D1~~ ✅ → ~~A1~~ ✅ → ~~E0~~ 🟡 código listo (falta publicar: túnel + casilla) → ~~E1~~ ✅ → ~~E2~~ ✅ → ~~B1~~ ✅ → ~~V1~~ ✅ → ~~D2~~ ✅ → M (⏸️ stand by, faltan fotos) → **Q4** (QA en celular real).
+**Hecho hoy (8 commits en `main`, sin push):** vestimenta libre (`D-83`) · música de fondo `ambiente.m4a` 254 KB con fundido y botón (`D-84`) · servidor propio de confirmación + `/admin` + CSV + mail SMTP mínimo (`D-85`) · "Tu estrella": Nombre + Apellido + Sí/No, sin teléfono ni mail (`D-86`) · buscador de música con iTunes dentro de la web, preview 30 s (`D-87`) · **el cielo de Tiana**: constelación (una estrella por confirmación) + cometa (una chispa por tema) · lugar real La Teresa Eventos.
+**Para publicar y cerrar:** (1) túnel `api.galaxia.orangetech.com.ar` → `127.0.0.1:5198` + `systemctl --user` del servicio; (2) casilla SMTP para el aviso por confirmación; (3) hora, recepción, fecha y pin del lugar; (4) ver en celular real (Q4); (5) recién con OK: **un solo push** (1 deploy).
 Detalle y preguntas abiertas: [`docs/plan-cambios-2026-12-20.md`](docs/plan-cambios-2026-12-20.md).
 
 ## Dónde estamos
