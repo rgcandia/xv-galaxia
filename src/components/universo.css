@@ -544,6 +544,13 @@
   height: 100%;
 }
 
+/* V2 (D-94) · En "Tu estrella" el rincón es el asterismo (sin disco): ocupa el
+   mismo rectángulo que ocupaba el planeta. */
+.universo .planeta-fondo .asterismo {
+  width: 100%;
+  height: 100%;
+}
+
 @keyframes derivar {
   0%,
   100% {

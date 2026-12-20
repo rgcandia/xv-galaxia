@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { evento } from '../evento'
 import Confirmacion from './Confirmacion'
 import Musica from './Musica'
+import Asterismo, { ASTERISMO } from './Asterismo'
 import './universo.css'
 
 export type Vista = 'mapa' | 'cuando' | 'vestimenta' | 'regalos' | 'confirmar' | 'musica'
@@ -105,12 +106,18 @@ export default function Universo({
           al 58 % del ancho, con sus capas y su anillo. El vuelo de `Mapa.tsx`
           termina justo sobre este rectángulo, así que el relevo no se ve. */}
       <div key={vista} className={`planeta-fondo ${CUERPO[vista]}`} aria-hidden="true">
+        {/* V2 (D-94) · En "Tu estrella" el rincón es el mismo asterismo del
+            mapa, sin disco: el vuelo aterriza en el mismo rectángulo. */}
         {/* `.superficie` no es adorno: Saturno NO tiene fondo propio en el
             `.astro` (la cara vive en esta capa para poder quedar entre las dos
             mitades del anillo, L7). Sin esta línea, el rincón mostraba el
             anillo y el agujero del anillo: Saturno llegaba y desaparecía.
             En Luna y Júpiter la clase existe pero no está estilada: no hace nada. */}
-        <span className="astro"><span className="superficie" /></span>
+        {vista === 'confirmar' ? (
+          <Asterismo encendidas={ASTERISMO.length} />
+        ) : (
+          <span className="astro"><span className="superficie" /></span>
+        )}
       </div>
 
       <div className="s">

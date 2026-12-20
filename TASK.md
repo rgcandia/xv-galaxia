@@ -62,3 +62,10 @@ trabajan desde acá.
 - **Base de datos propia / backend Node** — la confirmación iba a Apps Script + Sheet. Cero infra.
   ⚠️ Revisado 2026-12-20: el usuario pidió **servidor propio** para la confirmación (plan v3 §5, `E0`).
 - **Tailwind** — CSS plano con variables cubre el caso y pesa 0 en runtime.
+
+## Auditoría de la invitación (2026-12-20) — lo que falta mirar
+
+- Celular real (Android e iOS) con 4G y ahorro de datos: video warp, música de fondo (¿corta cada ~40 s o al cambiar de app?), adelantos de Apple.
+- Navegador interno de WhatsApp / Instagram.
+- `prefers-reduced-motion`: recorrer el sitio con la opción activada.
+- Contraste de textos sobre el cielo, accesibilidad (teclado, lectores) y repaso de la copia.

@@ -6,6 +6,7 @@ import Fugaces from './Fugaces'
 import Starfield from './Starfield'
 import { medirRincon } from '../lib/rincon'
 import { leerCielo } from '../lib/api'
+import Asterismo, { ASTERISMO } from './Asterismo'
 import './mapa.css'
 
 /* ── S9 · El vuelo, en un solo lugar (ida y vuelta) ────────────────────────
@@ -13,17 +14,6 @@ import './mapa.css'
    mismo arco, misma curva, misma duración. Si cada sentido tuviera su propia
    animación, el regreso se sentiría otro viaje (o peor: un corte). */
 const DUR_VUELO = { normal: 1600, reducido: 1000 }
-
-/** E2 · Posición estable de cada estrella encendida dentro de la constelación
-    (pseudo-aleatoria pero SIEMPRE la misma para el mismo índice: si se recarga
-    la página, las estrellas no bailan). */
-function posEstrella(i: number) {
-  const x = Math.abs(Math.sin(i * 127.1 + 311.7) * 43758.5453) % 1
-  const y = Math.abs(Math.sin(i * 269.5 + 183.3) * 43758.5453) % 1
-  return { left: 12 + x * 76, top: 12 + y * 76 }
-}
-
-const MAX_ESTRELLAS = 24
 
 /** smootherstep: arranca y frena SIN aceleración en los extremos. */
 function suave(t: number) {
@@ -388,21 +378,9 @@ export default function Mapa({
         onClick={(e) => viajar('confirmar', e.currentTarget)}
       >
         <span className="astro" aria-hidden="true">
-          {cielo &&
-            Array.from({ length: Math.min(cielo.estrellas, MAX_ESTRELLAS) }).map((_, i) => {
-              const pos = posEstrella(i)
-              return (
-                <i
-                  key={i}
-                  className="punto"
-                  style={{
-                    left: `${pos.left}%`,
-                    top: `${pos.top}%`,
-                    animationDelay: `${(i % 7) * 0.45}s`,
-                  }}
-                />
-              )
-            })}
+          {/* V2 (D-94) · asterismo abierto: se enciende una estrella por
+              confirmación, hasta las nueve del dibujo. */}
+          <Asterismo encendidas={cielo ? Math.min(cielo.estrellas, ASTERISMO.length) : 0} />
         </span>
         <span className="astro-nombre">
           {p.estrella.nav}
