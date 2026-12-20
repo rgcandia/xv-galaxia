@@ -127,7 +127,7 @@ Los tres cuerpos que ya existen **quedan igual**; se suman **tres objetos nuevos
 |---|---|---|---|---|
 | **D1** | Vestimenta libre | "Vengan como quieran" + "Tiana va de azul noche"; **sale la paleta** (`evento.ts` + `Universo.tsx`) | *Cómo venir* lo dice y no queda ninguna regla de dress code | ✅ hecho (`D-83`) |
 | **A1** | Música de fondo | `ambiente.m4a` + desbloqueo en el tap + fade al terminar el video + botón de sonido + memoria | no suena nada antes del gesto; al terminar el video entra en loop; se apaga/prende | ✅ hecho (`D-84`) |
-| **E0** | Backend propio | `servidor/` (rsvp, cielo, musica, admin+CSV), CORS, freno, honeypot, systemd, túnel; mail si hay casilla | un "Sí" con nombre llega, se ve en `/admin` y en CSV; repetido no duplica | ⏳ definiciones (túnel, casilla) |
+| **E0** | Backend propio | `servidor/` (rsvp, cielo, musica, admin+CSV), CORS, freno, honeypot, systemd, túnel; mail si hay casilla | un "Sí" con nombre llega, se ve en `/admin` y en CSV; repetido no duplica | 🟡 código hecho y probado (`D-85`) · falta publicar (túnel) y casilla |
 | **E1** | Confirmación + estrella | tarjeta suave con "Solo mirar"; nombre + apellido + Sí/No; al enviar **se enciende una estrella**; se recuerda | confirmás, ves tu estrella encendida, al volver no pregunta | ⏳ |
 | **E2** | El cielo (contador) | `GET /api/cielo` → total de estrellas y temas; objeto clickeable en el mapa | el total se ve vivo sin exponer datos | ⏳ |
 | **B1** | La banda sonora | buscador **iTunes dentro de la web** (preview 30 s, elegir tema) + `POST /api/musica` | el invitado encuentra, escucha y elige un tema sin salir del sitio | ⏳ |

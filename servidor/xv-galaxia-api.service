@@ -1,0 +1,25 @@
+# Unidad systemd de usuario para la API de la confirmación (E0).
+# Instalar:  cp servidor/xv-galaxia-api.service ~/.config/systemd/user/
+#            systemctl --user daemon-reload && systemctl --user enable --now xv-galaxia-api
+# Completar las variables SMTP (o ponerlas en un EnvironmentFile fuera del repo).
+[Unit]
+Description=xv-galaxia · API de confirmacion (RSVP + temas)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/proyectos/xv-galaxia/servidor
+ExecStart=/home/tic/.nvm/versions/node/v22.23.1/bin/node servidor.mjs
+Restart=always
+RestartSec=3
+Environment=PUERTO=5198
+Environment=HOST=127.0.0.1
+Environment=ORIGENES=https://galaxia.orangetech.com.ar,http://localhost:5199
+# Environment=SMTP_HOST=smtp.gmail.com
+# Environment=SMTP_PUERTO=465
+# Environment=SMTP_USUARIO=
+# Environment=SMTP_CLAVE=
+# Environment=MAIL_PARA=
+
+[Install]
+WantedBy=default.target

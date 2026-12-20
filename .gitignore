@@ -10,3 +10,6 @@ material/raw/video/*.mov
 
 .DS_Store
 *.log
+
+# Datos del servidor de confirmacion (nunca al repo)
+servidor/datos/

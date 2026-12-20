@@ -1,0 +1,13 @@
+{
+  "name": "xv-galaxia-servidor",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Servidor propio de la confirmación de xv-galaxia (RSVP + temas + admin). Sin dependencias.",
+  "scripts": {
+    "start": "node servidor.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
