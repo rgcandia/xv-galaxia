@@ -5,6 +5,18 @@
 
 > 🆕 **Favicon (opción A, estrella de 4 puntas dorada) — ✅ publicado** en el push del 2026-12-20 (`666a04b`): `public/favicon.svg` + `public/apple-touch-icon.png` 180×180 + `index.html`.
 >
+## Plan de redacción + música (2026-12-20) — 🟡 **propuesta, sin código hasta OK**
+
+Plan: [`docs/plan-redaccion-y-musica-2026-12-20.md`](docs/plan-redaccion-y-musica-2026-12-20.md).
+Pedido: revisar la redacción de **todas** las secciones (en vestimenta, «Vengan como quieras» está mal; preguntar si
+la sección es necesaria porque es corta) y que la música de fondo sea **el tema de *Interstellar***, con "el
+estribillo" (la pista se llama *Day One (Interstellar Theme)*; el loop actual —*Where We're Going* 138–182 s— es
+un colchón de órgano sin melodía).
+Propone: **R1** correcciones de texto (`Vení como quieras`, `Qué me pongo`, `Si querés hacerme un regalo`, unificar
+`hs`, sacar el pie de regalos, `ya está en la lista.`) y las 3 opciones para vestimenta (A dejar y arreglar · B
+fusionar en La cita · C sacar; se recomienda A) · **M4-a** 4 recortes de prueba de *Day One* para que el usuario
+elija el estribillo · **M4-b** el loop definitivo (`ambiente3.m4a`, D-100).
+
 ## Plan cifras + vuelta (2026-12-20) — ✅ publicado (`N1` `c13a01e`, `N2` `39046b3`, `V1` `6586a78`, push `e6a76df`→`16796b4`)
 
 Pedido: (1) que **no aparezca el número** de canciones ni de invitados en ningún lado (sólo en `/admin`); (2) el
