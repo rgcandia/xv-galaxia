@@ -19,6 +19,12 @@ Tramos: ~~D1~~ ✅ → ~~A1~~ ✅ → ~~E0~~ 🟡 código listo (falta publicar:
 **Para cerrar:** (1) ~~casilla SMTP~~ **no se manda mail** (`D-89`: el listado se ve en `/admin?llave=…`); (2) hora, recepción, fecha y pin del lugar; (3) ver en celular real (Q4); (4) push con OK.
 Detalle y preguntas abiertas: [`docs/plan-cambios-2026-12-20.md`](docs/plan-cambios-2026-12-20.md).
 
+## Plan abierto (2026-12-20, sin OK) — 🟡 arreglos del cielo
+
+Después de mirarlo en el celular el usuario reportó bugs; se verificaron con Chromium headless (CDP) y se escribió
+[`docs/plan-arreglos-2026-12-20.md`](docs/plan-arreglos-2026-12-20.md). **Plan primero: falta el OK para tocar `src/`.**
+Confirmado: (1) **la sección ¿Venís? no deja escribir el nombre** — colisión de clase `.estrella` (portada.css, estrella de carga de 11 px) con el contenedor de `Confirmacion`; (2) **música de fondo resucita** tras apagarla con un adelanto sonando (closure viejo en `Musica`) y **"Saltar" no desbloquea el audio** (iOS); (3) **temas acumulables** por dispositivo; (4) la **constelación se ve como un círculo negro con puntitos** (opciones A/B/C en el plan). Tramos: FIX-1 → FIX-2 → FIX-3 → FIX-4 → V2.
+
 ## Dónde estamos
 
 **Fase:** `F3` (el universo) cerrada + `F6-a` (desktop) v1 + **el viaje reescrito** (`S7`, `S8`).
