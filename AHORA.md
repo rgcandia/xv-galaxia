@@ -1,4 +1,4 @@
-# AHORA · 2026-12-20 20:00 · cierre del día (último push `666a04b`→`43bc36e`, 1 deploy: R1 + M4 + llave fácil)
+# AHORA · 2026-12-20 20:00 · cierre del día (último push `666a04b`→`43bc36e`, 1 deploy: R1 + M4 + llave fácil; M5 en camino)
 
 > Puerta de entrada. Si algo no está acá, no es el trabajo de hoy.
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)
@@ -7,7 +7,8 @@
 > - **R1** (`796058b`): `Vení como quieras` · `Qué me pongo` (título y destino del mapa) · `Recepción desde las 20:30 hs` · `Si querés hacerme un regalo` / `Tu presencia es el regalo. Si querés sumar algo más:` · `ya está en la lista.` · botón `Sumar` · el pie `Te espero para volar juntos.` pasa al eco de la confirmación **sólo si «Sí, voy»** · vestimenta **opción A** (se deja Júpiter, `D-101`).
 > - **M4** (`8067ba8`): la música de fondo es **`Day One (Interstellar Theme)` 159,4–192,4 s** —respiración, **clímax 166–182**, cola—, loop de **33,0 s**, `public/media/ambiente3.m4a` (304 789 bytes, −17,7 LUFS, pico −1,5 dBFS, 72 kbps), se borra `ambiente2.m4a`; **4 recortes de prueba** en `public/media/prueba-c1…c4.m4a` (C1 piano · C2 primer clímax · C3 clímax fuerte · C4 entrada del órgano), **temporales**: el usuario escucha y confirma el tramo (`D-100`).
 > - **Llave de `/admin` fácil** (`D-102`): ya no es el string aleatorio de 32 caracteres; es corta (palabra + año), en `servidor/datos/llave.txt` (fuera del repo). Ruta: `https://galaxia-api.alejndrogcandia.online/admin?llave=…` (local: `http://127.0.0.1:5198/admin?llave=…`); sin llave, 404.
-> - **Falta:** que el usuario escuche la música nueva y los recortes en el celular real (Q4); al cerrar `M4` se borran los `prueba-c*.m4a`.
+> - **M5** (2026-12-20, mismo día, OK del usuario): la música pasó al **tema casi entero** — *Day One* **53–193 s**, loop de 140 s, `public/media/ambiente4.m4a` (1,15 MB, 64 kbps, −21,1 LUFS, pico −1,8 dBFS); se borraron `ambiente3.m4a` y los recortes `prueba-c*.m4a` (`D-103`). Página ~2,7 MB (tope 3 MB); el audio entra recién al terminar el video.
+> - **Falta:** que el usuario escuche la música nueva en el celular real (Q4).
 
 > 🆕 **Favicon (opción A, estrella de 4 puntas dorada) — ✅ publicado** en el push del 2026-12-20 (`666a04b`): `public/favicon.svg` + `public/apple-touch-icon.png` 180×180 + `index.html`.
 >
