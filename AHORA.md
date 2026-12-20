@@ -1,7 +1,16 @@
-# AHORA · 2026-12-20 17:45 · cierre del día
+# AHORA · 2026-12-20 19:10 · cierre del día
 
 > Puerta de entrada. Si algo no está acá, no es el trabajo de hoy.
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)
+
+## Plan nuevo (2026-12-20 19:10) — 👁 propuesta, esperando OK: la música de Interstellar + el texto del DJ
+
+Pedido: la música que quedó "sólo tiene piano, no parece la de Interstellar" y se oye "un ruido como de radio
+vieja"; y el texto "¿Qué tema pasaría el DJ?" está mal. Plan: [`docs/plan-musica-2026-12-20.md`](docs/plan-musica-2026-12-20.md).
+Propone: **T1** el texto (**"Elegí un tema para escuchar en el cumple"**) y **M3** el tema con **órgano** de
+*Interstellar* (*Where We're Going* / *Day One* / *S.T.A.Y.*) en loop limpio (sin crossfade de dos pasajes, que
+es el sospechoso del "ruido") y AAC 64–96 kbps. Antes de reemplazar: 2 recortes de prueba para escuchar.
+**Sin código hasta OK.**
 
 ## Plan de ajustes (2026-12-20) — ✅ cerrado y publicado (push `87f00f2`→`e6a76df`, 1 deploy)
 
