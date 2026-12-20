@@ -3,6 +3,14 @@
 > Puerta de entrada. Si algo no está acá, no es el trabajo de hoy.
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)
 
+## Plan nuevo (2026-12-20) — 📋 propuesto, espera OK
+
+Pedido del usuario: **vestimenta libre** (Tiana de azul noche), **lugar: La Teresa Eventos, Calle 237,
+Pilar Centro** (⚠️ dirección **sin confirmar online**), **música de fondo** (arranca al tocar "Iniciar
+viaje" pero entra recién al terminar el video, con botón de sonido), **cápsula del tiempo** con fotos de
+Tiana de chica, **canción de invitados** y **confirmación de asistencia** ("Tu estrella").
+Detalle, tramos y preguntas abiertas: [`docs/plan-cambios-2026-12-20.md`](docs/plan-cambios-2026-12-20.md).
+
 ## Dónde estamos
 
 **Fase:** `F3` (el universo) cerrada + `F6-a` (desktop) v1 + **el viaje reescrito** (`S7`, `S8`).

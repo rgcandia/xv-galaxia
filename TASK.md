@@ -23,6 +23,11 @@ trabajan desde acá.
 | `U4` La llegada | `Q1` |
 | `U5` El latido que invita a tocar | `Q2` |
 
+> **2026-12-20 · pedido nuevo** ([`plan-cambios-2026-12-20.md`](docs/plan-cambios-2026-12-20.md)):
+> cápsula del tiempo con fotos de Tiana de chica (`M0`–`M1`), lugar "La Teresa Eventos" (`D2`),
+> vestimenta libre (`D1`), música de fondo (`A1`), canción de invitados (`B1`) y confirmación (`E0`–`E2`).
+> **Propuesto, esperando OK** — no se construye desde acá.
+
 ## 🟡 Ideas anotadas (no se construyen)
 
 - [ ] **El cohete con humo** como indicador de carga — descartado por ahora (se lee infantil); si vuelve, va

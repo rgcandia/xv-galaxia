@@ -11,9 +11,9 @@
 | **Cómo le dicen** | _(falta)_ | ⬜ |
 | **Fecha de la fiesta** | **2 de febrero** (2027) | 🟡 provisional |
 | **Hora** | _(falta)_ | ⬜ |
-| **Lugar** | **Placeholder** — un salón random hasta definir | 🟡 inventado |
-| **Dirección + Maps** | _(falta)_ | ⬜ |
-| **Dress code** | _(falta — ver abajo)_ | ⬜ |
+| **Lugar** | **La Teresa Eventos** | 🟡 dato del usuario (2026-12-20) |
+| **Dirección + Maps** | **Calle 237, Pilar Centro** (Pcia. de Buenos Aires) | 🟡 **sin corroborar online** — falta link de Maps |
+| **Dress code** | **Libre** — "cada uno como quiera" · Tiana va de **azul noche** | 🟡 dato del usuario (2026-12-20) |
 | **Regalos** | **Alias / CBU** (transferencia) — falta el alias concreto | 🟡 falta el dato |
 | **RSVP** | _(falta definir: ¿pases por familia?)_ | ⬜ |
 | **Fotos de ella** | _(faltan 3-4)_ | ⬜ |
