@@ -59,20 +59,31 @@ systemctl --user status xv-galaxia-api
 journalctl --user -u xv-galaxia-api -f
 ```
 
-## Publicarlo: Cloudflare Tunnel → `api.galaxia.orangetech.com.ar`
+## Publicado: Cloudflare Tunnel → `https://galaxia-api.alejndrogcandia.online`
 
-El sitio estático vive en Cloudflare Workers (`galaxia.orangetech.com.ar`); la API sale por el túnel
-de Cloudflare que ya corre en el servidor (`cloudflared`), apuntando a `http://127.0.0.1:5198`:
+La API está publicada en **`https://galaxia-api.alejndrogcandia.online`** `→ http://127.0.0.1:5198`
+por un **túnel propio** de xv-galaxia (id `021dd9d7-a709-487e-abda-df103f1f1094`, nombre `xv-galaxia`),
+corriendo como usuario `tic` con `systemd --user` (`xv-galaxia-tunel.service`). No toca el túnel
+compartido del servidor (`bot-norbridge`).
 
-```yaml
-- hostname: api.galaxia.orangetech.com.ar
-  service: http://127.0.0.1:5198
+- Config del túnel: `~/.cloudflared/xv-galaxia.yml` (fuera del repo).
+- Credenciales: `~/.cloudflared/021dd9d7-a709-487e-abda-df103f1f1094.json` (fuera del repo).
+- DNS: CNAME `galaxia-api.alejndrogcandia.online` (proxied) → `021dd9d7-….cfargotunnel.com`.
+
+```bash
+mkdir -p ~/.config/systemd/user
+cp servidor/xv-galaxia-tunel.service ~/.config/systemd/user/
+systemctl --user daemon-reload && systemctl --user enable --now xv-galaxia-tunel
+# que el servicio siga con la sesión cerrada (sin sudo en este server)
+loginctl enable-linger tic
 ```
 
-⚠️ El `config.yml` del túnel actual no es legible sin sudo. Dos caminos (decisión del usuario):
-1. sumar la regla al túnel existente (necesita acceso con sudo al archivo), o
-2. un **túnel propio** de xv-galaxia corriendo como usuario `tic` (config en `~/.cloudflared/`), con
-   su CNAME `api.galaxia` en el panel de Cloudflare.
+Por qué no `api.galaxia.orangetech.com.ar`: la zona `orangetech.com.ar` está en otra cuenta de
+Cloudflare a la que este server no tiene acceso (la credencial de `cloudflared` sólo ve
+`alejndrogcandia.online`). Y un subdominio de dos niveles (`api.galaxia.…`) **no lo cubre el
+certificado Universal gratis**: falla el TLS (probado: *sslv3 alert handshake failure*). De ahí
+`galaxia-api.` de un solo nivel, que sí entra en `*.alejndrogcandia.online`. El origen
+`https://galaxia.orangetech.com.ar` está en `ORIGENES` (CORS).
 
 ## Backup
 

@@ -15,11 +15,14 @@ RestartSec=3
 Environment=PUERTO=5198
 Environment=HOST=127.0.0.1
 Environment=ORIGENES=https://galaxia.orangetech.com.ar,http://localhost:5199
-# Environment=SMTP_HOST=smtp.gmail.com
-# Environment=SMTP_PUERTO=465
-# Environment=SMTP_USUARIO=
-# Environment=SMTP_CLAVE=
-# Environment=MAIL_PARA=
+# Credenciales SMTP fuera del repo (chmod 600). El `-` hace que no falle si no existe.
+EnvironmentFile=-%h/.config/xv-galaxia-api.env
+# El archivo ~/.config/xv-galaxia-api.env lleva (una por línea, sin `Environment=`):
+#   SMTP_HOST=smtp.gmail.com
+#   SMTP_PUERTO=465
+#   SMTP_USUARIO=cuenta@gmail.com
+#   SMTP_CLAVE=contraseña-de-aplicación
+#   MAIL_PARA=destino@ejemplo.com
 
 [Install]
 WantedBy=default.target

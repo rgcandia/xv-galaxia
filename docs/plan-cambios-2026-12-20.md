@@ -1,9 +1,9 @@
 # Plan · Cambios pedidos (2026-12-20) · v3
 
 > **Estado:** ✅ **construido** — D1, A1, E1, E2, B1, V1 y D2 hechos (un commit por tramo, en local, **sin push**).
-> `E0` código listo y probado, **falta publicarlo** (túnel `api.galaxia.orangetech.com.ar` + casilla SMTP).
+> `E0` ✅ **publicado**: API en `https://galaxia-api.alejndrogcandia.online` (túnel propio + `systemd --user`); 🟡 falta la casilla SMTP para el aviso.
 > `M` (cápsula) ⏸️ stand by hasta que lleguen las fotos. `Q4` pendiente: QA en celular real + datos que faltan.
-> **Fecha:** 2026-12-20 (v4, 14:45)
+> **Fecha:** 2026-12-20 (v5, 14:50)
 > **Manda / lo reemplaza:** manda sobre la parte de **contenido** de [`guia-contenido-2026-11-21.md`](guia-contenido-2026-11-21.md) que toque; el [`plan-invitacion-xv-2026-11-21.md`](plan-invitacion-xv-2026-11-21.md) sigue mandando en fases, cronograma y presupuesto de peso. Las decisiones que salgan de acá se anotan en [`decisiones.md`](decisiones.md).
 
 ---
@@ -81,9 +81,7 @@ fade al terminar el video**; botón de sonido siempre visible que recuerda la el
 
 ### Arquitectura
 - Carpeta nueva **`servidor/`** dentro de este repo (Node 22, **fuera de `src/`**, no entra al build de Vite).
-- Acceso: `https://api.galaxia.orangetech.com.ar` por **Cloudflare Tunnel** → servicio local en
-  **puerto 5198** (libre; el 5199 es del dev de Vite), como **servicio systemd de usuario** (sin sudo).
-  ⚠️ A definir en `E0`: el túnel actual (su `config.yml` no es legible sin sudo) o **túnel propio** de xv-galaxia.
+- Acceso: **`https://galaxia-api.alejndrogcandia.online`** por **túnel propio** de Cloudflare (`xv-galaxia`) → servicio local en **puerto 5198** (libre; el 5199 es del dev de Vite), como **servicio systemd de usuario** (sin sudo, con `loginctl enable-linger tic`). `D-88`: no se toca el túnel compartido; `api.galaxia.orangetech.com.ar` está en otra cuenta de Cloudflare y un subdominio de dos niveles no tiene TLS.
 - Datos: **`servidor/datos/rsvp.json`** y **`musica.json`** (escritura atómica: temporal + `rename`; copia diaria).
   Con ~150 invitados sobra JSON; cero dependencias de base. `servidor/datos/` va en `.gitignore`.
 - Endpoints chicos:
@@ -129,7 +127,7 @@ Los tres cuerpos que ya existen **quedan igual**; se suman **tres objetos nuevos
 |---|---|---|---|---|
 | **D1** | Vestimenta libre | "Vengan como quieran" + "Tiana va de azul noche"; **sale la paleta** (`evento.ts` + `Universo.tsx`) | *Cómo venir* lo dice y no queda ninguna regla de dress code | ✅ hecho (`D-83`) |
 | **A1** | Música de fondo | `ambiente.m4a` + desbloqueo en el tap + fade al terminar el video + botón de sonido + memoria | no suena nada antes del gesto; al terminar el video entra en loop; se apaga/prende | ✅ hecho (`D-84`) |
-| **E0** | Backend propio | `servidor/` (rsvp, cielo, musica, admin+CSV), CORS, freno, honeypot, systemd, túnel; mail si hay casilla | un "Sí" con nombre llega, se ve en `/admin` y en CSV; repetido no duplica | 🟡 código hecho y probado (`D-85`) · falta publicar (túnel) y casilla |
+| **E0** | Backend propio | `servidor/` (rsvp, cielo, musica, admin+CSV), CORS, freno, honeypot, systemd, túnel; mail si hay casilla | un "Sí" con nombre llega, se ve en `/admin` y en CSV; repetido no duplica | ✅ publicado en `galaxia-api.alejndrogcandia.online` (`D-85`, `D-88`) · 🟡 falta la casilla SMTP |
 | **E1** | Confirmación + estrella | tarjeta suave con "Solo mirar"; nombre + apellido + Sí/No; al enviar **se enciende una estrella**; se recuerda | confirmás, ves tu estrella encendida, al volver no pregunta | ✅ hecho (`D-86`) |
 | **E2** | El cielo (contador) | `GET /api/cielo` → total de estrellas y temas; objeto clickeable en el mapa | el total se ve vivo sin exponer datos | ✅ hecho |
 | **B1** | La banda sonora | buscador **iTunes dentro de la web** (preview 30 s, elegir tema) + `POST /api/musica` | el invitado encuentra, escucha y elige un tema sin salir del sitio | ✅ hecho (`D-87`) |
@@ -145,7 +143,7 @@ Los tres cuerpos que ya existen **quedan igual**; se suman **tres objetos nuevos
 1. **OK para arrancar D1** (vestimenta) — es un tramo chico, 2 archivos.
 2. ¿Va la sugerencia *"si les gusta la idea, elegante sport"* o sólo "vengan como quieran" + "Tiana va de azul noche"?
 3. **Hora y recepción** del evento + **confirmar el pin** de La Teresa (¿es sobre Calle 237, Pilar Centro, o Del Viso?) y la fecha real.
-4. **Para E0:** ¿túnel actual o túnel propio para `api.galaxia.orangetech.com.ar`? ¿y la **casilla de mail** (para avisarme de cada confirmación)?
+4. **Para E0:** ✅ publicado con túnel propio (`D-88`). Falta la **casilla SMTP** (cuenta + contraseña de aplicación + a qué mail avisar) para el aviso por confirmación.
 5. **Música:** ¿arranco con iTunes Search (recomendada) o preferís que el buscador pregunte a Deezer vía nuestro servidor?
 
 ## 9. Reglas que no cambian

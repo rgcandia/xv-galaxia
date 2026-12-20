@@ -148,7 +148,7 @@ export async function avisar({ nombre, apellido, estrellas }) {
       `Fecha: ${new Date().toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires' })}`,
       `Estrellas encendidas hasta ahora: ${estrellas}`,
       '',
-      'Listado completo: https://api.galaxia.orangetech.com.ar/admin (con la llave).',
+      'Listado completo: https://galaxia-api.alejndrogcandia.online/admin (con la llave).',
     ].join('\n')
 
     c.escribir(armarMensaje({ de, para, asunto, cuerpo, fecha: new Date() }) + '\r\n.')

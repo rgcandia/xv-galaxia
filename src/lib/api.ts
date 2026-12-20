@@ -2,12 +2,12 @@
  * E1 · Puente con el servidor propio de la confirmación (`servidor/`, E0).
  *
  * En desarrollo habla con el server local (`localhost:5198`); en producción
- * con `https://api.galaxia.orangetech.com.ar` (se puede pisar con `VITE_API`).
- * La API pública NUNCA devuelve nombres: sólo totales (`estrellas`, `temas`).
+ * con `https://galaxia-api.alejndrogcandia.online` (túnel propio del server; se puede pisar con
+ * `VITE_API`). La API pública NUNCA devuelve nombres: sólo totales (`estrellas`, `temas`).
  */
 const BASE =
   (import.meta.env.VITE_API as string | undefined) ||
-  (import.meta.env.DEV ? 'http://localhost:5198' : 'https://api.galaxia.orangetech.com.ar')
+  (import.meta.env.DEV ? 'http://localhost:5198' : 'https://galaxia-api.alejndrogcandia.online')
 
 const ESPERA_MS = 9000
 

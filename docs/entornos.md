@@ -40,7 +40,7 @@ npm run preview   # sirve dist/ en :5199
 
 - 🔒 **No tocar** otros directorios de `/home/tic/proyectos/`, ni sus contenedores, volúmenes o bases.
 - **Sin Docker**, sin cron, sin `.env` compartidos, sin base de datos local.
-- **Sin backend**: el RSVP habla con Google Apps Script (dominio `script.google.com`), no con el servidor.
+- **API propia** (`servidor/`, `D-85`/`D-88`): Node 22 sin dependencias en `127.0.0.1:5198` (`systemd --user` `xv-galaxia-api`) publicada por un **túnel propio** de Cloudflare (`xv-galaxia-tunel`) en `https://galaxia-api.alejndrogcandia.online` → `api.galaxia` en el front. Ya no hay Apps Script. Ver [`servidor/README.md`](../servidor/README.md).
 - El material pesado (`material/raw/`) no se publica: lo que se sirve está en `public/media/`.
 
 ## Acceso al servidor (Cloudflare Tunnel)
@@ -77,6 +77,22 @@ rsync -avh --progress -e "ssh -o ProxyCommand='cloudflared access ssh --hostname
 > Un MP4 ya comprimido no gana nada con `-C`: no usar.
 
 ---
+
+## API de la confirmación (✅ publicada, E0)
+
+| | |
+|---|---|
+| **URL pública** | `https://galaxia-api.alejndrogcandia.online` (túnel propio `xv-galaxia`) |
+| **Local** | `127.0.0.1:5198` · `systemd --user` `xv-galaxia-api` (datos en `servidor/datos/`, fuera de git) |
+| **Túnel** | `systemd --user` `xv-galaxia-tunel` · `~/.cloudflared/xv-galaxia.yml` · `D-88` |
+| **Mail** | SMTP opcional desde `~/.config/xv-galaxia-api.env` (sin casilla, la confirmación se guarda igual) |
+| **Listado** | `https://galaxia-api.alejndrogcandia.online/admin?llave=…` (llave en `servidor/datos/llave.txt`) |
+
+```bash
+systemctl --user status xv-galaxia-api xv-galaxia-tunel
+loginctl enable-linger tic        # que sigan con la sesión cerrada
+journalctl --user -u xv-galaxia-api -f
+```
 
 ## Producción (✅ ya deployado)
 

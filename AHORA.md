@@ -15,7 +15,8 @@ mail por confirmación), **cada confirmación enciende una estrella** (solo tota
 de Tiana**: constelación (confirmación) · cometa (música) · planeta (fotos), clickeables hacia su sección.
 Tramos: ~~D1~~ ✅ → ~~A1~~ ✅ → ~~E0~~ 🟡 código listo (falta publicar: túnel + casilla) → ~~E1~~ ✅ → ~~E2~~ ✅ → ~~B1~~ ✅ → ~~V1~~ ✅ → ~~D2~~ ✅ → M (⏸️ stand by, faltan fotos) → **Q4** (QA en celular real).
 **Hecho hoy (8 commits en `main`, sin push):** vestimenta libre (`D-83`) · música de fondo `ambiente.m4a` 254 KB con fundido y botón (`D-84`) · servidor propio de confirmación + `/admin` + CSV + mail SMTP mínimo (`D-85`) · "Tu estrella": Nombre + Apellido + Sí/No, sin teléfono ni mail (`D-86`) · buscador de música con iTunes dentro de la web, preview 30 s (`D-87`) · **el cielo de Tiana**: constelación (una estrella por confirmación) + cometa (una chispa por tema) · lugar real La Teresa Eventos.
-**Para publicar y cerrar:** (1) túnel `api.galaxia.orangetech.com.ar` → `127.0.0.1:5198` + `systemctl --user` del servicio; (2) casilla SMTP para el aviso por confirmación; (3) hora, recepción, fecha y pin del lugar; (4) ver en celular real (Q4); (5) recién con OK: **un solo push** (1 deploy).
+**API publicada:** `https://galaxia-api.alejndrogcandia.online` → `127.0.0.1:5198`, por **túnel propio** (`xv-galaxia`) y `systemd --user` (`xv-galaxia-api` + `xv-galaxia-tunel`, con linger activo; `D-88`). `api.galaxia.orangetech.com.ar` quedó descartado (otra cuenta de Cloudflare; subdominio de dos niveles sin TLS).
+**Para cerrar:** (1) casilla SMTP para el aviso por confirmación (archivo `~/.config/xv-galaxia-api.env`); (2) hora, recepción, fecha y pin del lugar; (3) ver en celular real (Q4); (4) recién con OK: **un solo push** (1 deploy).
 Detalle y preguntas abiertas: [`docs/plan-cambios-2026-12-20.md`](docs/plan-cambios-2026-12-20.md).
 
 ## Dónde estamos

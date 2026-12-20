@@ -1,0 +1,18 @@
+# Unidad systemd de usuario para el túnel propio de xv-galaxia (E0).
+# Instalar:  cp servidor/xv-galaxia-tunel.service ~/.config/systemd/user/
+#            systemctl --user daemon-reload && systemctl --user enable --now xv-galaxia-tunel
+# Publica la API local (127.0.0.1:5198) en https://galaxia-api.alejndrogcandia.online
+# Túnel propio (021dd9d7-a709-487e-abda-df103f1f1094): no toca el túnel compartido del servidor.
+[Unit]
+Description=xv-galaxia · tunel de Cloudflare (galaxia-api.alejndrogcandia.online)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/cloudflared --no-autoupdate --config /home/tic/.cloudflared/xv-galaxia.yml tunnel run
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
