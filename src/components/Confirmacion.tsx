@@ -63,7 +63,7 @@ export default function Confirmacion() {
   const mostrandoForm = !mia || editando
 
   return (
-    <div className="estrella">
+    <div className="estrella-conf">
       {mostrandoForm ? (
         <form
           className="estrella-form"

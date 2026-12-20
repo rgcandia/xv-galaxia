@@ -376,7 +376,7 @@
     transform: none;
     transition: none;
   }
-  .estrella {
+  .cta-carga-estrellas .estrella {
     animation: none;
   }
 
@@ -458,7 +458,10 @@
   margin: 2px 0 1px;
 }
 
-.estrella {
+/* D-90 · Acotada al cargando: la clase suelta `.estrella` chocaba con el
+   contenedor de la sección "Tu estrella" (Confirmacion.tsx) y lo recortaba a
+   11 px, dejando el formulario sin campos visibles. */
+.cta-carga-estrellas .estrella {
   width: 11px;
   height: 11px;
   background: rgba(255, 255, 255, 0.16);
@@ -472,19 +475,19 @@
 
 /* La que está cargando: titila. La que ya llegó: queda encendida, no vuelve
    atrás (si la red se frena, la estrella no se apaga). */
-.estrella:nth-child(2) {
+.cta-carga-estrellas .estrella:nth-child(2) {
   animation-delay: 0.35s;
 }
 
-.estrella:nth-child(3) {
+.cta-carga-estrellas .estrella:nth-child(3) {
   animation-delay: 0.7s;
 }
 
-.estrella.is-activa {
+.cta-carga-estrellas .estrella.is-activa {
   background: rgba(0, 240, 255, 0.55);
 }
 
-.estrella.is-llena {
+.cta-carga-estrellas .estrella.is-llena {
   background: var(--c-white);
   filter: drop-shadow(0 0 5px rgba(0, 240, 255, 0.75));
 }
@@ -654,30 +657,30 @@
   }
 }
 
-.estrella:nth-child(1),
-.estrella.is-activa:nth-child(1),
-.estrella.is-llena:nth-child(1) {
+.cta-carga-estrellas .estrella:nth-child(1),
+.cta-carga-estrellas .estrella.is-activa:nth-child(1),
+.cta-carga-estrellas .estrella.is-llena:nth-child(1) {
   animation-delay: 0s;
 }
 
-.estrella:nth-child(2),
-.estrella.is-activa:nth-child(2),
-.estrella.is-llena:nth-child(2) {
+.cta-carga-estrellas .estrella:nth-child(2),
+.cta-carga-estrellas .estrella.is-activa:nth-child(2),
+.cta-carga-estrellas .estrella.is-llena:nth-child(2) {
   animation-delay: 0.22s;
 }
 
-.estrella:nth-child(3),
-.estrella.is-activa:nth-child(3),
-.estrella.is-llena:nth-child(3) {
+.cta-carga-estrellas .estrella:nth-child(3),
+.cta-carga-estrellas .estrella.is-activa:nth-child(3),
+.cta-carga-estrellas .estrella.is-llena:nth-child(3) {
   animation-delay: 0.44s;
 }
 
 /* `D-52` · La ola es un cambio de luz, no un desplazamiento: se conserva con
    movimiento reducido, a la mitad de velocidad. */
 @media (prefers-reduced-motion: reduce) {
-  .estrella,
-  .estrella.is-activa,
-  .estrella.is-llena {
+  .cta-carga-estrellas .estrella,
+  .cta-carga-estrellas .estrella.is-activa,
+  .cta-carga-estrellas .estrella.is-llena {
     animation: prender 3.4s ease-in-out infinite;
   }
 }

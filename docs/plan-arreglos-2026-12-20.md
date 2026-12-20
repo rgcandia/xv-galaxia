@@ -109,8 +109,8 @@ interno de WhatsApp, `prefers-reduced-motion`, contraste de textos, accesibilida
 
 | # | Tramo | Archivos | ~líneas | Commit | Estado |
 |---|---|---|---|---|---|
-| 1 | **FIX-1** · confirmación visible (`.estrella-conf`) | 3 | 15 | 1 | 🔵 en curso |
-| 2 | **FIX-2** · música de fondo (no resucita, arranca siempre) | 3 | 40 | 1 | ⬜ |
+| 1 | **FIX-1** · confirmación visible (`.estrella-conf`) | 3 | 15 | 1 | ✅ |
+| 2 | **FIX-2** · música de fondo (no resucita, arranca siempre) | 3 | 40 | 1 | 🔵 en curso |
 | 3 | **FIX-3** · adelantos a prueba de iOS/4G | 2 | 60 | 1 | ⬜ |
 | 4 | **FIX-4** · un tema por dispositivo | 3 | 50 | 1 | ⬜ |
 | 5 | **V2** · constelación abierta (opción A) | 3 | 60–100 | 1 | ⬜ |
