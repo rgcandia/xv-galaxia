@@ -1,7 +1,7 @@
 # Plan · Cambios pedidos (2026-12-20) · v3
 
 > **Estado:** ✅ **construido** — D1, A1, E1, E2, B1, V1 y D2 hechos (un commit por tramo, en local, **sin push**).
-> `E0` ✅ **publicado**: API en `https://galaxia-api.alejndrogcandia.online` (túnel propio + `systemd --user`); 🟡 falta la casilla SMTP para el aviso.
+> `E0` ✅ **publicado**: API en `https://galaxia-api.alejndrogcandia.online` (túnel propio + `systemd --user`); **sin mail** (`D-89`): el listado se ve en la ruta protegida `/admin?llave=…`.
 > `M` (cápsula) ⏸️ stand by hasta que lleguen las fotos. `Q4` pendiente: QA en celular real + datos que faltan.
 > **Fecha:** 2026-12-20 (v5, 14:50)
 > **Manda / lo reemplaza:** manda sobre la parte de **contenido** de [`guia-contenido-2026-11-21.md`](guia-contenido-2026-11-21.md) que toque; el [`plan-invitacion-xv-2026-11-21.md`](plan-invitacion-xv-2026-11-21.md) sigue mandando en fases, cronograma y presupuesto de peso. Las decisiones que salgan de acá se anotan en [`decisiones.md`](decisiones.md).
@@ -143,7 +143,7 @@ Los tres cuerpos que ya existen **quedan igual**; se suman **tres objetos nuevos
 1. **OK para arrancar D1** (vestimenta) — es un tramo chico, 2 archivos.
 2. ¿Va la sugerencia *"si les gusta la idea, elegante sport"* o sólo "vengan como quieran" + "Tiana va de azul noche"?
 3. **Hora y recepción** del evento + **confirmar el pin** de La Teresa (¿es sobre Calle 237, Pilar Centro, o Del Viso?) y la fecha real.
-4. **Para E0:** ✅ publicado con túnel propio (`D-88`). Falta la **casilla SMTP** (cuenta + contraseña de aplicación + a qué mail avisar) para el aviso por confirmación.
+4. **Para E0:** ✅ publicado con túnel propio (`D-88`) y **sin mail** (`D-89`): el listado se ve en `/admin?llave=…`.
 5. **Música:** ¿arranco con iTunes Search (recomendada) o preferís que el buscador pregunte a Deezer vía nuestro servidor?
 
 ## 9. Reglas que no cambian
