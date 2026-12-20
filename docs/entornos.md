@@ -100,9 +100,10 @@ journalctl --user -u xv-galaxia-api -f
 **URL interna del Worker:** https://xv-galaxia.alejandrogcandia.workers.dev (misma app)
 Deploy automático: cada `git push` a `main` reconstruye y publica (Cloudflare Workers Builds).
 
-**Último deploy:** 2026-12-20 — push `87f00f2`→`e6a76df` (plan de ajustes + `C1` constelación + `C2` teclado + `M1` música *Cornfield Chase*), **1 deploy**, en producción ~60 s después. Verificado: bundle `index-B2r5I8DJ.js`, `interactive-widget=resizes-content`, `/media/ambiente.m4a` 289 552 bytes.
+**Último deploy:** 2026-12-20 — push `e6a76df`→`16796b4` (8 commits: `T1`+`N1` sin números visibles, `N2` API con topes 9/10, `V1` vuelta desde el rincón real, `M3` música *Where We're Going* en `ambiente2.m4a`), **1 deploy**, en producción ~60 s después. Verificado: bundle `index-D8Rw9d3k.js`, `interactive-widget=resizes-content`, `/media/ambiente2.m4a` 406 119 bytes (sha256 igual al local), `/api/cielo` → `{"estrellas":1,"temas":2}`.
+Anterior: `87f00f2`→`e6a76df` (plan de ajustes + `C1` constelación + `C2` teclado + `M1` música *Cornfield Chase*), 1 deploy.
 
-⚠️ `/media/*` se cachea **7 días** (`max-age=604800`): el edge se refresca solo con el deploy (al reemplazar `ambiente.m4a` se sirvió el nuevo a los ~60 s), pero **los navegadores que ya habían bajado el archivo viejo pueden seguir usando el suyo** hasta una semana. Para que el cambio se note sí o sí en un reemplazo con el mismo nombre, se le cambia el nombre o se agrega un `?v=…` en `musica.ts`.
+⚠️ `/media/*` se cachea **7 días** (`max-age=604800`): el edge se refresca solo con el deploy (al reemplazar `ambiente.m4a` se sirvió el nuevo a los ~60 s), pero **los navegadores que ya habían bajado el archivo viejo pueden seguir usando el suyo** hasta una semana. Para que el cambio se note sí o sí en un reemplazo con el mismo nombre, se le cambia el nombre o se agrega un `?v=…` en `musica.ts`. Ojo: un archivo **borrado** del deploy (`ambiente.m4a`) puede seguir respondiendo 200 desde la caché del edge (`cf-cache-status: HIT`) hasta que expire; como el código ya no lo pide, no afecta.
 
 > 📌 **El dominio aparece en UN solo lugar del código**: el `og:image` de `index.html`.
 > Si algún día se agrega dominio propio, se cambia esa línea y nada más.

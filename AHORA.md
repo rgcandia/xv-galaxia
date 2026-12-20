@@ -1,9 +1,9 @@
-# AHORA · 2026-12-20 19:40 · cierre del día
+# AHORA · 2026-12-20 19:10 · cierre del día (push `e6a76df`→`16796b4`, 1 deploy)
 
 > Puerta de entrada. Si algo no está acá, no es el trabajo de hoy.
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)
 
-## Plan cifras + vuelta (2026-12-20) — ✅ ejecutado en local (`N1` `c13a01e`, `N2` `39046b3`, `V1` `6586a78`) · sin push, esperando OK
+## Plan cifras + vuelta (2026-12-20) — ✅ publicado (`N1` `c13a01e`, `N2` `39046b3`, `V1` `6586a78`, push `e6a76df`→`16796b4`)
 
 Pedido: (1) que **no aparezca el número** de canciones ni de invitados en ningún lado (sólo en `/admin`); (2) el
 **planeta y la constelación nueva**, al volver, "se acomodan y hacen un movimiento raro".
@@ -11,9 +11,9 @@ Plan: [`docs/plan-cifras-y-vuelta-2026-12-20.md`](docs/plan-cifras-y-vuelta-2026
 Propone: **N1** sacar los 4 números visibles (mapa, confirmación, música) · **N2** la API pública devuelve sólo
 el tope de luces (9/10) · **V0** medir la vuelta con CDP · **V1** arreglar los 3 desfases encontrados en el código
 (puntos del asterismo 3 px fijos vs caja 172 px → pop de escala; `derivar` mueve el rincón ±10 px; rincón
-duplicado en CSS y `rincon.ts`). **Sin código hasta OK.**
+duplicado en CSS y `rincon.ts`). **Publicado** en el push del 2026-12-20 (`e6a76df`→`16796b4`, 1 deploy). **Falta:** verlo en celular real (Q4).
 
-## Plan de música + texto del DJ (2026-12-20) — ✅ ejecutado en local (`T1` en `c13a01e`, `M3` `D-99`) · sin push, esperando que el usuario escuche
+## Plan de música + texto del DJ (2026-12-20) — ✅ publicado (`T1` en `c13a01e`, `M3` `D-99`, push `e6a76df`→`16796b4`) · falta que el usuario escuche
 
 Plan: [`docs/plan-musica-2026-12-20.md`](docs/plan-musica-2026-12-20.md). `T1` (texto: "Elegí un tema para
 escuchar en el cumple") y `M3` (tema con órgano de Interstellar, loop limpio, 64–96 kbps; OK para bajar las
@@ -24,7 +24,7 @@ vieja"; y el texto "¿Qué tema pasaría el DJ?" está mal. Plan: [`docs/plan-mu
 Propone: **T1** el texto (**"Elegí un tema para escuchar en el cumple"**) y **M3** el tema con **órgano** de
 *Interstellar* (*Where We're Going* / *Day One* / *S.T.A.Y.*) en loop limpio (sin crossfade de dos pasajes, que
 es el sospechoso del "ruido") y AAC 64–96 kbps. Antes de reemplazar: 2 recortes de prueba para escuchar.
-**Sin código hasta OK.**
+**Publicado** en el push del 2026-12-20 (`e6a76df`→`16796b4`, 1 deploy): `ambiente2.m4a` = 406 119 bytes en producción. **Falta:** que el usuario lo escuche; si no reconoce el tema, la alternativa es *Day One* 146–190 s.
 
 ## Plan de ajustes (2026-12-20) — ✅ cerrado y publicado (push `87f00f2`→`e6a76df`, 1 deploy)
 

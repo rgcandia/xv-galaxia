@@ -27,8 +27,8 @@
 | **¿Cambió el elenco o el contenido?** | [`guia-contenido-2026-11-21.md`](guia-contenido-2026-11-21.md) | el rumbo del rediseño y sus tramos |
 | **¿Qué se pidió el 2026-12-20?** | [`plan-cambios-2026-12-20.md`](plan-cambios-2026-12-20.md) | **el plan abierto**: vestimenta libre, lugar real, música de fondo, cápsula del tiempo, canción de invitados y confirmación (tramos `D1`–`Q4`) |
 | **¿Qué ajustes se pidieron al final (constelación + música)?** | [`plan-ajustes-2026-12-20.md`](plan-ajustes-2026-12-20.md) | ✅ **hecho y publicado** (push 2026-12-20): la constelación con rincón propio (`C1`, `D-96`), el formulario a prueba de teclado (`C2`, `D-97`) y la música de fondo nueva, *Cornfield Chase* (`M1`, `D-98`); `M2` opcional |
-| **¿Y la música definitiva + el texto del DJ?** | [`plan-musica-2026-12-20.md`](plan-musica-2026-12-20.md) | ✅ **ejecutado en local** (sin push): texto "Elegí un tema para escuchar en el cumple" (`T1`) y *Where We're Going* (órgano), loop 44 s con fade, 72 kbps, 406 KB (`M3`, `D-99`) |
-| **¿Y las cifras públicas + la vuelta del planeta/constelación?** | [`plan-cifras-y-vuelta-2026-12-20.md`](plan-cifras-y-vuelta-2026-12-20.md) | ✅ **ejecutado en local** (sin push): sin números visibles (`N1`), API pública sólo con topes 9/10 (`N2`), vuelta desde el rincón real + puntos proporcionales (`V1`) |
+| **¿Y la música definitiva + el texto del DJ?** | [`plan-musica-2026-12-20.md`](plan-musica-2026-12-20.md) | ✅ **hecho y publicado** (push 2026-12-20, `e6a76df`→`16796b4`): texto "Elegí un tema para escuchar en el cumple" (`T1`) y *Where We're Going* (órgano), loop 44 s con fade, 72 kbps, 406 KB (`M3`, `D-99`) |
+| **¿Y las cifras públicas + la vuelta del planeta/constelación?** | [`plan-cifras-y-vuelta-2026-12-20.md`](plan-cifras-y-vuelta-2026-12-20.md) | ✅ **hecho y publicado** (push 2026-12-20, `e6a76df`→`16796b4`): sin números visibles (`N1`), API pública sólo con topes 9/10 (`N2`), vuelta desde el rincón real + puntos proporcionales (`V1`) |
 
 ---
 

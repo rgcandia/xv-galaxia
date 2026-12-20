@@ -1,6 +1,6 @@
 # Plan · Las cifras, sólo para el admin + la vuelta del planeta y la constelación · 2026-12-20
 
-> **Estado:** ✅ **ejecutado en local** (2026-12-20, sin push): `T1`+`N1` `c13a01e`, `N2` `39046b3` (API reiniciada), `V1` `6586a78` (V0 = análisis de código; falta medir en movimiento / Q4).
+> **Estado:** ✅ **publicado** (2026-12-20, push `e6a76df`→`16796b4`, 1 deploy): `T1`+`N1` `c13a01e`, `N2` `39046b3` (API reiniciada), `V1` `6586a78` (V0 = análisis de código; falta medir en movimiento / Q4). En producción: `/api/cielo` → `{"estrellas":1,"temas":2}`.
 > **Fecha:** 2026-12-20
 > **Continúa a:** [`plan-musica-2026-12-20.md`](plan-musica-2026-12-20.md) (`T1` + `M3` **ya aprobados**: "ok, sisi" + OK para bajar las pistas).
 
