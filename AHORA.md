@@ -1,4 +1,4 @@
-# AHORA · 2026-12-20 20:00 · cierre del día (último push `666a04b`→`43bc36e`, 1 deploy: R1 + M4 + llave fácil; M5 en camino)
+# AHORA · 2026-12-20 20:00 · cierre del día (último push `43bc36e`→`dee352b`, 1 deploy: M5 · música de 140 s)
 
 > Puerta de entrada. Si algo no está acá, no es el trabajo de hoy.
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)

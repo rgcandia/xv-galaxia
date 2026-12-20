@@ -100,7 +100,8 @@ journalctl --user -u xv-galaxia-api -f
 **URL interna del Worker:** https://xv-galaxia.alejandrogcandia.workers.dev (misma app)
 Deploy automático: cada `git push` a `main` reconstruye y publica (Cloudflare Workers Builds).
 
-**Último deploy:** 2026-12-20 — push `666a04b`→`43bc36e` (**5 commits**: docs del favicon, plan de redacción+música, `R1` redacción + vestimenta A `796058b`, `M4` música `Day One` + recortes `8067ba8`, docs `43bc36e`), **1 deploy**, en producción ~45 s después. Verificado: bundle `index-DhR-nm_i.js` igual al local · `/media/ambiente3.m4a` 304 789 bytes (sha256 `e561999e…a65c` igual al local) · `/media/prueba-c1…c4.m4a` con sha256 iguales a los locales · `/admin?llave=…` 200 y sin llave 404.
+**Último deploy:** 2026-12-20 — push `43bc36e`→`dee352b` (**2 commits**: `M5` música de fondo = *Day One* 53–193 s en `ambiente4.m4a` 1 150 355 bytes + docs), **1 deploy**, en producción ~45 s después. Verificado: bundle `index-BzO2_gVc.js` igual al local y `/media/ambiente4.m4a` con sha256 `a048dade…a2d7` igual al local.
+**Anterior:** push `666a04b`→`43bc36e` (**5 commits**: docs del favicon, plan de redacción+música, `R1` redacción + vestimenta A `796058b`, `M4` música `Day One` + recortes `8067ba8`, docs `43bc36e`), **1 deploy**, en producción ~45 s después. Verificado: bundle `index-DhR-nm_i.js` igual al local · `/media/ambiente3.m4a` 304 789 bytes (sha256 `e561999e…a65c` igual al local) · `/media/prueba-c1…c4.m4a` con sha256 iguales a los locales · `/admin?llave=…` 200 y sin llave 404.
 **Anterior:** 2026-12-20 — push `16796b4`→`666a04b` (favicon: estrella de 4 puntas dorada en `favicon.svg` + `apple-touch-icon.png` 180×180; 2 commits), **1 deploy**. Verificado: HTML con `rel="icon"`, `/favicon.svg` 583 bytes y `/apple-touch-icon.png` 18 520 bytes (sha256 iguales a los locales).
 Anterior: `87f00f2`→`e6a76df` (plan de ajustes + `C1` constelación + `C2` teclado + `M1` música *Cornfield Chase*), 1 deploy.
 
