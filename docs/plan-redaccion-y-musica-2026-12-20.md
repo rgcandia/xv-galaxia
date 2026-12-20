@@ -1,6 +1,8 @@
 # Plan · Redacción de todas las secciones + la música de Interstellar (2026-12-20)
 
-> **Estado:** 🟡 **propuesta, sin código hasta OK del usuario.**
+> **Estado:** ✅ **aplicado** (2026-12-20, OK del usuario: "hacé tu recomendación, incluso el C3; así lo veo directo en main"):
+> `R1` `796058b` (redacción + vestimenta opción A, `D-101`) · `M4` `8067ba8` (loop `ambiente3.m4a` + recortes `prueba-c1…c4`, `D-100`).
+> Falta que el usuario escuche los recortes y confirme el tramo; los `prueba-c*.m4a` se borran al cerrar `M4`.
 > Pedido (2026-12-20, 19:39): (1) la música de fondo "no es la que yo quería, creo que nos confundimos";
 > *Interstellar* "así se llama el tema, la de la película"; "la parte más interesante es el estribillo";
 > (2) en el planeta de vestimenta "Vengan como quieras" está mal redactado, preguntar si esa sección es
@@ -48,9 +50,9 @@ sistema, `La cita` salvo R1-d. `Tiana va de azul noche.` queda tal cual.
 
 | Opción | Qué implica | Archivos | Veredicto |
 |---|---|---|---|
-| **A · dejarla y arreglar el texto** *(recomendada)* | `Vení como quieras` + `Tiana va de azul noche.` Son dos líneas, pero es un *destino* más del mapa (Júpiter) y se lee en 3 segundos. Se puede estirar una línea más: p. ej. `No hace falta nada especial.` | `evento.ts` | ✅ **Recomendada**: es el cambio más chico y no toca el mapa que recién se acomodó (`V1`). |
-| **B · fusionarla en "La cita"** | Se va el planeta Júpiter del mapa (quedan 4 destinos), se borra la vista `vestimenta` y en la tarjeta de `La cita` va una línea: `Vestimenta: vení como quieras · Tiana va de azul noche`. | `evento.ts`, `Mapa.tsx`, `Universo.tsx`, `mapa.css` (reacomodar las posiciones de los 4 cuerpos en mobile y desktop), `universo.css` | ⚠️ Más trabajo y **se mueve la geometría del mapa** (lo que se acaba de arreglar en `V1`). Sólo si molesta que la sección sea corta. |
-| **C · sacarla y nada más** | Se borra la vista y el planeta; no se dice nada de vestimenta. | igual que B | ❌ Se pierde el guiño `Tiana va de azul noche`. |
+| **A · dejarla y arreglar el texto** ✅ *(elegida)* | `Vení como quieras` + `Tiana va de azul noche.` Son dos líneas, pero es un *destino* más del mapa (Júpiter) y se lee en 3 segundos. Se puede estirar una línea más: p. ej. `No hace falta nada especial.` | `evento.ts` | ✅ **Recomendada**: es el cambio más chico y no toca el mapa que recién se acomodó (`V1`). |
+| **B · fusionarla en "La cita"** ❌ | Se va el planeta Júpiter del mapa (quedan 4 destinos), se borra la vista `vestimenta` y en la tarjeta de `La cita` va una línea: `Vestimenta: vení como quieras · Tiana va de azul noche`. | `evento.ts`, `Mapa.tsx`, `Universo.tsx`, `mapa.css` (reacomodar las posiciones de los 4 cuerpos en mobile y desktop), `universo.css` | ⚠️ Más trabajo y **se mueve la geometría del mapa** (lo que se acaba de arreglar en `V1`). Sólo si molesta que la sección sea corta. |
+| **C · sacarla y nada más** ❌ | Se borra la vista y el planeta; no se dice nada de vestimenta. | igual que B | ❌ Se pierde el guiño `Tiana va de azul noche`. |
 
 ---
 

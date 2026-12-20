@@ -1,6 +1,6 @@
 # Plan · La música de fondo (el tema de Interstellar) + el texto del DJ · 2026-12-20
 
-> **Estado:** ✅ **publicado** (2026-12-20, push `e6a76df`→`16796b4`, 1 deploy): `T1` `c13a01e`, `M3` (Where We're Going 138–182 s, 44 s, 72 kbps, 406 KB, `D-99`). Verificado en producción: `/media/ambiente2.m4a` 406 119 bytes. Falta que el usuario lo escuche.
+> **Estado:** 🔁 **reemplazado por `M4`** (`D-100`, 2026-12-20): la música de fondo es ahora *Day One (Interstellar Theme)* 159,4–192,4 s (`ambiente3.m4a`, 33 s, 305 KB). Lo de abajo queda como historia: se publicó en el push `e6a76df`→`16796b4`: `T1` `c13a01e`, `M3` (Where We're Going 138–182 s, 44 s, 72 kbps, 406 KB, `D-99`). Verificado en producción: `/media/ambiente2.m4a` 406 119 bytes. Falta que el usuario lo escuche.
 > **Fecha:** 2026-12-20
 > **Manda / lo reemplaza:** corrige `M1` de [`plan-ajustes-2026-12-20.md`](plan-ajustes-2026-12-20.md) y el texto `B1` de [`plan-cambios-2026-12-20.md`](plan-cambios-2026-12-20.md). Las decisiones nuevas van a [`decisiones.md`](decisiones.md).
 
