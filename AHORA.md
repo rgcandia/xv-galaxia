@@ -3,6 +3,8 @@
 > Puerta de entrada. Si algo no está acá, no es el trabajo de hoy.
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)
 
+> 🆕 **Pendiente de push:** favicon (estrella de 4 puntas dorada, opción A) en `public/favicon.svg` + `public/apple-touch-icon.png` + `index.html` — commit local, falta OK para pushear.
+>
 ## Plan cifras + vuelta (2026-12-20) — ✅ publicado (`N1` `c13a01e`, `N2` `39046b3`, `V1` `6586a78`, push `e6a76df`→`16796b4`)
 
 Pedido: (1) que **no aparezca el número** de canciones ni de invitados en ningún lado (sólo en `/admin`); (2) el
