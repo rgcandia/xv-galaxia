@@ -141,14 +141,6 @@ export default function Universo({ vista, onVolver }: { vista: Vista; onVolver: 
             <div className="card">
               <p className="vestimenta">{orbita.estilo}</p>
               <p className="dato-chico">{orbita.texto}</p>
-
-              <div className="paleta" role="list" aria-label="Paleta sugerida">
-                {orbita.paleta.map((c) => (
-                  <span key={c} className="swatch" style={{ background: c }} role="listitem" />
-                ))}
-              </div>
-
-              <p className="dato-chico destacado">{orbita.aviso}</p>
             </div>
           </>
         )}

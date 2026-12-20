@@ -63,11 +63,9 @@ export const evento = {
       nav: 'El brillo',
       eyebrow: 'Órbita',
       titulo: 'Cómo venir',
-      estilo: 'Elegante sport galáctico',
-      texto:
-        'Negro, azul noche, plata y dorado. Lo que te haga sentir parte del cielo.',
-      paleta: ['#0b132b', '#1c2541', '#00f0ff', '#ffd166'],
-      aviso: 'El blanco lo reserva Tiana 🤍',
+      /** D-83 · Vestimenta libre (pedido del usuario, 2026-12-20): fuera la paleta y el "blanco reservado". */
+      estilo: 'Vengan como quieras',
+      texto: 'Tiana va de azul noche.',
     },
     senal: {
       nav: 'Un detalle',

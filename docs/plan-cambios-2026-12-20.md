@@ -64,6 +64,19 @@ fade al terminar el video**; botón de sonido siempre visible que recuerda la el
 
 **Qué se pide (mínimo):** **Nombre**, **Apellido**, **¿Venís? Sí / No**. Nada más (sin cantidad de pases, sin mail).
 
+**¿Teléfono? ¿Mail? ¿Correo de confirmación al invitado? — recomendación: NO (ninguno de los tres).**
+- **Teléfono: nunca.** Son amigos de una menor; un número no hace falta para saber quién viene y es un dato
+  sensible que no queremos guardar en un servidor.
+- **Mail del invitado: no por ahora.** Para mandarle un correo de confirmación hay que pedírselo → suma un campo
+  obligatorio, fricción y una base de mails de menores; y a esta edad el mail casi no se mira. Lo que el invitado
+  ve al confirmar es **en pantalla**: *"Listo, Ana — tu estrella ya está encendida"*; y su dispositivo lo recuerda
+  (`localStorage`), así que si vuelve a entrar dice *"ya confirmaste"*.
+- **Identificación: nombre + apellido alcanza.** La familia conoce la lista; si alguien confirma dos veces, se
+  actualiza (se compara sin mayúsculas ni tildes) en vez de duplicar.
+- **El mail que sí sirve es para el anfitrión:** un aviso por cada confirmación (*"Confirmó: Pérez, Ana · 20/12
+  14:32 · total: 12"*). No necesita ningún dato del invitado. Si algún día se quiere recordatorio al invitado,
+  se suma un **mail opcional** (no obligatorio) y queda en `TASK.md`.
+
 ### Arquitectura
 - Carpeta nueva **`servidor/`** dentro de este repo (Node 22, **fuera de `src/`**, no entra al build de Vite).
 - Acceso: `https://api.galaxia.orangetech.com.ar` por **Cloudflare Tunnel** → servicio local en
@@ -112,7 +125,7 @@ Los tres cuerpos que ya existen **quedan igual**; se suman **tres objetos nuevos
 
 | # | Tramo | Qué entra | Terminado cuando | Estado |
 |---|---|---|---|---|
-| **D1** | Vestimenta libre | "Vengan como quieran" + "Tiana va de azul noche"; **sale la paleta** (`evento.ts` + `Universo.tsx`) | *Cómo venir* lo dice y no queda ninguna regla de dress code | 🟢 listo |
+| **D1** | Vestimenta libre | "Vengan como quieran" + "Tiana va de azul noche"; **sale la paleta** (`evento.ts` + `Universo.tsx`) | *Cómo venir* lo dice y no queda ninguna regla de dress code | ✅ hecho (`D-83`) |
 | **A1** | Música de fondo | `ambiente.m4a` + desbloqueo en el tap + fade al terminar el video + botón de sonido + memoria | no suena nada antes del gesto; al terminar el video entra en loop; se apaga/prende | 🟢 listo |
 | **E0** | Backend propio | `servidor/` (rsvp, cielo, musica, admin+CSV), CORS, freno, honeypot, systemd, túnel; mail si hay casilla | un "Sí" con nombre llega, se ve en `/admin` y en CSV; repetido no duplica | ⏳ definiciones (túnel, casilla) |
 | **E1** | Confirmación + estrella | tarjeta suave con "Solo mirar"; nombre + apellido + Sí/No; al enviar **se enciende una estrella**; se recuerda | confirmás, ves tu estrella encendida, al volver no pregunta | ⏳ |
