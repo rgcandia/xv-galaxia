@@ -3,12 +3,23 @@
 .universo {
   position: relative;
   z-index: 2;
-  min-height: 100dvh;
+  /* D-97 · `height` (no `min-height`) para que el `overflow-y: auto` de abajo
+     SIRVA: con `min-height`, el contenedor crecía con el contenido (440 px) en
+     vez de scrollear, y con el teclado abierto los botones quedaban tapados sin
+     forma de alcanzarlos (el `body` tiene `overflow: hidden`). `--alto-vista`
+     la escribe `Universo.tsx` con `visualViewport.height` (la altura visible
+     con el teclado descontado); si no está, 100dvh. */
+  height: var(--alto-vista, 100dvh);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  /* Con `justify-content: center` un contenido más alto que la pantalla se
+     desborda por ARRIBA (inalcanzable). El centrado seguro es `flex-start` +
+     `margin: auto` en `.s`: si sobra lugar centra, y si falta el tope es el
+     padding y se puede scrollear hasta él. */
+  justify-content: flex-start;
   padding: calc(74px + var(--safe-top)) 18px calc(34px + var(--safe-bottom));
-  overflow-y: auto; /* red de seguridad si el contenido no entra en pantalla */
+  overflow-y: auto;
+  overscroll-behavior: contain;
   /* S7 · La sección NO se desplaza al entrar. Antes hacía `aparecer`:
      `translate3d(0, 14px, 0) scale(0.985)` en 0,5 s. Con el texto quieto y el
      planeta moviéndose encima, ese desplazamiento se lee como que la página
@@ -84,7 +95,7 @@
   z-index: 1; /* por encima del planeta: el halo no tiene que lavar el texto */
   width: 100%;
   max-width: 520px;
-  margin: 0 auto;
+  margin: auto; /* D-97 · centrado seguro: ver `.universo` */
   text-align: center;
 }
 

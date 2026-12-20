@@ -8,8 +8,8 @@
 Pedido: (1) la constelación de "Tu estrella" al tocar se va muy arriba y no se ve bien; (2) cambiar la música de fondo.
 Aprobado por el usuario: **música = opción B (Interstellar, Zimmer)** y *"arranca"*.
 Plan: [`docs/plan-ajustes-2026-12-20.md`](docs/plan-ajustes-2026-12-20.md).
-Tramos: ~~C1~~ ✅ (rincón propio de la constelación, 9 de 9 estrellas visibles, `D-96`) → **C2** (formulario a prueba de
-teclado) → **M1** (nueva pista en `ambiente.m4a`, sin tocar código) → M2 opcional (loop sin corte). Commits locales.
+Tramos: ~~C1~~ ✅ (rincón propio de la constelación, 9 de 9 estrellas visibles, `D-96`) → ~~C2~~ ✅ (formulario a prueba de
+teclado, `D-97`) → **M1** (nueva pista en `ambiente.m4a`, sin tocar código) → M2 opcional (loop sin corte). Commits locales.
 
 ## Plan nuevo (2026-12-20) — ✅ construido, sin push · falta publicar el servidor
 

@@ -1,6 +1,6 @@
 # Plan · Ajustes pedidos (2026-12-20) · constelación + música de fondo
 
-> **Estado:** ✅ **aprobado** (usuario: *"el de interestelar, me gustó. arranca"*) — en ejecución: ~~C1~~ ✅ → C2 → M1 → (M2 si hace falta). Commits locales, sin push.
+> **Estado:** ✅ **aprobado** (usuario: *"el de interestelar, me gustó. arranca"*) — en ejecución: ~~C1~~ ✅ → ~~C2~~ ✅ → M1 → (M2 si hace falta). Commits locales, sin push.
 > **Fecha:** 2026-12-20
 > **Manda / lo reemplaza:** complementa [`plan-arreglos-2026-12-20.md`](plan-arreglos-2026-12-20.md) y [`plan-cambios-2026-12-20.md`](plan-cambios-2026-12-20.md) (toca los tramos `V2` y `A1`). Las decisiones nuevas se anotan en [`decisiones.md`](decisiones.md).
 
@@ -60,7 +60,7 @@ clásico desborde negativo del flex) — por eso el arreglo hace las dos cosas.
 - **Alternativa (descartada salvo que prefieras):** bajar el rincón de **todas** las secciones (`top: 3vh` en vez de
   `-12vh`). Cambia el look de Luna, Júpiter y Saturno (hoy "asomados" al borde). `D-96`.
 
-### C2 · Formulario a prueba de teclado — 3 archivos
+### C2 · Formulario a prueba de teclado — ✅ hecho (`D-97`) · 3 archivos
 
 - **Qué:**
   1. `.universo`: `height: 100dvh` (en vez de `min-height`) para que el `overflow-y: auto` **sirva**, y centrado seguro:

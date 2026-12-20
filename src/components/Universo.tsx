@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { evento } from '../evento'
 import Confirmacion from './Confirmacion'
 import Musica from './Musica'
@@ -46,6 +46,34 @@ export default function Universo({
   const [copiado, setCopiado] = useState(false)
   const [saliendo, setSaliendo] = useState(false)
   const saliendoRef = useRef(false)
+
+  /* D-97 · El alto REALMENTE visible, con el teclado descontado. En iOS el
+     teclado no encoge el layout viewport, así que `100dvh` sigue midiendo la
+     pantalla entera y lo que queda abajo del teclado no se ve; `visualViewport`
+     sí sabe cuánto se ve. Se escribe como variable CSS y `.universo` la usa de
+     alto: así el contenedor scrollea dentro de lo visible y el centrado de
+     `.s` (margin: auto) sigue funcionando. Sin teclado se quita la variable y
+     vuelve `100dvh` (no hay sorpresas en desktop). */
+  useEffect(() => {
+    const vv = window.visualViewport
+    if (!vv) return
+    const raiz = document.documentElement
+    const actualizar = () => {
+      if (vv.height < window.innerHeight - 1) {
+        raiz.style.setProperty('--alto-vista', `${Math.round(vv.height)}px`)
+      } else {
+        raiz.style.removeProperty('--alto-vista')
+      }
+    }
+    actualizar()
+    vv.addEventListener('resize', actualizar)
+    window.addEventListener('orientationchange', actualizar)
+    return () => {
+      vv.removeEventListener('resize', actualizar)
+      window.removeEventListener('orientationchange', actualizar)
+      raiz.style.removeProperty('--alto-vista')
+    }
+  }, [])
 
   /* S9 · La vuelta empieza acá: la sección se apaga (el texto primero, el cielo
      después) y el planeta del rincón queda solo sobre `#03040a`. Ese es

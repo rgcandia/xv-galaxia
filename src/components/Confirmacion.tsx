@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type FocusEvent } from 'react'
 import { evento } from '../evento'
 import {
   enviarRsvp,
@@ -51,6 +51,16 @@ export default function Confirmacion() {
     }
   }
 
+  /* D-97 · Al enfocar un campo con el teclado abierto, el campo se centra en lo
+     visible. Se espera ~250 ms porque el teclado tarda eso en abrir y recién
+     ahí la altura visible (visualViewport) es la definitiva. */
+  function alEnfocar(e: FocusEvent<HTMLInputElement>) {
+    const campo = e.currentTarget
+    window.setTimeout(() => {
+      if (document.activeElement === campo) campo.scrollIntoView({ block: 'center' })
+    }, 250)
+  }
+
   function cambiar() {
     if (mia) {
       setNombre(mia.nombre)
@@ -79,6 +89,7 @@ export default function Confirmacion() {
               type="text"
               value={nombre}
               onChange={(e) => setNombre(e.target.value)}
+              onFocus={alEnfocar}
               autoComplete="given-name"
               autoCapitalize="words"
               maxLength={40}
@@ -93,6 +104,7 @@ export default function Confirmacion() {
               type="text"
               value={apellido}
               onChange={(e) => setApellido(e.target.value)}
+              onFocus={alEnfocar}
               autoComplete="family-name"
               autoCapitalize="words"
               maxLength={40}
