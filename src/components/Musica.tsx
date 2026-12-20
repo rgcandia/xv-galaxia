@@ -24,33 +24,90 @@ export default function Musica({
   const [buscando, setBuscando] = useState(false)
   const [error, setError] = useState('')
   const [previa, setPrevia] = useState<number | null>(null)
+  const [cargandoPrevia, setCargandoPrevia] = useState<number | null>(null)
   const [enviando, setEnviando] = useState(false)
   const [mia, setMia] = useState<TemaElegido | null>(() => leerTemaElegido())
   const [editando, setEditando] = useState(false)
   const [temasTotal, setTemasTotal] = useState<number | null>(null)
+  /* D-92 · Un solo elemento de audio reutilizable para todos los adelantos
+     (antes se creaba un `new Audio` por clic: quedaban elementos vivos y en
+     iOS `pause()` a veces no alcanzaba). `sonandoPrevioRef` evita avisarle dos
+     veces a `alPrevio` y sobrevive a los re-renders. */
   const audioRef = useRef<HTMLAudioElement | null>(null)
+  const sonandoPrevioRef = useRef(false)
+  /* El id del adelanto que manda ahora (los manejadores viejos lo consultan). */
+  const previaRef = useRef<number | null>(null)
 
-  function detenerPrevia() {
-    const a = audioRef.current
-    if (a) {
-      a.onended = null
-      a.pause()
-      audioRef.current = null
-      alPrevio?.(false)
+  function elemento(): HTMLAudioElement {
+    if (!audioRef.current) {
+      const a = new Audio()
+      a.preload = 'auto'
+      a.volume = 0.85
+      audioRef.current = a
     }
-    setPrevia(null)
+    return audioRef.current
   }
 
-  /* Si se va de la sección con un preview sonando, se calla y vuelve el fondo. */
+  /* Suelta el elemento de verdad: en iOS `pause()` no siempre alcanza si el
+     elemento no se vacía. */
+  function soltar(a: HTMLAudioElement) {
+    a.onended = null
+    a.onplaying = null
+    a.onwaiting = null
+    a.onerror = null
+    try {
+      a.pause()
+    } catch {
+      /* nada */
+    }
+    a.removeAttribute('src')
+    try {
+      a.load()
+    } catch {
+      /* nada */
+    }
+  }
+
+  function avisaFondo(suena: boolean) {
+    if (sonandoPrevioRef.current === suena) return
+    sonandoPrevioRef.current = suena
+    alPrevio?.(suena)
+  }
+
+  function callarPrevio() {
+    const a = audioRef.current
+    if (a) soltar(a)
+    avisaFondo(false)
+  }
+
+  function detenerPrevia() {
+    previaRef.current = null
+    callarPrevio()
+    setPrevia(null)
+    setCargandoPrevia(null)
+  }
+
+  /* D-92 · Si se va de la sección o de la app con un adelanto sonando, se calla
+     y vuelve la música de fondo. `visibilitychange` cubre cambiar de app o
+     bloquear; `pagehide` cubre cerrar o recargar. */
   useEffect(() => {
+    const alOcultar = () => {
+      if (!document.hidden) return
+      previaRef.current = null
+      callarPrevio()
+      setPrevia(null)
+      setCargandoPrevia(null)
+    }
+    const alIrse = () => {
+      previaRef.current = null
+      callarPrevio()
+    }
+    document.addEventListener('visibilitychange', alOcultar)
+    window.addEventListener('pagehide', alIrse)
     return () => {
-      const a = audioRef.current
-      if (a) {
-        a.onended = null
-        a.pause()
-        audioRef.current = null
-      }
-      alPrevio?.(false)
+      document.removeEventListener('visibilitychange', alOcultar)
+      window.removeEventListener('pagehide', alIrse)
+      callarPrevio()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -90,24 +147,55 @@ export default function Musica({
       detenerPrevia()
       return
     }
-    detenerPrevia()
-    const a = new Audio(t.previa)
-    a.preload = 'auto'
-    a.volume = 0.85
-    a.onended = () => {
-      audioRef.current = null
-      setPrevia(null)
-      alPrevio?.(false)
-    }
-    audioRef.current = a
+    callarPrevio()
+    setError('')
+    const a = elemento()
+    previaRef.current = t.id
     setPrevia(t.id)
-    alPrevio?.(true)
-    a.play().catch(() => {
-      audioRef.current = null
+    setCargandoPrevia(t.id)
+
+    /* Los manejadores consultan `previaRef`: si el invitado ya eligió otro
+       tema, los del anterior se ignoran y no pisan el estado del nuevo. */
+    const esEl = () => previaRef.current === t.id
+    a.onplaying = () => {
+      if (!esEl()) return
+      setCargandoPrevia(null)
+      avisaFondo(true)
+    }
+    a.onwaiting = () => {
+      if (esEl()) setCargandoPrevia(t.id)
+    }
+    a.onended = () => {
+      if (!esEl()) return
+      previaRef.current = null
       setPrevia(null)
-      alPrevio?.(false)
-      setError('No se pudo escuchar el adelanto.')
-    })
+      setCargandoPrevia(null)
+      avisaFondo(false)
+      soltar(a)
+    }
+    a.onerror = () => {
+      if (!esEl()) return
+      previaRef.current = null
+      setPrevia(null)
+      setCargandoPrevia(null)
+      avisaFondo(false)
+      setError('No se pudo escuchar el adelanto. Probá de nuevo.')
+    }
+
+    a.src = t.previa
+    const p = a.play()
+    if (p && typeof p.catch === 'function') {
+      p.catch((e: unknown) => {
+        // Cambiar de tema mientras carga aborta el play anterior: no es un error.
+        if ((e as { name?: string })?.name === 'AbortError') return
+        if (!esEl()) return
+        previaRef.current = null
+        setPrevia(null)
+        setCargandoPrevia(null)
+        avisaFondo(false)
+        setError('No se pudo escuchar el adelanto. Probá de nuevo.')
+      })
+    }
   }
 
   async function elegir(t: TemaItunes) {
@@ -176,11 +264,17 @@ export default function Musica({
                     {t.previa && (
                       <button
                         type="button"
-                        className="escuchar"
+                        className={`escuchar ${cargandoPrevia === t.id ? 'is-cargando' : ''}`}
                         onClick={() => escuchar(t)}
-                        aria-label={previa === t.id ? `Parar ${t.tema}` : `Escuchar 30 segundos de ${t.tema}`}
+                        aria-label={
+                          cargandoPrevia === t.id
+                            ? `Cargando ${t.tema}`
+                            : previa === t.id
+                              ? `Parar ${t.tema}`
+                              : `Escuchar 30 segundos de ${t.tema}`
+                        }
                       >
-                        {previa === t.id ? '■' : '▶'}
+                        {cargandoPrevia === t.id ? '…' : previa === t.id ? '■' : '▶'}
                       </button>
                     )}
                     <button
