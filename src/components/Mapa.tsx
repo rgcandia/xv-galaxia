@@ -188,7 +188,7 @@ export default function Mapa({
     const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const dur = reducido ? DUR_VUELO.reducido : DUR_VUELO.normal
     const r = astro.getBoundingClientRect()
-    const rincon = medirRincon()
+    const rincon = medirRincon(volverDe)
 
     /* S23 · La caja conserva el tamaño de CASA (no el del rincón) y se centra
        dentro del rincón. Así el `.astro` nunca cambia de tamaño de maquetado:
@@ -276,7 +276,7 @@ export default function Mapa({
     }
 
     const r = astro.getBoundingClientRect()
-    const rincon = medirRincon()
+    const rincon = medirRincon(v)
 
     /* Fijado en el lugar exacto que ocupaba: `left/top/width` en píxeles y no
        una clase con medidas en vw — así el primer cuadro del vuelo es idéntico

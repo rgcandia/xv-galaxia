@@ -1,6 +1,6 @@
 # Plan · Ajustes pedidos (2026-12-20) · constelación + música de fondo
 
-> **Estado:** 👁 **propuesta** — esperando OK del usuario. Sin código.
+> **Estado:** ✅ **aprobado** (usuario: *"el de interestelar, me gustó. arranca"*) — en ejecución: ~~C1~~ ✅ → C2 → M1 → (M2 si hace falta). Commits locales, sin push.
 > **Fecha:** 2026-12-20
 > **Manda / lo reemplaza:** complementa [`plan-arreglos-2026-12-20.md`](plan-arreglos-2026-12-20.md) y [`plan-cambios-2026-12-20.md`](plan-cambios-2026-12-20.md) (toca los tramos `V2` y `A1`). Las decisiones nuevas se anotan en [`decisiones.md`](decisiones.md).
 
@@ -45,7 +45,7 @@ clásico desborde negativo del flex) — por eso el arreglo hace las dos cosas.
 
 ## 3. Propuesta — tramos
 
-### C1 · La constelación aterriza adentro — **recomendado** · 3 archivos
+### C1 · La constelación aterriza adentro — ✅ hecho (`D-96`) · 3 archivos
 
 - **Qué:** que el rincón de `confirmar` sea suyo y quede **dentro de la pantalla**:
   `top: 3vh; right: 4vw; width: min(44vw, 320px)`. `medirRincon(vista)` devuelve ese rincón para `confirmar` y el de

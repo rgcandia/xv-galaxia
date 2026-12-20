@@ -3,14 +3,13 @@
 > Puerta de entrada. Si algo no está acá, no es el trabajo de hoy.
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)
 
-## Plan propuesto (2026-12-20) — 👁 esperando OK del usuario
+## Plan de ajustes (2026-12-20) — 🔵 aprobado, en ejecución (sin push)
 
 Pedido: (1) la constelación de "Tu estrella" al tocar se va muy arriba y no se ve bien; (2) cambiar la música de fondo.
-Medido con CDP: a 390×844 el asterismo aterriza en `top: -101 px` y sólo se ven **4 de 9 estrellas**; además, con el
-teclado abierto el formulario no scrollea (contenedor de 440 px, botones tapados). Propuesta en
-[`docs/plan-ajustes-2026-12-20.md`](docs/plan-ajustes-2026-12-20.md): **C1** (rincón propio de la constelación, dentro
-de la pantalla) + **C2** (formulario a prueba de teclado) + **M1** (nueva pista, mismo archivo, sin tocar código) +
-**M2** opcional (loop sin corte). **Sin código hasta OK.**
+Aprobado por el usuario: **música = opción B (Interstellar, Zimmer)** y *"arranca"*.
+Plan: [`docs/plan-ajustes-2026-12-20.md`](docs/plan-ajustes-2026-12-20.md).
+Tramos: ~~C1~~ ✅ (rincón propio de la constelación, 9 de 9 estrellas visibles, `D-96`) → **C2** (formulario a prueba de
+teclado) → **M1** (nueva pista en `ambiente.m4a`, sin tocar código) → M2 opcional (loop sin corte). Commits locales.
 
 ## Plan nuevo (2026-12-20) — ✅ construido, sin push · falta publicar el servidor
 

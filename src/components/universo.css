@@ -544,11 +544,19 @@
   height: 100%;
 }
 
-/* V2 (D-94) · En "Tu estrella" el rincón es el asterismo (sin disco): ocupa el
-   mismo rectángulo que ocupaba el planeta. */
+/* V2 (D-94) · En "Tu estrella" el rincón es el asterismo (sin disco). */
 .universo .planeta-fondo .asterismo {
   width: 100%;
   height: 100%;
+}
+
+/* D-96 · El rincón de la constelación es PROPIO y queda dentro de la pantalla:
+   el de los planetas (top: -12vh) le cortaba 5 de las 9 estrellas. Mismos
+   números que `medirRincon('confirmar')` en `src/lib/rincon.ts`. */
+.universo .planeta-fondo.constelacion {
+  top: 3vh;
+  right: 4vw;
+  width: min(44vw, 320px);
 }
 
 @keyframes derivar {
