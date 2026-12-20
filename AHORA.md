@@ -1,4 +1,4 @@
-# AHORA · 2026-12-20 21:32 · cierre del día · M6 (*Peace*) aplicado y en push
+# AHORA · 2026-12-20 21:35 · cierre del día · último push `dee352b`→`1473087` (M6: música = *Peace*)
 
 > Puerta de entrada. Si algo no está acá, no es el trabajo de hoy.
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)
