@@ -9,7 +9,7 @@ Pedido: (1) la constelación de "Tu estrella" al tocar se va muy arriba y no se 
 Aprobado por el usuario: **música = opción B (Interstellar, Zimmer)** y *"arranca"*.
 Plan: [`docs/plan-ajustes-2026-12-20.md`](docs/plan-ajustes-2026-12-20.md).
 Tramos: ~~C1~~ ✅ (rincón propio de la constelación, 9 de 9 estrellas visibles, `D-96`) → ~~C2~~ ✅ (formulario a prueba de
-teclado, `D-97`) → **M1** (nueva pista en `ambiente.m4a`, sin tocar código) → M2 opcional (loop sin corte). Commits locales.
+teclado, `D-97`) → ~~M1~~ ✅ (música nueva: *Cornfield Chase* de Interstellar, loop de 46,5 s y 283 KB en `ambiente.m4a`, `D-98`) → **M2** opcional (loop sin corte, sólo si en el celular se escucha el salto). Commits locales.
 
 ## Plan nuevo (2026-12-20) — ✅ construido, sin push · falta publicar el servidor
 

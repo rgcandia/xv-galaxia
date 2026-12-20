@@ -13,3 +13,6 @@ material/raw/video/*.mov
 
 # Datos del servidor de confirmacion (nunca al repo)
 servidor/datos/
+
+# Audio crudo (original): queda en disco para re-cortar, no se versiona (igual que el video)
+material/raw/audio/

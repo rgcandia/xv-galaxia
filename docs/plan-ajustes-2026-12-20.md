@@ -1,6 +1,6 @@
 # Plan · Ajustes pedidos (2026-12-20) · constelación + música de fondo
 
-> **Estado:** ✅ **aprobado** (usuario: *"el de interestelar, me gustó. arranca"*) — en ejecución: ~~C1~~ ✅ → ~~C2~~ ✅ → M1 → (M2 si hace falta). Commits locales, sin push.
+> **Estado:** ✅ **aprobado** (usuario: *"el de interestelar, me gustó. arranca"*) — en ejecución: ~~C1~~ ✅ → ~~C2~~ ✅ → ~~M1~~ ✅ → (M2 si hace falta en celular real). Commits locales, sin push.
 > **Fecha:** 2026-12-20
 > **Manda / lo reemplaza:** complementa [`plan-arreglos-2026-12-20.md`](plan-arreglos-2026-12-20.md) y [`plan-cambios-2026-12-20.md`](plan-cambios-2026-12-20.md) (toca los tramos `V2` y `A1`). Las decisiones nuevas se anotan en [`decisiones.md`](decisiones.md).
 
@@ -74,7 +74,7 @@ clásico desborde negativo del flex) — por eso el arreglo hace las dos cosas.
 - **Terminado cuando:** con 390×340 (teclado abierto) se llega a Nombre, Apellido, *Sí, voy* y *No puedo* scrolleando;
   el tope nunca queda cortado; al cerrar el teclado vuelve al centro; las otras secciones no cambian. `D-97`.
 
-### M1 · Música de fondo nueva — 1 archivo de asset, **sin tocar código**
+### M1 · Música de fondo nueva — ✅ hecho (`D-98`) · 1 archivo de asset, sin tocar código
 
 - **Qué:** reemplazar `public/media/ambiente.m4a` (mismo nombre y ruta: `musica.ts` no cambia). Se descarga el tema
   elegido, se corta el tramo que mejor funcione como fondo y se deja un **loop de 40–60 s** con `ffmpeg`:
