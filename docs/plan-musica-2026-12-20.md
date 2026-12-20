@@ -1,6 +1,6 @@
 # Plan · La música de fondo (el tema de Interstellar) + el texto del DJ · 2026-12-20
 
-> **Estado:** 👁 **propuesta** — esperando OK del usuario. **Sin código y sin tocar el audio** hasta que apruebe.
+> **Estado:** ✅ **ejecutado en local** (2026-12-20, sin push): `T1` `c13a01e`, `M3` (Where We're Going 138–182 s, 44 s, 72 kbps, 406 KB, `D-99`). Falta que el usuario lo escuche antes de pushear.
 > **Fecha:** 2026-12-20
 > **Manda / lo reemplaza:** corrige `M1` de [`plan-ajustes-2026-12-20.md`](plan-ajustes-2026-12-20.md) y el texto `B1` de [`plan-cambios-2026-12-20.md`](plan-cambios-2026-12-20.md). Las decisiones nuevas van a [`decisiones.md`](decisiones.md).
 

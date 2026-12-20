@@ -1,9 +1,9 @@
-# AHORA · 2026-12-20 19:25 · cierre del día
+# AHORA · 2026-12-20 19:40 · cierre del día
 
 > Puerta de entrada. Si algo no está acá, no es el trabajo de hoy.
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)
 
-## Plan nuevo (2026-12-20 19:25) — 👁 propuesta, esperando OK: las cifras sólo para el admin + la vuelta del planeta/constelación
+## Plan cifras + vuelta (2026-12-20) — ✅ ejecutado en local (`N1` `c13a01e`, `N2` `39046b3`, `V1` `6586a78`) · sin push, esperando OK
 
 Pedido: (1) que **no aparezca el número** de canciones ni de invitados en ningún lado (sólo en `/admin`); (2) el
 **planeta y la constelación nueva**, al volver, "se acomodan y hacen un movimiento raro".
@@ -13,7 +13,7 @@ el tope de luces (9/10) · **V0** medir la vuelta con CDP · **V1** arreglar los
 (puntos del asterismo 3 px fijos vs caja 172 px → pop de escala; `derivar` mueve el rincón ±10 px; rincón
 duplicado en CSS y `rincon.ts`). **Sin código hasta OK.**
 
-## Plan de música + texto del DJ (2026-12-20) — ✅ aprobado (usuario: "ok, sisi") · en cola: T1 + M3
+## Plan de música + texto del DJ (2026-12-20) — ✅ ejecutado en local (`T1` en `c13a01e`, `M3` `D-99`) · sin push, esperando que el usuario escuche
 
 Plan: [`docs/plan-musica-2026-12-20.md`](docs/plan-musica-2026-12-20.md). `T1` (texto: "Elegí un tema para
 escuchar en el cumple") y `M3` (tema con órgano de Interstellar, loop limpio, 64–96 kbps; OK para bajar las

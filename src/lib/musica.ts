@@ -14,7 +14,9 @@
  * - La preferencia se guarda en `localStorage`; por defecto encendida, salvo
  *   que el navegador pida ahorro de datos.
  */
-const SRC = '/media/ambiente.m4a'
+/* M3 · nombre nuevo a propósito: el anterior (`ambiente.m4a`) queda en la caché
+   de los navegadores hasta 7 días (ver docs/entornos.md). */
+const SRC = '/media/ambiente2.m4a'
 const VOLUMEN = 0.5
 const CLAVE = 'xv-galaxia:musica'
 

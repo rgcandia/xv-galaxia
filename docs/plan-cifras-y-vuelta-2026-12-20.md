@@ -1,6 +1,6 @@
 # Plan · Las cifras, sólo para el admin + la vuelta del planeta y la constelación · 2026-12-20
 
-> **Estado:** 👁 **propuesta** — esperando OK del usuario. **Sin código** hasta que apruebe.
+> **Estado:** ✅ **ejecutado en local** (2026-12-20, sin push): `T1`+`N1` `c13a01e`, `N2` `39046b3` (API reiniciada), `V1` `6586a78` (V0 = análisis de código; falta medir en movimiento / Q4).
 > **Fecha:** 2026-12-20
 > **Continúa a:** [`plan-musica-2026-12-20.md`](plan-musica-2026-12-20.md) (`T1` + `M3` **ya aprobados**: "ok, sisi" + OK para bajar las pistas).
 
