@@ -1,6 +1,8 @@
-# Plan · Arreglos y verificaciones (2026-12-20) · v1
+# Plan · Arreglos y verificaciones (2026-12-20) · v2
 
-> **Estado:** 🟡 **plan** — nada de código hasta tu OK (`AGENTS.md`: el plan manda, el código espera).
+> **Estado:** ✅ **aprobado (2026-12-20 15:15)** — se ejecuta en **commits locales**, sin push.
+> **Decidido:** la **música de fondo se queda** y se arregla (`FIX-2`) · **V2 = opción A**
+> (constelación abierta en el cielo, sin disco) · orden FIX-1 → FIX-2 → FIX-3 → FIX-4 → V2.
 > **Cómo se verificó:** Chromium headless con CDP contra el dev local (`localhost:5199`) y la API
 > (`localhost:5198`), viewport 390×844, instrumentando `HTMLMediaElement.prototype.play/pause` para
 > ver qué suena y qué no. La producción (`galaxia.orangetech.com.ar`) sirve el mismo bundle que el dev.
@@ -17,6 +19,28 @@
 | "Los adelantos no se cortan / si salgo de la ruta no se corta" | ❌ **no se reprodujo** | Instrumentado: al tocar ▶ en otro tema, el anterior queda `paused` (suena **uno** a la vez); al tocar *Universo*, el adelanto se pausa y vuelve la música de fondo. Pero: no hay estado de carga/error si el streaming de Apple se frena (en 4G malo se *siente* como que se corta), se crea un `new Audio` nuevo cada vez y en iOS no se pudo probar (Q4). |
 | "La música de fondo se buguea / se corta / vuelve" | 🟡 **en parte reproducido** | **Bug real reproducido:** si apagás la música con el botón **mientras suena un adelanto**, al volver al mapa la música de fondo **se vuelve a encender** (`aria-pressed=false` y `ambiente.m4a` en `paused:false`). Causa: el `useEffect` de limpieza de `Musica` captura `alPrevio` del primer render (closure con `sonando=true` viejo). Además, por lectura de código: (a) **"Saltar" no desbloquea el audio** (`saltar()` → `entrar()`, nunca llama a `desbloquear()`; en iOS la música puede no arrancar nunca); (b) `reanudarContexto()` sólo hace `resume()` si el estado es `suspended` — en iOS tras una interrupción queda `interrupted` y no resume; (c) el fundido usa `requestAnimationFrame` (si se oculta la pestaña queda a mitad de camino). **El loop de 40 s en Chrome empalma sin salto** (`currentTime` 39,85 → 40 → 0,14 en la muestra siguiente); el m4a tiene 23 ms de priming AAC y en iOS Safari el loop de AAC suele dejar un microsilencio — a medir en celular antes de tocar nada. |
 | "El fondo negro, círculo negro con estrellas, no me gusta" | ✅ **confirmado** | `.constelacion .astro` es un disco de `clamp(92px, 28vw, 118px)` con fondo oscuro, gradientes y halo (`mapa.css:420-439`), y en la sección `.planeta-fondo.constelacion` repite ese disco a `min(58vw, 460px)` arriba a la derecha. Es literalmente un círculo negro con puntitos. |
+
+---
+
+## 1-bis. Barrido de toda la invitación (2026-12-20, antes del OK)
+
+El usuario preguntó si se había analizado **toda** la invitación. Se midió cada pantalla con CDP a
+**360×640, 390×844 y 1366×768** (portada, mapa y las 5 secciones): desbordes, elementos fuera de
+pantalla, anchos chicos.
+
+| Pantalla | 360×640 | 390×844 | 1366×768 |
+|---|---|---|---|
+| Portada (cargando → CTA) | ok | ok | ok |
+| Mapa (5 cuerpos + botón Música) | ok, ninguno se pisa | ok | ok |
+| La cita (`cuando`) | ok, sin scroll | ok | ok |
+| El brillo (`vestimenta`) | ok | ok | ok |
+| Un detalle (`regalos`) | ok | ok | ok |
+| La banda sonora (`musica`) | ok | ok | ok |
+| **Tu estrella (`confirmar`)** | ❌ **roto** (contenedor 9 px; `scrollHeight` 800 en 640) | ❌ **roto** (11 px; `999/986` en 844) | ❌ **roto** (11 px; `954` en 768) |
+
+Conclusión: **el único formulario roto es el de confirmación** (colisión `.estrella`, FIX-1); el resto
+entra sin scroll. **Sin auditar todavía** (no se puede desde el servidor): celular real + 4G, navegador
+interno de WhatsApp, `prefers-reduced-motion`, contraste de textos, accesibilidad y copia. Va a `TASK.md`.
 
 ---
 
@@ -66,44 +90,43 @@
 - ⚠️ `servidor.mjs` va en el próximo deploy, pero la API corre en el server: hay que reiniciar
   `xv-galaxia-api` (`systemctl --user restart xv-galaxia-api`) al terminar — es el mismo repo, sin push.
 
-### V2 · La constelación sin "círculo negro" (decisión de diseño) — 2–3 archivos
-- **Qué:** reemplazar el disco (`.constelacion .astro`) por una **constelación de verdad**, sin fondo ni
-  halo circular: 7–9 estrellas y líneas finas. Opciones:
-  - **A (recomendada) · Constelación abierta en el cielo:** en el mapa, un asterismo de ~110 px (estrellas
-    + líneas finísimas en `rgba(180,220,255,.35)`), sin disco; cada confirmación **enciende** una estrella
-    más de la constelación (hasta 9) en vez de aparecer "adentro de un círculo". En la sección `confirmar`
-    **no hay cuerpo de fondo** (el cielo y nada más, o una línea de constelación muy tenue arriba).
-  - **B · Constelación integrada al mapa:** las estrellas viven en la misma capa del cielo (sin botón
-    circular); el botón es un área táctil invisible sobre el asterismo. En la sección, lo mismo que A.
-  - **C · Mantener el objeto pero sin disco:** se borra el `background` radial y el `box-shadow`; quedan
-    las estrellas + un halo suave que no cierra un círculo. Lo mínimo (1 archivo, `mapa.css`).
-- **Archivos:** `src/components/mapa.css`, `src/components/Universo.tsx` (sacar `planeta-fondo` de
-  `confirmar` o no), `src/components/Mapa.tsx` (si las estrellas pasan a ser un SVG/asterismo).
-- **Terminado cuando:** en 390×844 y 1366×768 la constelación se lee como estrellas y no como un disco;
-  sigue siendo clickeable y con contador; `medirRincon()`/vuelo sin cambios (mismo rectángulo). `D-94`.
-- **Ojo:** toca `V1` (el cielo del mapa) y el vuelo del cuerpo; es el tramo más "visual" de los cinco.
+### V2 · La constelación sin "círculo negro" — ✅ **opción A** — 3 archivos
+- **Qué (opción A, elegida):** reemplazar el disco (`.constelacion .astro`) por una **constelación de
+  verdad, abierta en el cielo**: sin fondo, sin `border-radius`, sin halo circular. Un asterismo de
+  ~110 px: estrellas unidas por **líneas finísimas** (`rgba(180,220,255,.35)`), dibujado con CSS
+  (`.linea-const` giradas) o un `svg` inline. Cada confirmación **enciende una estrella más** del
+  asterismo (hasta 9) — las demás están apagadas, tenues, como un trazo que todavía no se llenó.
+  En la sección `confirmar` **no hay cuerpo de fondo**: queda el cielo y nada más.
+- **Archivos:** `src/components/Mapa.tsx`, `src/components/mapa.css`, `src/components/Universo.tsx`.
+- **Terminado cuando:** a 390×844 y 1366×768 la constelación se lee como estrellas y no como un disco;
+  sigue siendo clickeable y con contador; el vuelo (`medirRincon()`) funciona igual que hoy.
+- **Ojo:** toca `V1` (el cielo del mapa) y el vuelo del cuerpo; es el tramo más "visual" de los cinco. `D-94`.
+  Las opciones B (integrada al cielo) y C (sólo sacar el disco) quedan descartadas.
 
 ---
 
 ## 3. Orden, tamaño y commits
 
-| # | Tramo | Archivos | ~líneas | Commit |
-|---|---|---|---|---|
-| 1 | **FIX-1** · confirmación visible | 3 | 15 | 1 |
-| 2 | **FIX-2** · música de fondo | 3 | 40 | 1 |
-| 3 | **FIX-3** · adelantos | 2 | 60 | 1 |
-| 4 | **FIX-4** · un tema por dispositivo | 3 | 50 | 1 |
-| 5 | **V2** · constelación (según opción) | 2–3 | 60–100 | 1 |
+| # | Tramo | Archivos | ~líneas | Commit | Estado |
+|---|---|---|---|---|---|
+| 1 | **FIX-1** · confirmación visible (`.estrella-conf`) | 3 | 15 | 1 | 🔵 en curso |
+| 2 | **FIX-2** · música de fondo (no resucita, arranca siempre) | 3 | 40 | 1 | ⬜ |
+| 3 | **FIX-3** · adelantos a prueba de iOS/4G | 2 | 60 | 1 | ⬜ |
+| 4 | **FIX-4** · un tema por dispositivo | 3 | 50 | 1 | ⬜ |
+| 5 | **V2** · constelación abierta (opción A) | 3 | 60–100 | 1 | ⬜ |
 
-`FIX-1` no espera a nadie y arregla algo que hoy no anda. `FIX-2..4` son chicos y verificables con el
-mismo driver CDP. `V2` espera tu elección A/B/C.
+**Regla de esta tanda:** un tramo = un commit local en `main`, build verde (`npm run build`), una línea en
+`docs/bitacora.md` y `AHORA.md` al día. **Sin push** hasta que el usuario lo pida (1 push = 1 deploy).
 
-## 4. Lo que necesito de vos
+## 4. Decisiones y pendientes
 
-1. **OK para FIX-1** (y, si querés, FIX-2..4 de una: van en commits separados).
-2. **V2:** ¿A, B o C? (A es la que recomiendo).
-3. **Prueba en el celular con WiFi estable**, cuando puedas, dos cosas que no se pueden ver acá:
-   - ¿el "se corta" de la música de fondo pasa **cada ~40 s** (sería el empalme del loop) o **cuando
-     cambiás de app / bloqueás** (sería interrupción del sistema)?
+1. **Música de fondo: se queda.** Recomendación aceptada el 2026-12-20: se arregla con FIX-2 y no se
+   apaga por defecto. El único riesgo abierto es iOS (interrupción / loop del AAC).
+2. **V2: opción A** (constelación abierta en el cielo, sin disco).
+3. **Para el usuario, cuando pueda (celular con WiFi):**
+   - ¿el "se corta" de la música de fondo pasa **cada ~40 s** (empalme del loop) o **cuando cambiás de
+     app / bloqueás** (interrupción del sistema)? Sirve para decidir el loop.
    - ¿los adelantos de Apple cortan a los pocos segundos o directamente no arrancan?
 4. Sigue en pie: **datos reales** (fecha, hora, recepción, pin) y **fotos de Tiana**.
+5. **Sin auditar todavía** (va a `TASK.md`): celular real + 4G, navegador interno de WhatsApp,
+   `prefers-reduced-motion`, contraste de textos, accesibilidad y copia.
