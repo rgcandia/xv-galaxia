@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import Starfield from './components/Starfield'
 import Mapa from './components/Mapa'
+import Sonido from './components/Sonido'
 import Universo, { type Vista } from './components/Universo'
 import { evento } from './evento'
+import { crearMusica, quiereMusica, recuerdaMusica, type Musica } from './lib/musica'
 import './styles/portada.css'
 
 /* C5 · Pesos reales de los assets críticos (bytes exactos del build). Cloudflare
@@ -31,6 +33,52 @@ export default function App() {
   const videoRef = useRef<HTMLVideoElement>(null)
   const terminado = useRef(false)
   const failsafe = useRef<number | null>(null)
+
+  /* A1 · Música de fondo. El reproductor se crea en el primer gesto (no en el
+     módulo: el AudioContext tiene que nacer dentro de un gesto del usuario);
+     `sonando` es el estado visible del botón. */
+  const musicaRef = useRef<Musica | null>(null)
+  const [sonando, setSonando] = useState(false)
+
+  function musica(): Musica {
+    if (!musicaRef.current) musicaRef.current = crearMusica()
+    return musicaRef.current
+  }
+
+  function alternarSonido() {
+    const m = musica()
+    if (sonando) {
+      recuerdaMusica(false)
+      setSonando(false)
+      m.apagar(450)
+    } else {
+      recuerdaMusica(true)
+      setSonando(true)
+      void m.encender(700)
+    }
+  }
+
+  /* La música entra cuando el video termina (y el velo ya se lo tragó). */
+  useEffect(() => {
+    if (fase !== 'revelado' || !quiereMusica()) return
+    musica()
+      .encender(2600)
+      .then(() => setSonando(true))
+      .catch(() => setSonando(false))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fase])
+
+  /* Si la pestaña se va a segundo plano, la música se calla y vuelve al volver. */
+  useEffect(() => {
+    const onVis = () => {
+      const m = musicaRef.current
+      if (!m) return
+      if (document.hidden) m.pausar()
+      else if (sonando) m.reanudar()
+    }
+    document.addEventListener('visibilitychange', onVis)
+    return () => document.removeEventListener('visibilitychange', onVis)
+  }, [sonando])
 
   const enViaje = fase === 'warp' || fase === 'flash'
 
@@ -170,6 +218,11 @@ export default function App() {
     // Ya lo saltó en esta sesión: entra directo al universo, sin repetir el viaje.
 
     terminado.current = false
+
+    // A1 · Mismo gesto, mismo desbloqueo: el audio de la música queda
+    // habilitado acá (sin sonar todavía).
+    musica().desbloquear()
+
     const v = videoRef.current
     if (!v) return
 
@@ -217,6 +270,7 @@ export default function App() {
 
   useEffect(() => () => {
     if (failsafe.current) window.clearTimeout(failsafe.current)
+    musicaRef.current?.destruir()
   }, [])
 
   return (
@@ -342,6 +396,9 @@ export default function App() {
           }}
         />
       ))}
+
+    {/* A1 · Botón de música: aparece con el universo (nunca durante el video). */}
+    {fase === 'revelado' && <Sonido sonando={sonando} onToggle={alternarSonido} />}
       {dbg && (
         <div
           style={{
