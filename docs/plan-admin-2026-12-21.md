@@ -1,6 +1,6 @@
 # Plan · Panel de administración (responsivo + Excel único) — 2026-12-21
 
-> **Estado: PROPUESTO** — no se toca código hasta el OK del usuario (D-12).
+> **Estado: ✅ EJECUTADO A1–A2 (2026-12-21, D-117)** — A3 (docs + reinicio del servicio) en el mismo cierre. Respuestas: nombre `xv-galaxia-datos.xlsx` ✔ · sin auto-refresco ✔ · rutas viejas quedan ocultas, no se borran ✔.
 > Dueño: `servidor/servidor.mjs` → `getAdmin()` (hoy: HTML mínimo, `margin: 24px`, **sin `<meta viewport>`**,
 > dos tablas y **5 botones** de descarga: 2 Excel + 2 CSV + Actualizar).
 > El panel **no** está en Cloudflare Pages: vive en la API (`https://galaxia-api.alejndrogcandia.online/admin?llave=…`),

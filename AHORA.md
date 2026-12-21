@@ -1,3 +1,5 @@
+> **2026-12-21 (último) · Panel de admin (`A1–A2`, `D-117`):** `/admin` responsivo (tarjetas en celular, tabla en compu), resumen y **un único Excel** `/admin/datos.xlsx` (hojas Invitados + Temas). Servicio `xv-galaxia-api` reiniciado. **Pendiente:** plan de vestimenta + estrellas fugaces en secciones (`docs/plan-vestimenta-y-fugaces-2026-12-21.md`), propuesto.
+
 # AHORA · 2026-12-21 · último push `6fcd6ba`→`9f39a8d` (R0–R5: textos, bugs, atrás, accesibilidad, cabeceras/CSP). Backend reseteado y con timer de backup (`f8ed47f`, local).
 
 > 🆕 **Cápsula del tiempo + `og.jpg` nuevo — ✅ en `main` (local)** · [`docs/plan-capsula-2026-12-21.md`](docs/plan-capsula-2026-12-21.md)
