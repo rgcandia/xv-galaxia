@@ -3,6 +3,10 @@
 > Puerta de entrada. Si algo no está acá, no es el trabajo de hoy.
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)
 
+> 🆕 **Plan de la revisión + textos (2026-12-21) — 📋 propuesto, sin OK** · [`docs/plan-revision-2026-12-21.md`](docs/plan-revision-2026-12-21.md) · diagnóstico en [`docs/revision-2026-12-21.md`](docs/revision-2026-12-21.md)
+> - **Tramos en orden:** `R0` textos → `R1` docs al día → `R2` bugs visibles → `R3` atrás del navegador → `R4-a` legibilidad (12 px, contrastes, 44 px, zoom) → `R4-b` teclado y lector → `R5-a` cabeceras → `R5-b` datos e infra → `R6` foto.
+> - **Textos (§7):** lo que "no cierra" es la sección de regalos: el título `Si querés hacerme un regalo` y `Tu presencia es el regalo` se contradicen (`T-01`); `a nombre de Thian The GC` no se lee como titular y no dice Tiana (`T-02`); la vestimenta habla en tercera persona (`Tiana va de azul noche`, `T-03`); `Una noche en el cosmos` choca con la hora provisoria de mediodía (`T-04`). **Falta que el usuario elija las redacciones.** Nada se tocó: no hay código nuevo.
+
 > 🆕 **Cambios del 2026-12-21 — ✅ T1 + C1 + H1 hechos en `main`** · [`docs/plan-cambios-2026-12-21.md`](docs/plan-cambios-2026-12-21.md)
 > - **T1 · Tipografía (`b8761b0`, `D-105`)**: **Cormorant Garamond self-host** (`public/fonts/` 2 woff2 variables, 75 KB) + `@font-face` + `preload` + `/fonts/*` inmutable. Hallazgo: antes **no se cargaba ninguna fuente** (títulos en Times New Roman). `--font-ui` queda `system-ui` (se saca `'Inter'` muerto). Cuerpos display ×1,2 medidos contra las métricas de Times (390×844, 360×640 y 1366×768 sin overflow). Página ~2,97 MB (tope 3 MB).
 > - **C1 · Contenido (`319f6ed`, `D-106`/`D-107`)**: fecha **sábado 6 de febrero de 2027** (`evento.ts`, `og:description`, `datos-evento.md`) · vestimenta **Elegante sport**, *"Cualquier color, salvo azul noche y plateado. Tiana va de azul noche."*
