@@ -1,6 +1,6 @@
 # Plan · La cápsula del tiempo (fotos de Tiana) — 2026-12-21
 
-> **Estado:** 📋 **propuesto**. No se escribe código sin OK (D-12).
+> **Estado:** ✅ **`C0`–`C3` hechos** (`1bafdd5`, `D-116`) · ✅ **`C4` parcial**: `og.jpg` nuevo con la foto grande (1200×630, 91,7 KB, recorte `crop=1600:840:0:80`). **Falta** de `C4`: años/pies por foto, portada mobile 1080×1920 y originales mejores si llegan.
 > **Idea del usuario:** una "cápsula del tiempo" con un carrusel de fotos, usando el Drive compartido
 > (11 fotos: una grande de 1600×1066 y diez más chicas, de 636 px a 1280 px).
 

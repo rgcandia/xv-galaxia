@@ -1,6 +1,6 @@
 # Plan · Revisión completa → dejarla perfecta (R0–R6)
 
-> **Estado:** ✅ **`R0`…`R5` ejecutados** (2026-12-21, `D-109`…`D-114`). Queda **`R6` · foto de Tiana** ⏳ (cuando llegue) y el **push** (con OK del usuario).
+> **Estado:** ✅ **`R0`…`R5` ejecutados** (2026-12-21, `D-109`…`D-114`). **`R6` · `og.jpg` ✅ hecho** con la foto grande de la cápsula (`1sfMjC…`, 1600×1066 → 1200×630, 91,7 KB): la foto de Tiana **llegó** por la carpeta del Drive (`D-116`). Queda la **portada mobile 1080×1920** y el **push** (con OK del usuario).
 > **Fecha:** 2026-12-21
 > **Base:** [`docs/revision-2026-12-21.md`](revision-2026-12-21.md) (el diagnóstico, con lo medido).
 > **Manda en:** el orden y el alcance de estos tramos. El plan grande (`plan-invitacion-xv-2026-11-21.md`)
@@ -163,8 +163,10 @@ Lo que hay que **decidir antes de tocar** (cada una tiene recomendación):
 
 ## 9. `R6` · La foto (cuando llegue)
 
-- Se rehace `og.jpg` con la foto (hoy 125 KB de la portada) y se decide si va como sección propia o en la
-  portada; tope de peso: la imagen nueva ≤ ~180 KB y la página ≤ 3 MB.
+- ✅ **Hecho (2026-12-21):** la foto llegó con la cápsula del tiempo (11 fotos del Drive; la grande, 1600×1066).
+  La foto va como **sección propia** (*La memoria*, `C0`–`C3`) y **`og.jpg` se rehízo** con esa foto
+  (`crop=1600:840:0:80` → 1200×630, `-q:v 2`, **91 665 B**, ≤ 180 KB; mismo path `/og.jpg`, `max-age=0`).
+- **Falta:** portada mobile 1080×1920 (si el material aguanta) y portada de escritorio con foto si se quiere.
 - **Terminado cuando:** la foto se ve en la invitación y en la vista previa de WhatsApp.
 
 ---
