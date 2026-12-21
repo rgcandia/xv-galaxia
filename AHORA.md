@@ -1,4 +1,4 @@
-# AHORA · 2026-12-20 21:35 · cierre del día · último push `dee352b`→`1473087` (M6: música = *Peace*)
+# AHORA · 2026-12-21 · último push `1473087`→`6fcd6ba` (T1 tipografía + C1 fecha/vestimenta + H1 horario 12 h provisorio)
 
 > Puerta de entrada. Si algo no está acá, no es el trabajo de hoy.
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)
