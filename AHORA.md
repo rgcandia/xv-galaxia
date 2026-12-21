@@ -3,11 +3,10 @@
 > Puerta de entrada. Si algo no está acá, no es el trabajo de hoy.
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)
 
-> 🆕 **Plan de cambios (2026-12-21) — ⏳ propuesto, esperando OK (sin código)**: [`docs/plan-cambios-2026-12-21.md`](docs/plan-cambios-2026-12-21.md)
-> - **T1 · Tipografía**: hallazgo — **hoy no se carga ninguna fuente** (se ve Times New Roman; el CSS pide *Cormorant Garamond* y nunca se descargó). Opciones medidas: **A Cormorant Garamond** (75 KB, recomendada) · B Playfair Display (75 KB) · C Bodoni Moda (55 KB) · D Italiana/Marcellus (10–14 KB, sin itálica). Self-host en `public/fonts/` + `@font-face` + preload; UI sigue `system-ui`. Página ~2,90 MB → ~2,97 MB (tope 3 MB).
-> - **C1 · Contenido**: fecha → **sábado 6 de febrero de 2027** (`evento.ts`, `og:description`, `datos-evento.md`) · vestimenta → **Elegante sport**, *"Cualquier color, salvo azul noche y plateado. Tiana va de azul noche."* (`evento.ts`).
-> - **H1 · Horario**: ⏸️ esperando el dato del usuario.
-> - Preguntas abiertas: qué fuente, si la UI queda system-ui, copia de vestimenta, si el 6/2 es firme.
+> 🆕 **Cambios del 2026-12-21 — ✅ T1 + C1 hechos en `main` (sin pushear)** · [`docs/plan-cambios-2026-12-21.md`](docs/plan-cambios-2026-12-21.md)
+> - **T1 · Tipografía (`b8761b0`, `D-105`)**: **Cormorant Garamond self-host** (`public/fonts/` 2 woff2 variables, 75 KB) + `@font-face` + `preload` + `/fonts/*` inmutable. Hallazgo: antes **no se cargaba ninguna fuente** (títulos en Times New Roman). `--font-ui` queda `system-ui` (se saca `'Inter'` muerto). Cuerpos display ×1,2 medidos contra las métricas de Times (390×844, 360×640 y 1366×768 sin overflow). Página ~2,97 MB (tope 3 MB).
+> - **C1 · Contenido (`319f6ed`, `D-106`/`D-107`)**: fecha **sábado 6 de febrero de 2027** (`evento.ts`, `og:description`, `datos-evento.md`) · vestimenta **Elegante sport**, *"Cualquier color, salvo azul noche y plateado. Tiana va de azul noche."*
+> - **H1 · Horario**: ⏸️ esperando el dato del usuario. **Falta:** mirar la tipografía en celular real (Q4) y push con OK.
 
 > 🆕 **Redacción + música + llave de `/admin` — ✅ publicados (2026-12-20, push `666a04b`→`43bc36e`, 1 deploy; commits `796058b` `R1`, `8067ba8` `M4`, `43bc36e` docs), aprobados por el usuario** ("hacé tu recomendación, incluso el C3; así lo veo directo en main"):
 > - **R1** (`796058b`): `Vení como quieras` · `Qué me pongo` (título y destino del mapa) · `Recepción desde las 20:30 hs` · `Si querés hacerme un regalo` / `Tu presencia es el regalo. Si querés sumar algo más:` · `ya está en la lista.` · botón `Sumar` · el pie `Te espero para volar juntos.` pasa al eco de la confirmación **sólo si «Sí, voy»** · vestimenta **opción A** (se deja Júpiter, `D-101`).
