@@ -3,13 +3,10 @@
 > Puerta de entrada. Si algo no está acá, no es el trabajo de hoy.
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)
 
-> 🆕 **R0 · Textos — ✅ hecho en `main` (2026-12-21, `D-109`)** · plan: [`docs/plan-revision-2026-12-21.md`](docs/plan-revision-2026-12-21.md)
-> - Regalos: `Un regalo, si querés` / `El regalo es que vengas. Y si además querés sumar algo, te dejo mi alias:` · `Titular` = `Thian The GC` con rótulos `Alias`/`Titular` · `Yo voy de azul noche.` · `en la fiesta` · `Sábado 6 de febrero` · `Volver al universo`.
-> - **Sigue abierto:** T-04 `Una noche en el cosmos` (se decide con la hora real) y si el titular de la cuenta es «Thian The GC» de verdad. Tramos siguientes: `R1` docs, `R2` bugs, `R3` atrás, `R4` a11y, `R5` infra, `R6` foto.
-
-> 🆕 **Plan de la revisión + textos (2026-12-21) — 📋 propuesto** · [`docs/plan-revision-2026-12-21.md`](docs/plan-revision-2026-12-21.md) · diagnóstico en [`docs/revision-2026-12-21.md`](docs/revision-2026-12-21.md)
-> - **Tramos en orden:** `R0` textos → `R1` docs al día → `R2` bugs visibles → `R3` atrás del navegador → `R4-a` legibilidad (12 px, contrastes, 44 px, zoom) → `R4-b` teclado y lector → `R5-a` cabeceras → `R5-b` datos e infra → `R6` foto.
-> - **Textos (§7):** lo que "no cierra" es la sección de regalos: el título `Si querés hacerme un regalo` y `Tu presencia es el regalo` se contradicen (`T-01`); `a nombre de Thian The GC` no se lee como titular y no dice Tiana (`T-02`); la vestimenta habla en tercera persona (`Tiana va de azul noche`, `T-03`); `Una noche en el cosmos` choca con la hora provisoria de mediodía (`T-04`). **Falta que el usuario elija las redacciones.** Nada se tocó: no hay código nuevo.
+> 🆕 **Revisión 2026-12-21 · tramos `R0`…`R5` hechos en `main` (sin pushear)** · [`docs/plan-revision-2026-12-21.md`](docs/plan-revision-2026-12-21.md) · diagnóstico [`docs/revision-2026-12-21.md`](docs/revision-2026-12-21.md)
+> - ✅ `R0` textos (`D-109`/`D-110`) · ✅ `R1` docs al día · ✅ `R2` bugs visibles · ✅ `R3` atrás del navegador · ✅ `R4-a`/`R4-b` accesibilidad · ✅ `R5-a` cabeceras · ✅ `R5-b` datos.
+> - ⏳ **Falta:** `R6` foto de Tiana (cuando llegue) · la hora real · decidir `Una noche en el cosmos` (`T-04`, depende de la hora) · confirmar el titular «Thian The GC» · **push** (con OK).
+> - **Datos confirmados por el usuario:** pin de Maps ✅ · alias `Mimi.Maffin` / titular `Thian The GC` ✅ · vestimenta: Tiana va de azul noche **y** plateado.
 
 > 🆕 **Cambios del 2026-12-21 — ✅ T1 + C1 + H1 hechos en `main`** · [`docs/plan-cambios-2026-12-21.md`](docs/plan-cambios-2026-12-21.md)
 > - **T1 · Tipografía (`b8761b0`, `D-105`)**: **Cormorant Garamond self-host** (`public/fonts/` 2 woff2 variables, 75 KB) + `@font-face` + `preload` + `/fonts/*` inmutable. Hallazgo: antes **no se cargaba ninguna fuente** (títulos en Times New Roman). `--font-ui` queda `system-ui` (se saca `'Inter'` muerto). Cuerpos display ×1,2 medidos contra las métricas de Times (390×844, 360×640 y 1366×768 sin overflow). Página ~2,97 MB (tope 3 MB).
@@ -69,8 +66,7 @@ escucha el salto del loop, hacer M2.
 ## Plan nuevo (2026-12-20) — ✅ construido y publicado (push 2026-12-20) · faltan hora/fecha, pin y QA en celular real
 
 Decidido por el usuario: **vestimenta libre** ("vengan como quieran" + "Tiana va de azul noche", fuera la paleta),
-**lugar: La Teresa Eventos, Calle 237, B1629 Pilar Centro** (✅ ficha de Google Maps; falta confirmar pin, hora
-y fecha), **música de fondo** (entra al terminar el video, con botón de sonido), **cápsula del tiempo**
+**lugar: La Teresa Eventos, Calle 237, B1629 Pilar Centro** (✅ ficha de Google Maps y pin ✅; falta la hora real), **música de fondo** (entra al terminar el video, con botón de sonido), **cápsula del tiempo**
 (⏸️ stand by, faltan fotos), **canción de invitados**: buscador **dentro de la web** con **iTunes Search**
 (gratis, sin registro, preview de 30 s — Spotify descartado: exige token y cuenta), **confirmación con nombre y
 apellido sobre el servidor propio** (`servidor/`, API `api.galaxia.orangetech.com.ar`, listado `/admin` + CSV +

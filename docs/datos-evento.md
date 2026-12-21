@@ -12,9 +12,9 @@
 | **Fecha de la fiesta** | **6 de febrero** (2027) — cae **sábado** | ✅ pedido del usuario 2026-12-21 (`D-106`) |
 | **Hora** | **12:00 hs** (mediodía) · recepción desde las 11:30 hs | 🟡 provisional — el usuario: *"por ahora 12 hs al mediodía, después lo cambiamos"* (`D-108`) |
 | **Lugar** | **La Teresa Eventos** | ✅ cargado en `evento.ts` (D2, 2026-12-20) |
-| **Dirección + Maps** | **Calle 237, B1629 Pilar Centro, Pcia. de Buenos Aires** — ficha de Google Maps "La Teresa Eventos" ✅ (link del usuario) | 🟡 falta confirmar el pin (las coords del link caen en Del Viso) |
+| **Dirección + Maps** | **Calle 237, B1629 Pilar Centro, Pcia. de Buenos Aires** — ficha de Google Maps "La Teresa Eventos" · pin ✅ **confirmado por el usuario** (2026-12-21) | ✅ |
 | **Dress code** | **Elegante sport** — cualquier color, salvo **azul noche** y **plateado**; Tiana va de **azul noche y plateado** (`D-110`) | ✅ pedido del usuario 2026-12-21 (`D-107`) |
-| **Regalos** | **Alias / CBU** (transferencia) — falta el alias concreto | 🟡 falta el dato |
+| **Regalos** | **Alias `Mimi.Maffin` · titular `Thian The GC`** (transferencia) | ✅ confirmado por el usuario (2026-12-21) |
 | **RSVP** | **Nombre y apellido + ¿venís? sí/no** — servidor propio; cada confirma enciende una estrella | ✅ decidido 2026-12-20 (`D-85`, `D-86`) |
 | **Fotos de ella** | _(faltan 3-4)_ | ⬜ |
 | **Canción / frase que la identifica** | _(falta)_ | ⬜ |
@@ -43,12 +43,13 @@ Los tres habituales para unos 15:
 
 **Decidido por el usuario (2026-12-21, `D-107`):** **Elegante sport**, cualquier color **salvo azul
 noche y plateado** (Tiana va de azul noche y plateado). En el sitio: `orbita.estilo` = `Elegante sport` y
-`orbita.texto` = `Cualquier color, salvo azul noche y plateado. Tiana va de azul noche.`
+`orbita.texto` = `Yo voy de azul noche y plateado. Elegí cualquier color, menos esos dos.` (`D-110`)
 
 ## Regalos — alias
 
 El usuario definió: **alias para transferencia** (sin mesa de regalos física).
-- Falta el **alias/CBU exacto** y el **nombre del titular** (para que el invitado sepa a quién le
-  transfiere y no lo confunda con un alias trucho).
+- ✅ **Alias `Mimi.Maffin`**, **titular `Thian The GC`** (dato correcto, confirmado por el usuario el
+  2026-12-21). En pantalla van con rótulos `Alias` / `Titular` (`D-109`).
+- 🟡 **A confirmar:** si la cuenta está literalmente a nombre de «Thian The GC» o de un nombre real.
 - En la sección **Nebulosa** va con botón *"Copiar alias"* + el titular debajo. Nunca la palabra
   "obligatorio": la tarjeta dice *"si querés regalarme algo, acá estoy"*.

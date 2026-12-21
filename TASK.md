@@ -6,8 +6,9 @@
 
 ## 🔴 Bloqueantes (frenan el plan)
 
-- [ ] **Datos del evento** — hora, lugar + Maps, dress code, alias definitivo. Pasan por `src/evento.ts`.
-- [ ] **Confirmar nombre y fecha** — siguen con `provisional: true` (2 de febrero de 2027).
+- [ ] **Datos del evento** — lugar + Maps ✅, dress code ✅, alias/titular ✅. **Falta: la hora real** (hoy 12:00 hs provisoria, `D-108`) y el nombre definitivo. Pasan por `src/evento.ts`.
+- [ ] **Confirmar nombre y hora** — fecha ✅ sábado 6 de febrero de 2027 (`D-106`); sigue `provisional: true` por el nombre y la hora.
+- [ ] **Foto de Tiana** — es lo único que falta del contenido (`R6`).
 - [ ] **Material de Tiana** — fotos de bebé y videos. Se piden **cuando se defina "La memoria"** (hoy en pausa).
 
 ## ✅ Promovidos a tramo (2026-11-21)
