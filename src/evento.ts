@@ -11,10 +11,10 @@ export const evento = {
   /** Nombre completo (para el pie legal y el título de la página). */
   nombreCompleto: 'Tiana Anahí González Candia',
 
-  /** Fecha del evento (ISO). Provisional. */
-  fechaISO: '2027-02-02',
+  /** Fecha del evento (ISO). D-106 · sábado 6 de febrero de 2027 (pedido del usuario, 2026-12-21). */
+  fechaISO: '2027-02-06',
   /** Cómo se muestra la fecha en pantalla. */
-  fechaTexto: '2 de febrero',
+  fechaTexto: '6 de febrero',
   /** Año, separado para poder mostrarlo chico. */
   anio: '2027',
 
@@ -68,9 +68,10 @@ export const evento = {
       nav: 'Qué me pongo',
       eyebrow: 'Órbita',
       titulo: 'Qué me pongo',
-      /** D-83 · Vestimenta libre (pedido del usuario, 2026-12-20): fuera la paleta y el "blanco reservado". */
-      estilo: 'Vení como quieras',
-      texto: 'Tiana va de azul noche.',
+      /** D-107 · Elegante sport, cualquier color salvo azul noche y plateado
+          (pedido del usuario, 2026-12-21; reemplaza la vestimenta libre de D-83). */
+      estilo: 'Elegante sport',
+      texto: 'Cualquier color, salvo azul noche y plateado. Tiana va de azul noche.',
     },
     senal: {
       nav: 'Un detalle',

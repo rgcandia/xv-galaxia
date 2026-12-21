@@ -1,6 +1,6 @@
 # Plan · Cambios pedidos (2026-12-21) · tipografía elegante + fecha 6/2 + vestimenta
 
-> **Estado:** ⏳ **propuesto, esperando OK** (regla D-12: primero el plan, el código espera). Sin código escrito.
+> **Estado:** ✅ **T1 y C1 ejecutados** (OK del usuario: *"dale mandale"*, 2026-12-21): opción **A** (Cormorant Garamond), UI `system-ui`, fecha 6/2, vestimenta con la frase de Tiana. **H1 (horario) ⏸️ esperando el dato.** Decisiones `D-105`, `D-106`, `D-107`.
 > **Fecha:** 2026-12-21
 > **Lo reemplaza:** complementa [`plan-redaccion-y-musica-2026-12-20.md`](plan-redaccion-y-musica-2026-12-20.md)
 > y [`plan-cambios-2026-12-20.md`](plan-cambios-2026-12-20.md) (toca los textos de `R1`/`D-101` y el dato de `D2`).
@@ -84,7 +84,7 @@ que el usuario pase el dato.
 
 ## 3. Propuesta — tramos (uno = un commit; no se escribe código sin OK)
 
-### T1 · Tipografía elegante, alojada en el sitio · ~5 archivos + 2 fuentes
+### T1 · Tipografía elegante, alojada en el sitio · ✅ hecho (`D-105`) · ~5 archivos + 2 fuentes
 
 - Según la opción elegida (A/B/C/D), bajar los dos `.woff2` (normal + itálica, variable) a `public/fonts/`.
 - `src/styles/global.css`: `@font-face` (`font-display: swap`) + actualizar `--font-display`; quitar `'Inter'` de `--font-ui` (queda `system-ui`).
@@ -93,7 +93,7 @@ que el usuario pase el dato.
 - Ajuste fino **sólo si hace falta** (se mide con CDP): tamaño/peso/interlínea en `src/styles/portada.css` y `src/components/universo.css` + `mapa.css` (Cormorant tiene ojo más chico que Times New Roman; puede pedir +5/10 % de cuerpo).
 - **Terminado cuando:** a 390×844 y 1366×768 los títulos, "Tiana" y los datos se ven en la fuente nueva; 0 pedidos a terceros; sin salto de tipografía al cargar; `npm run build` verde; la página queda ≤ 3 MB.
 
-### C1 · Contenido: fecha 6/2 + vestimenta elegante sport · 3 archivos
+### C1 · Contenido: fecha 6/2 + vestimenta elegante sport · ✅ hecho (`D-106`, `D-107`) · 3 archivos
 
 - `src/evento.ts`: `fechaISO: '2027-02-06'` · `fechaTexto: '6 de febrero'` · `orbita.estilo: 'Elegante sport'` · `orbita.texto` con la copia aprobada (y comentarios al día).
 - `index.html`: `og:description` → *"Una noche en el cosmos · 6 de febrero de 2027. Acompáñame a cruzar la galaxia."*
