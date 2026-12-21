@@ -17,7 +17,9 @@
 
 # R2 · og.jpg es la miniatura que agarra WhatsApp al compartir: si queda 7 días
 # en caché, un cambio de imagen se ve recién la semana siguiente. Sin caché.
-/media/og.jpg
+# Vive en la raíz (/og.jpg) y no en /media/ porque Cloudflare suma las reglas
+# que coinciden: dentro de /media/* heredaba los 7 días.
+/og.jpg
   Cache-Control: public, max-age=0, must-revalidate
 
 /media/*
