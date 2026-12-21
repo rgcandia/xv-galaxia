@@ -5,6 +5,7 @@
 
 | Fecha | Qué | Commit |
 |---|---|---|
+| 2026-12-21 | **Horario confirmado (`D-121`):** 21:00 hs (recepción 21:00), Tiana entra 22:30 hs; nueva línea en *Cuándo y dónde*. | 06c396e |
 | 2026-12-21 | **Fix fugaces (`D-120`):** faltaba `* dt` en la física → cruzaban la pantalla en 1–2 cuadros (por eso no se veían). Corregido; en secciones salen cada 6–10 s y en el mapa cada 4–7 s, ahora visibles de verdad (medido por píxeles del canvas). | 4ec51a4 |
 | 2026-12-21 | **Estrellas fugaces en las secciones (`U1`, `D-119`).** `Fugaces` acepta `calma` (7–11 s, sin satélite) y se monta en `Universo` detrás del contenido (`.universo .fugaces` con `z-index:0`). Verificado a 390×844: canvas 390×844, 6 destinos, 0 desborde. | 23ccfc9 |
 | 2026-12-21 | **Vestimenta: texto nuevo (`V1`, `D-118`).** “…ese look lo reservo yo, la cumpleañera. Elegí cualquier otro color.” | 59f8b5d |
