@@ -8,6 +8,7 @@
  *   GET  /admin?llave= → listado en HTML (para el anfitrión) + CSV
  *   GET  /admin/lista.csv?llave=  → confirmaciones (CSV)
  *   GET  /admin/musica.csv?llave= → temas propuestos (CSV)
+ *   GET  /admin/datos.xlsx?llave=  → invitados + temas en UN Excel de 2 hojas (A1)
  *   GET  /admin/lista.xlsx?llave=  → confirmaciones (Excel)
  *   GET  /admin/musica.xlsx?llave= → temas propuestos (Excel)
  *   GET  /salud        → {ok:true}
@@ -28,7 +29,7 @@ import {
   existsSync,
   chmodSync,
 } from 'node:fs'
-import { armarXlsx } from './xlsx.mjs'
+import { armarXlsx, armarLibro } from './xlsx.mjs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { avisar } from './mail.mjs'
@@ -386,6 +387,26 @@ function getAdmin(req, res, url) {
     return
   }
 
+  if (url.pathname === '/admin/datos.xlsx') {
+    const filasInv = [['Fecha', 'Apellido', 'Nombre', '¿Viene?']]
+    for (const p of r) filasInv.push([p.fecha, p.apellido, p.nombre, p.asistencia === 'si' ? 'Sí' : 'No'])
+    const filasTem = [['Fecha', 'Artista', 'Tema', 'Link']]
+    for (const m of t) filasTem.push([m.fecha, m.artista, m.tema, m.url])
+    const libro = armarLibro([
+      { nombre: 'Invitados', filas: filasInv },
+      { nombre: 'Temas', filas: filasTem },
+    ])
+    res.writeHead(200, {
+      'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      'Content-Disposition': 'attachment; filename="xv-galaxia-datos.xlsx"',
+      'Content-Length': String(libro.length),
+      'X-Robots-Tag': 'noindex, nofollow',
+      'Cache-Control': 'no-store',
+    })
+    res.end(libro)
+    return
+  }
+
   if (url.pathname === '/admin/lista.xlsx') {
     const filas = [['Fecha', 'Apellido', 'Nombre', '¿Viene?']]
     for (const p of r) {
@@ -440,46 +461,109 @@ function getAdmin(req, res, url) {
   }
 
   const l = llave
+  const enc = encodeURIComponent(l)
+  const ahora = new Intl.DateTimeFormat('es-AR', {
+    dateStyle: 'short',
+    timeStyle: 'short',
+    timeZone: 'America/Argentina/Buenos_Aires',
+  }).format(new Date())
   const filas = r
-    .map(
-      (p) => `<tr><td>${fechaLegible(p.fecha)}</td><td>${escaparHtml(p.apellido)}, ${escaparHtml(p.nombre)}</td><td class="${p.asistencia === 'si' ? 'si' : 'no'}">${p.asistencia === 'si' ? 'Sí' : 'No'}</td></tr>`,
-    )
+    .map((p) => {
+      const ok = p.asistencia === 'si'
+      return `<tr><td class="n">${escaparHtml(p.apellido)}, ${escaparHtml(p.nombre)}</td><td class="v"><span class="chip ${ok ? 'si' : 'no'}">${ok ? 'Viene' : 'No viene'}</span></td><td class="f">${fechaLegible(p.fecha)}</td></tr>`
+    })
     .join('\n')
   const filasMusica = t
     .map(
-      (m) => `<tr><td>${fechaLegible(m.fecha)}</td><td>${escaparHtml(m.artista)}</td><td>${escaparHtml(m.tema)}</td></tr>`,
+      (m) =>
+        `<tr><td class="n">${escaparHtml(m.tema)}</td><td class="a">${escaparHtml(m.artista)}</td><td class="f">${fechaLegible(m.fecha)}${m.url ? ` · <a href="${escaparHtml(m.url)}" target="_blank" rel="noopener noreferrer">escuchar</a>` : ''}</td></tr>`,
     )
     .join('\n')
 
   const html = `<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
-<title>Confirmaciones · xv-galaxia</title>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#03040a">
+<meta name="robots" content="noindex, nofollow">
+<title>Mis 15 · Confirmaciones</title>
 <style>
-  body{font:15px/1.45 system-ui,sans-serif;margin:24px;background:#fff;color:#111}
-  h1{font-size:1.2rem;margin:0 0 4px} h2{font-size:1rem;margin:28px 0 6px}
-  .tot{font-size:1.05rem;margin:0 0 14px}
-  table{border-collapse:collapse;width:100%;max-width:720px}
-  td,th{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left}
-  .si{color:#0a7a2f} .no{color:#a11}
-  a.btn{display:inline-block;margin:0 12px 14px 0;padding:7px 12px;border:1px solid #999;border-radius:6px;text-decoration:none;color:#111}
-  @media(prefers-color-scheme:dark){body{background:#111;color:#eee}td,th{border-color:#333}a.btn{color:#eee;border-color:#666}}
+  *{box-sizing:border-box}
+  :root{color-scheme:dark;--bg:#03040a;--card:#0b132b;--line:rgba(226,232,240,.14);--txt:#e2e8f0;--dim:rgba(226,232,240,.72);--gold:#ffd166;--cyan:#00f0ff;--ok:#93e6b4;--nope:#ffa8a8}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;min-height:100vh;background:radial-gradient(120% 70% at 50% 0%,#111a3a 0%,var(--bg) 62%) no-repeat,var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:22px 16px 44px}
+  main{max-width:860px;margin:0 auto}
+  .rotulo{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 4px}
+  h1{font-family:Georgia,'Times New Roman',serif;font-weight:600;font-size:clamp(1.7rem,7vw,2.2rem);line-height:1.1;margin:0 0 4px}
+  .sub{color:var(--dim);font-size:.8125rem;margin:0 0 18px}
+  .res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+  .res>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .res b{display:block;font-family:Georgia,serif;font-size:1.7rem;line-height:1.1;color:var(--gold)}
+  .res span{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .acciones{display:flex;flex-direction:column;gap:10px;margin:0 0 8px}
+  .btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:600;border:0}
+  .btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  .btn-principal{background:linear-gradient(180deg,#ffe08a,#f5bc4f);color:#1b1405;box-shadow:0 0 24px -8px rgba(255,209,102,.65)}
+  .btn-sec{background:transparent;color:var(--txt);border:1px solid var(--line);font-weight:500;min-height:44px}
+  .pista{font-size:.75rem;color:var(--dim);margin:0 0 26px;text-align:center}
+  h2{font-family:Georgia,serif;font-weight:600;font-size:1.3rem;margin:26px 0 10px}
+  h2 small{font-family:system-ui,sans-serif;font-weight:400;font-size:.8125rem;color:var(--dim);margin-left:6px}
+  table{width:100%;border-collapse:collapse}
+  thead{display:none}
+  tbody tr{display:grid;grid-template-columns:1fr auto;grid-template-areas:"n v" "f f";gap:4px 10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px}
+  table.temas tbody tr{grid-template-areas:"n a" "f f"}
+  tbody tr.vacia{display:block;color:var(--dim);text-align:center;font-size:.875rem}
+  td{display:block;padding:0;border:0}
+  .n{grid-area:n;font-family:Georgia,serif;font-size:1.07rem;font-weight:600}
+  .v{grid-area:v}
+  .a{grid-area:a;font-size:.875rem;color:var(--dim);text-align:right}
+  .f{grid-area:f;font-size:.75rem;color:var(--dim);letter-spacing:.04em}
+  .f a{color:var(--cyan)}
+  .chip{display:inline-block;font-size:.75rem;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .chip.si{background:rgba(147,230,180,.14);color:var(--ok)}
+  .chip.no{background:rgba(255,168,168,.12);color:var(--nope)}
+  @media(min-width:720px){
+    body{padding:34px 24px 56px}
+    .res{grid-template-columns:repeat(4,1fr)}
+    .acciones{flex-direction:row;align-items:center}
+    .btn-principal{flex:1}
+    .pista{text-align:left}
+    table{display:table}
+    thead{display:table-header-group}
+    tbody tr{display:table-row;background:none;border:0;border-radius:0;margin:0}
+    tbody tr.vacia{display:table-row}
+    td,th{display:table-cell;padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+    th{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500}
+    td{font-size:.9rem}
+    .n{font-family:inherit;font-weight:600;font-size:.9375rem}
+    .a{text-align:left}
+  }
 </style></head><body>
-<h1>Confirmaciones</h1>
-<p class="tot"><strong>${si}</strong> estrellas encendidas · ${no} que no vienen · ${r.length} respuestas</p>
-<p><a class="btn" href="/admin/lista.xlsx?llave=${encodeURIComponent(l)}">Descargar confirmaciones (Excel)</a>
-<a class="btn" href="/admin/musica.xlsx?llave=${encodeURIComponent(l)}">Descargar temas (Excel)</a>
-<a class="btn" href="/admin/lista.csv?llave=${encodeURIComponent(l)}">Confirmaciones (CSV)</a>
-<a class="btn" href="/admin/musica.csv?llave=${encodeURIComponent(l)}">Temas (CSV)</a>
-<a class="btn" href="/admin?llave=${encodeURIComponent(l)}">Actualizar</a></p>
-<table><thead><tr><th>Cuándo</th><th>Apellido, Nombre</th><th>¿Viene?</th></tr></thead>
+<main>
+<p class="rotulo">Panel</p>
+<h1>Mis 15 · Confirmaciones</h1>
+<p class="sub">Datos al ${escaparHtml(ahora)} (hora argentina)</p>
+<div class="res">
+  <div><b>${si}</b><span>Estrellas encendidas</span></div>
+  <div><b>${no}</b><span>No vienen</span></div>
+  <div><b>${r.length}</b><span>Respuestas</span></div>
+  <div><b>${t.length}</b><span>Temas propuestos</span></div>
+</div>
+<div class="acciones">
+  <a class="btn btn-principal" href="/admin/datos.xlsx?llave=${enc}">Descargar Excel · invitados + temas</a>
+  <a class="btn btn-sec" href="/admin?llave=${enc}">Actualizar</a>
+</div>
+<p class="pista">Un archivo .xlsx con dos hojas: Invitados y Temas.</p>
+<h2>Invitados<small>${r.length}</small></h2>
+<table><thead><tr><th>Invitado</th><th>¿Viene?</th><th>Cuándo</th></tr></thead>
 <tbody>
-${filas || '<tr><td colspan="3">Todavía nadie confirmó.</td></tr>'}
+${filas || '<tr class="vacia"><td colspan="3">Todavía nadie confirmó.</td></tr>'}
 </tbody></table>
-<h2>Temas propuestos (${t.length})</h2>
-<table><thead><tr><th>Cuándo</th><th>Artista</th><th>Tema</th></tr></thead>
+<h2>Temas<small>${t.length}</small></h2>
+<table class="temas"><thead><tr><th>Tema</th><th>Artista</th><th>Cuándo</th></tr></thead>
 <tbody>
-${filasMusica || '<tr><td colspan="3">Todavía nadie propuso un tema.</td></tr>'}
+${filasMusica || '<tr class="vacia"><td colspan="3">Todavía nadie propuso un tema.</td></tr>'}
 </tbody></table>
+</main>
 </body></html>`
 
   res.writeHead(200, {

@@ -97,7 +97,7 @@ function columna(n) {
 
 const CAB = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
 
-export function armarXlsx(nombreHoja, filas) {
+function hojaXml(filas) {
   const anchos = (filas[0] || []).map((_, j) =>
     Math.min(60, Math.max(10, ...filas.slice(0, 200).map((f) => String(f[j] ?? '').length + 2))),
   )
@@ -115,16 +115,24 @@ export function armarXlsx(nombreHoja, filas) {
       return `<row r="${i + 1}">${celdas}</row>`
     })
     .join('')
-
-  const sheet =
+  return (
     CAB +
     `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${cols}` +
     `<sheetData>${body}</sheetData></worksheet>`
+  )
+}
+
+/** Libro con N hojas: [{ nombre, filas }, …] (A1 · panel de admin). */
+export function armarLibro(hojas) {
+  const lista = hojas.length ? hojas : [{ nombre: 'Hoja1', filas: [] }]
+  const n = lista.length
 
   const workbook =
     CAB +
     `<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">` +
-    `<sheets><sheet name="${esc(nombreHoja).slice(0, 31)}" sheetId="1" r:id="rId1"/></sheets></workbook>`
+    `<sheets>${lista
+      .map((h, i) => `<sheet name="${esc(String(h.nombre || `Hoja${i + 1}`).slice(0, 31)).replace(/'/g, '')}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`)
+      .join('')}</sheets></workbook>`
 
   const styles =
     CAB +
@@ -137,13 +145,19 @@ export function armarXlsx(nombreHoja, filas) {
     `<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs>` +
     `</styleSheet>`
 
+  const hojasTipos = lista
+    .map(
+      (_, i) =>
+        `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`,
+    )
+    .join('')
   const contentTypes =
     CAB +
     `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">` +
     `<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>` +
     `<Default Extension="xml" ContentType="application/xml"/>` +
     `<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>` +
-    `<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>` +
+    hojasTipos +
     `<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>` +
     `</Types>`
 
@@ -156,8 +170,13 @@ export function armarXlsx(nombreHoja, filas) {
   const relsWb =
     CAB +
     `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
-    `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>` +
-    `<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>` +
+    lista
+      .map(
+        (_, i) =>
+          `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`,
+      )
+      .join('') +
+    `<Relationship Id="rId${n + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>` +
     `</Relationships>`
 
   return zip([
@@ -166,6 +185,11 @@ export function armarXlsx(nombreHoja, filas) {
     ['xl/workbook.xml', workbook],
     ['xl/_rels/workbook.xml.rels', relsWb],
     ['xl/styles.xml', styles],
-    ['xl/worksheets/sheet1.xml', sheet],
+    ...lista.map((h, i) => [`xl/worksheets/sheet${i + 1}.xml`, hojaXml(h.filas || [])]),
   ])
+}
+
+/** Compatibilidad: libro de una sola hoja. */
+export function armarXlsx(nombreHoja, filas) {
+  return armarLibro([{ nombre: nombreHoja, filas }])
 }
