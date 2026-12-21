@@ -5,6 +5,7 @@
 
 | Fecha | Qué | Commit |
 |---|---|---|
+| 2026-12-21 | **Fix fugaces (`D-120`):** faltaba `* dt` en la física → cruzaban la pantalla en 1–2 cuadros (por eso no se veían). Corregido; en secciones salen cada 6–10 s y en el mapa cada 4–7 s, ahora visibles de verdad (medido por píxeles del canvas). | 4ec51a4 |
 | 2026-12-21 | **Estrellas fugaces en las secciones (`U1`, `D-119`).** `Fugaces` acepta `calma` (7–11 s, sin satélite) y se monta en `Universo` detrás del contenido (`.universo .fugaces` con `z-index:0`). Verificado a 390×844: canvas 390×844, 6 destinos, 0 desborde. | 23ccfc9 |
 | 2026-12-21 | **Vestimenta: texto nuevo (`V1`, `D-118`).** “…ese look lo reservo yo, la cumpleañera. Elegí cualquier otro color.” | 59f8b5d |
 | 2026-12-21 | **Panel de admin responsivo + Excel único (`A1–A2`, `D-117`).** `servidor/xlsx.mjs` → `armarLibro([{nombre,filas}])` (libro de N hojas; `armarXlsx` queda de envoltorio). Ruta nueva `/admin/datos.xlsx` con hojas **Invitados** y **Temas** (`xv-galaxia-datos.xlsx`). `getAdmin` reescrito: `<meta viewport>`, paleta de la invitación, 4 tarjetas de resumen, botón único de descarga (48 px) + *Actualizar*, y las tablas pasan a **tarjetas** en celular (`@media(min-width:720px)` → tabla). Rutas viejas (`.xlsx` sueltos y `.csv`) siguen vivas fuera del panel. Probado: 3×3 registros de prueba → libro válido (2 hojas), vacío → sólo encabezados, sin llave → 404; CDP 390×844 / 360×640 / 1366×768: 0 desborde. | _(este commit)_ |

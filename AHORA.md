@@ -1,4 +1,4 @@
-> **2026-12-21 (último) · Panel de admin (`A1–A2`, `D-117`):** `/admin` responsivo (tarjetas en celular, tabla en compu), resumen y **un único Excel** `/admin/datos.xlsx` (hojas Invitados + Temas). Servicio `xv-galaxia-api` reiniciado. **V1 + U1 ✅** (vestimenta D-118, fugaces en secciones D-119). **Pendiente:** horario real (H1), QA en teléfono real.
+> **2026-12-21 (último) · Panel de admin (`A1–A2`, `D-117`):** `/admin` responsivo (tarjetas en celular, tabla en compu), resumen y **un único Excel** `/admin/datos.xlsx` (hojas Invitados + Temas). Servicio `xv-galaxia-api` reiniciado. **V1 + U1 ✅** (vestimenta D-118, fugaces en secciones D-119 + fix física D-120). **Pendiente:** horario real (H1), QA en teléfono real.
 
 # AHORA · 2026-12-21 · último push `6fcd6ba`→`9f39a8d` (R0–R5: textos, bugs, atrás, accesibilidad, cabeceras/CSP). Backend reseteado y con timer de backup (`f8ed47f`, local).
 
