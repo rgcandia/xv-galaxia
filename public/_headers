@@ -18,6 +18,11 @@
 /media/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
+# D-105 · Fuentes: el nombre del archivo identifica a la fuente (cambiar de
+# fuente = nuevo archivo) → inmutable, 1 año, igual que /assets/*.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /
   Cache-Control: public, max-age=0, must-revalidate
 

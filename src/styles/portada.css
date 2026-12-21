@@ -122,8 +122,12 @@
   /* S28 · Ahora el título es una frase ("Una noche en el cosmos"): cuerpo más
      chico que el de dos palabras, interlínea apretada y reparto parejo de las
      líneas. El letter-spacing se abre sólo si el cuerpo es grande, así que acá
-     se cierra: a 9vw, 0,06em separa demasiado. */
-  font-size: clamp(1.9rem, 9vw, 3rem);
+     se cierra: a 9vw, 0,06em separa demasiado.
+     D-105 · Con Cormorant Garamond de verdad (antes caía a Times New Roman),
+     el ancho a igual cuerpo es 0,75–0,80× y el ojo es más chico: los cuerpos
+     display se compensan ×1,2 para conservar el tamaño que ya estaba aprobado.
+     Así la frase vuelve a leerse en dos líneas (antes cabía en una). */
+  font-size: clamp(2.2rem, 10.8vw, 3.6rem);
   line-height: 1.06;
   letter-spacing: 0.01em;
   text-wrap: balance;
@@ -138,7 +142,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-style: italic;
-  font-size: clamp(1.5rem, 7vw, 2.2rem);
+  font-size: clamp(1.8rem, 8.4vw, 2.6rem); /* D-105 · ×1,2 sobre 7vw */
   letter-spacing: 0.14em;
   color: var(--c-gold);
   text-shadow: var(--glow-gold);
@@ -198,7 +202,7 @@
     padding-top: calc(48px + var(--safe-top));
   }
   .mis {
-    font-size: 4.6rem;
+    font-size: 5.5rem; /* D-105 · ×1,2 sobre 4.6rem */
     max-width: 10em;
   }
   /* En desktop el núcleo de la galaxia queda más grande detrás del texto. */
@@ -212,7 +216,7 @@
     );
   }
   .nombre {
-    font-size: 3.2rem;
+    font-size: 3.8rem; /* D-105 · ×1,2 sobre 3.2rem */
   }
 }
 
