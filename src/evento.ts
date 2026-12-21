@@ -76,7 +76,7 @@ export const evento = {
       /** D-110 · Tiana usa los DOS colores reservados (azul noche y plateado).
           Primero lo que ella lleva, después el permiso: se lee amable y no
           suena a prohibición. */
-      texto: 'Yo voy de azul noche y plateado. Elegí cualquier color, menos esos dos.',
+      texto: 'Yo voy de azul noche y plateado: ese look lo reservo yo, la cumpleañera. Elegí cualquier otro color.',
     },
     senal: {
       nav: 'Un detalle',
