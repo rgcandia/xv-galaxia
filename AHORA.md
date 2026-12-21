@@ -4,7 +4,7 @@
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)
 
 > 🆕 **Revisión 2026-12-21 · tramos `R0`…`R5` hechos en `main` (sin pushear)** · [`docs/plan-revision-2026-12-21.md`](docs/plan-revision-2026-12-21.md) · diagnóstico [`docs/revision-2026-12-21.md`](docs/revision-2026-12-21.md)
-> - ✅ `R0` textos (`D-109`/`D-110`) · ✅ `R1` docs al día · ✅ `R2` bugs visibles · ✅ `R3` atrás del navegador · ✅ `R4-a`/`R4-b` accesibilidad · ✅ `R5-a` cabeceras · ✅ `R5-b` datos.
+> - ✅ `R0` textos (`D-109`/`D-110`) · ✅ `R1` docs al día · ✅ `R2`+`R3` bugs visibles y atrás del navegador (`D-111`/`D-112`) · ✅ `R4` accesibilidad (`D-113`) · ✅ `R5` cabeceras, backup y datos de prueba (`D-114`). **Verificado con CDP a 390×844: 12 px mínimo, 0 cajas < 44 px, sin desborde, CSP OK contra `dist/`.**
 > - ⏳ **Falta:** `R6` foto de Tiana (cuando llegue) · la hora real · decidir `Una noche en el cosmos` (`T-04`, depende de la hora) · confirmar el titular «Thian The GC» · **push** (con OK).
 > - **Datos confirmados por el usuario:** pin de Maps ✅ · alias `Mimi.Maffin` / titular `Thian The GC` ✅ · vestimenta: Tiana va de azul noche **y** plateado.
 

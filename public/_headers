@@ -33,3 +33,17 @@
 
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
+
+# R5-a · Cabeceras de seguridad para todo el sitio (Cloudflare Pages no manda
+# ninguna por defecto). La CSP sólo permite:
+#   · scripts del propio dominio (Vite genera /assets/index-*.js, sin inline)
+#   · estilos propios + atributos style de React
+#   · fuentes propias, imágenes propias/data:
+#   · audio propio + los adelantos de 30 s de Apple (iTunes Search)
+#   · conexiones: la API propia y el buscador de iTunes
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' blob: https://*.itunes.apple.com https://*.mzstatic.com; connect-src 'self' https://galaxia-api.alejndrogcandia.online https://itunes.apple.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'

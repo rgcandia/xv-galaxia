@@ -16,3 +16,6 @@ servidor/datos/
 
 # Audio crudo (original): queda en disco para re-cortar, no se versiona (igual que el video)
 material/raw/audio/
+
+# Copias de seguridad de los datos (servidor/backup.mjs)
+servidor/backups/

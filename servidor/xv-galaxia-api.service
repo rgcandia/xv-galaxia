@@ -14,7 +14,7 @@ Restart=always
 RestartSec=3
 Environment=PUERTO=5198
 Environment=HOST=127.0.0.1
-Environment=ORIGENES=https://galaxia.orangetech.com.ar,http://localhost:5199
+Environment=ORIGENES=https://galaxia.orangetech.com.ar,http://localhost:5199,http://127.0.0.1:5199
 # Credenciales SMTP fuera del repo (chmod 600). El `-` hace que no falle si no existe.
 EnvironmentFile=-%h/.config/xv-galaxia-api.env
 # El archivo ~/.config/xv-galaxia-api.env lleva (una por línea, sin `Environment=`):

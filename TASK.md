@@ -64,6 +64,12 @@ trabajan desde acá.
   ⚠️ Revisado 2026-12-20: el usuario pidió **servidor propio** para la confirmación (plan v3 §5, `E0`).
 - **Tailwind** — CSS plano con variables cubre el caso y pesa 0 en runtime.
 
+## Después de la revisión 2026-12-21 (`R5-b`)
+
+- [ ] **Cloudflare Web Analytics** — activar en el dashboard (gratis, sin cookies); no se puede por código.
+- [ ] **Timer de backup** — `servidor/backup.mjs` está listo; falta el timer de systemd (o correrlo a mano).
+- [ ] **`?debug`** — se deja: es un query param oculto, no molesta.
+
 ## Auditoría de la invitación (2026-12-20) — lo que falta mirar
 
 - Celular real (Android e iOS) con 4G y ahorro de datos: video warp, música de fondo (¿corta cada ~40 s o al cambiar de app?), adelantos de Apple.

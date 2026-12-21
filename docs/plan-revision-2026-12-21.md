@@ -1,6 +1,6 @@
 # Plan · Revisión completa → dejarla perfecta (R0–R6)
 
-> **Estado:** ✅ **`R0` · Textos ejecutado** (2026-12-21, `D-109`). El resto (`R1`…`R6`) sigue 📋 propuesto.
+> **Estado:** ✅ **`R0`…`R5` ejecutados** (2026-12-21, `D-109`…`D-114`). Queda **`R6` · foto de Tiana** ⏳ (cuando llegue) y el **push** (con OK del usuario).
 > **Fecha:** 2026-12-21
 > **Base:** [`docs/revision-2026-12-21.md`](revision-2026-12-21.md) (el diagnóstico, con lo medido).
 > **Manda en:** el orden y el alcance de estos tramos. El plan grande (`plan-invitacion-xv-2026-11-21.md`)
