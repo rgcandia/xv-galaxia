@@ -21,7 +21,7 @@ const CUERPO: Record<Vista, string> = {
   regalos: 'saturno',
   confirmar: 'constelacion',
   musica: 'cometa',
-  capsula: 'cometa',
+  capsula: 'memoria', // C4 · antes 'cometa': el planeta cambiaba de dorado a blanco al entrar
 }
 
 function Titulo({ eyebrow, children }: { eyebrow: string; children: React.ReactNode }) {

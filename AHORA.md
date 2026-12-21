@@ -1,8 +1,9 @@
 # AHORA · 2026-12-21 · último push `6fcd6ba`→`9f39a8d` (R0–R5: textos, bugs, atrás, accesibilidad, cabeceras/CSP). Backend reseteado y con timer de backup (`f8ed47f`, local).
 
 > 🆕 **Cápsula del tiempo + `og.jpg` nuevo — ✅ en `main` (local)** · [`docs/plan-capsula-2026-12-21.md`](docs/plan-capsula-2026-12-21.md)
-> - `C0`–`C3` (`1bafdd5`, `D-116`): 11 fotos WebP (~490 KB) del Drive, 6º destino **La memoria** en el mapa, carrusel scroll-snap (`Capsula.tsx` + `capsula.css`), flechas 44 px, contador `aria-live`, zoom con Esc, vuelta al mapa. Verificado con CDP a 390×844.
+> - `C0`–`C3` (`1bafdd5`, `D-116`): fotos WebP del Drive (quedaron **9** tras sacar la 02 y deduplicar 05/09: ~360 KB), 6º destino **La memoria** en el mapa, carrusel scroll-snap (`Capsula.tsx` + `capsula.css`), flechas 44 px, contador `aria-live`, zoom con Esc, vuelta al mapa. Verificado con CDP a 390×844.
 > - `C4`/`R6` (este commit): **`og.jpg` nuevo** con la foto grande (1200×630, 91,7 KB, recorte al centro con leve sesgo arriba). `R6` queda cerrado en su parte de `og`.
+**C4 · arreglos del 21/12 (local):** fuera la foto 02 y la 09 repetida; el planeta de *La memoria* conserva el dorado al entrar (`memoria` en vez de `cometa`).
 > - **Falta de `C4`:** años/pies por foto (los tiene que decir el usuario), originales mejores si existen, portada mobile 1080×1920. **Falta `H1`:** hora real (12:00 provisoria, `T-04`).
 > - **Push:** pendiente (`cf6e925`, `1bafdd5`, este commit — 1 push = 1 deploy), cuando el usuario lo pida.
 

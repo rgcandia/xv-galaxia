@@ -815,6 +815,14 @@
     entrar 0.75s ease 0.76s backwards;
 }
 
+/* C4 · La memoria (la cápsula): mismo astro dorado que en el mapa, con su
+   flotar propio (después de la constelación en la entrada en cascada). */
+.cuerpo.memoria {
+  animation:
+    flotar 13s ease-in-out -4s infinite alternate,
+    entrar 0.75s ease 0.86s backwards;
+}
+
 /* ── S9 · El velo de la vuelta ─────────────────────────────────────────────
    El "apagón" de la ida, dado vuelta: el negro con el que termina la sección
    (`#03040a`, el fondo de `.universo`) se disuelve sobre el mapa mientras el
@@ -1069,6 +1077,10 @@
   }
 
   .cuerpo.constelacion {
+    animation: flotar 22s ease-in-out infinite alternate;
+  }
+
+  .cuerpo.memoria {
     animation: flotar 22s ease-in-out infinite alternate;
   }
 
