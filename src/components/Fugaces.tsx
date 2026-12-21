@@ -35,9 +35,9 @@ export default function Fugaces({ calma = false }: { calma?: boolean }) {
     let fugaces: Meteoro[] = []
     let satelites: Satelite[] = []
     // U1 · `calma` (secciones): una fugaz cada 7–11 s y sin satélite
-    const CADA_MIN = calma ? 7000 : 4000
+    const CADA_MIN = calma ? 6000 : 4000
     const CADA_VAR = calma ? 4000 : 3000
-    let proxFugaz = performance.now() + (calma ? 2500 : 800)
+    let proxFugaz = performance.now() + (calma ? 1500 : 800)
     let proxSat = performance.now() + 12000
 
     function medir() {
@@ -95,8 +95,9 @@ export default function Fugaces({ calma = false }: { calma?: boolean }) {
 
       for (const m of fugaces) {
         m.vida += dt
-        m.x += Math.cos(ANG) * m.v
-        m.y += Math.sin(ANG) * m.v
+        // fix U1 · faltaba `* dt`: la fugaz cruzaba 700 px por cuadro (1-2 cuadros de vida)
+        m.x += Math.cos(ANG) * m.v * dt
+        m.y += Math.sin(ANG) * m.v * dt
         const k = 1 - m.vida / m.max
         if (k <= 0) continue
         const tx = m.x - Math.cos(ANG) * m.len
