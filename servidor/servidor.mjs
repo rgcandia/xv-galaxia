@@ -6,8 +6,10 @@
  *   GET  /api/cielo    → devuelve SOLO totales: {estrellas, temas}
  *   POST /api/musica   → guarda el tema elegido por un invitado
  *   GET  /admin?llave= → listado en HTML (para el anfitrión) + CSV
- *   GET  /admin/lista.csv?llave=  → confirmaciones
- *   GET  /admin/musica.csv?llave= → temas propuestos
+ *   GET  /admin/lista.csv?llave=  → confirmaciones (CSV)
+ *   GET  /admin/musica.csv?llave= → temas propuestos (CSV)
+ *   GET  /admin/lista.xlsx?llave=  → confirmaciones (Excel)
+ *   GET  /admin/musica.xlsx?llave= → temas propuestos (Excel)
  *   GET  /salud        → {ok:true}
  *
  * Reglas duras:
@@ -26,6 +28,7 @@ import {
   existsSync,
   chmodSync,
 } from 'node:fs'
+import { armarXlsx } from './xlsx.mjs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { avisar } from './mail.mjs'
@@ -383,6 +386,43 @@ function getAdmin(req, res, url) {
     return
   }
 
+  if (url.pathname === '/admin/lista.xlsx') {
+    const filas = [['Fecha', 'Apellido', 'Nombre', '¿Viene?']]
+    for (const p of r) {
+      filas.push([
+        p.fecha,
+        p.apellido,
+        p.nombre,
+        p.asistencia === 'si' ? 'Sí' : 'No',
+      ])
+    }
+    const xlsx = armarXlsx('Confirmaciones', filas)
+    res.writeHead(200, {
+      'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      'Content-Disposition': 'attachment; filename="confirmaciones.xlsx"',
+      'Content-Length': String(xlsx.length),
+      'X-Robots-Tag': 'noindex, nofollow',
+      'Cache-Control': 'no-store',
+    })
+    res.end(xlsx)
+    return
+  }
+
+  if (url.pathname === '/admin/musica.xlsx') {
+    const filas = [['Fecha', 'Artista', 'Tema', 'Link']]
+    for (const m of t) filas.push([m.fecha, m.artista, m.tema, m.url])
+    const xlsx = armarXlsx('Temas', filas)
+    res.writeHead(200, {
+      'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      'Content-Disposition': 'attachment; filename="temas.xlsx"',
+      'Content-Length': String(xlsx.length),
+      'X-Robots-Tag': 'noindex, nofollow',
+      'Cache-Control': 'no-store',
+    })
+    res.end(xlsx)
+    return
+  }
+
   if (url.pathname === '/admin/musica.csv') {
     const lineas = ['fecha,artista,tema,url']
     for (const m of t) {
@@ -426,8 +466,10 @@ function getAdmin(req, res, url) {
 </style></head><body>
 <h1>Confirmaciones</h1>
 <p class="tot"><strong>${si}</strong> estrellas encendidas · ${no} que no vienen · ${r.length} respuestas</p>
-<p><a class="btn" href="/admin/lista.csv?llave=${encodeURIComponent(l)}">Descargar confirmaciones (CSV)</a>
-<a class="btn" href="/admin/musica.csv?llave=${encodeURIComponent(l)}">Descargar temas (CSV)</a>
+<p><a class="btn" href="/admin/lista.xlsx?llave=${encodeURIComponent(l)}">Descargar confirmaciones (Excel)</a>
+<a class="btn" href="/admin/musica.xlsx?llave=${encodeURIComponent(l)}">Descargar temas (Excel)</a>
+<a class="btn" href="/admin/lista.csv?llave=${encodeURIComponent(l)}">Confirmaciones (CSV)</a>
+<a class="btn" href="/admin/musica.csv?llave=${encodeURIComponent(l)}">Temas (CSV)</a>
 <a class="btn" href="/admin?llave=${encodeURIComponent(l)}">Actualizar</a></p>
 <table><thead><tr><th>Cuándo</th><th>Apellido, Nombre</th><th>¿Viene?</th></tr></thead>
 <tbody>
