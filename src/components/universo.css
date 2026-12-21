@@ -737,3 +737,8 @@
     filter: none;
   }
 }
+
+/* U1 · estrellas fugaces de las secciones: detrás del contenido y del planeta */
+.universo .fugaces {
+  z-index: 0;
+}

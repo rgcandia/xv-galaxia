@@ -5,6 +5,7 @@ import Confirmacion from './Confirmacion'
 import Musica from './Musica'
 import Capsula from './Capsula'
 import Asterismo, { ASTERISMO } from './Asterismo'
+import Fugaces from './Fugaces'
 import './universo.css'
 
 export type Vista = 'mapa' | 'cuando' | 'vestimenta' | 'regalos' | 'confirmar' | 'musica' | 'capsula'
@@ -144,6 +145,9 @@ export default function Universo({
         </svg>
         Volver al universo
       </button>
+
+      {/* U1 · mismas fugaces del mapa, en calma: una cada 7–11 s y sin satélite */}
+      <Fugaces calma />
 
       {/* S1 · El planeta elegido queda de fondo en su sección: cierra el viaje
           (llegaste a algún lado) y ata cada pantalla a su cuerpo.

@@ -9,7 +9,7 @@ import { useEffect, useRef } from 'react'
  * es lo que la hace creíble). El satélite cruza lento cada 25-40 s.
  * Un solo requestAnimationFrame, se apaga si la pestaña no está visible.
  */
-export default function Fugaces() {
+export default function Fugaces({ calma = false }: { calma?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -34,7 +34,10 @@ export default function Fugaces() {
 
     let fugaces: Meteoro[] = []
     let satelites: Satelite[] = []
-    let proxFugaz = performance.now() + 800
+    // U1 · `calma` (secciones): una fugaz cada 7–11 s y sin satélite
+    const CADA_MIN = calma ? 7000 : 4000
+    const CADA_VAR = calma ? 4000 : 3000
+    let proxFugaz = performance.now() + (calma ? 2500 : 800)
     let proxSat = performance.now() + 12000
 
     function medir() {
@@ -81,9 +84,9 @@ export default function Fugaces() {
 
       if (t > proxFugaz) {
         lanzarFugaz()
-        proxFugaz = t + 4000 + Math.random() * 3000
+        proxFugaz = t + CADA_MIN + Math.random() * CADA_VAR
       }
-      if (t > proxSat) {
+      if (!calma && t > proxSat) {
         lanzarSatelite()
         proxSat = t + 25000 + Math.random() * 15000
       }
@@ -148,7 +151,7 @@ export default function Fugaces() {
       window.removeEventListener('resize', medir)
       document.removeEventListener('visibilitychange', vis)
     }
-  }, [])
+  }, [calma])
 
   return <canvas ref={ref} className="fugaces" aria-hidden="true" />
 }
