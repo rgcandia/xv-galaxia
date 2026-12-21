@@ -1,4 +1,4 @@
-# AHORA · 2026-12-21 · último push `1473087`→`6fcd6ba` (T1 tipografía + C1 fecha/vestimenta + H1 horario 12 h provisorio)
+# AHORA · 2026-12-21 · último push `6fcd6ba`→`9f39a8d` (R0–R5: textos, bugs, atrás, accesibilidad, cabeceras/CSP). Backend reseteado y con timer de backup (`f8ed47f`, local).
 
 > Puerta de entrada. Si algo no está acá, no es el trabajo de hoy.
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)
