@@ -1,6 +1,6 @@
 # Plan · Cambios pedidos (2026-12-21) · tipografía elegante + fecha 6/2 + vestimenta
 
-> **Estado:** ✅ **T1 y C1 ejecutados** (OK del usuario: *"dale mandale"*, 2026-12-21): opción **A** (Cormorant Garamond), UI `system-ui`, fecha 6/2, vestimenta con la frase de Tiana. **H1 (horario) ⏸️ esperando el dato.** Decisiones `D-105`, `D-106`, `D-107`.
+> **Estado:** ✅ **T1 + C1 + H1 ejecutados** (OK del usuario, 2026-12-21): opción **A** (Cormorant Garamond), UI `system-ui`, fecha 6/2, vestimenta con la frase de Tiana y **hora 12:00 hs provisoria**. Decisiones `D-105`, `D-106`, `D-107`, `D-108`. Falta el horario real (lo pasa el usuario) y el push.
 > **Fecha:** 2026-12-21
 > **Lo reemplaza:** complementa [`plan-redaccion-y-musica-2026-12-20.md`](plan-redaccion-y-musica-2026-12-20.md)
 > y [`plan-cambios-2026-12-20.md`](plan-cambios-2026-12-20.md) (toca los textos de `R1`/`D-101` y el dato de `D2`).
@@ -75,10 +75,11 @@ La fecha aparece en:
   - `texto`: **`Cualquier color, salvo azul noche y plateado. Tiana va de azul noche.`**
   - (Se puede dejar en `Cualquier color, salvo azul noche y plateado.` si prefieren no repetir "azul noche".)
 
-### 2.5 Horario: **pendiente** (el usuario lo pasa después)
+### 2.5 Horario: **provisorio en 12:00 hs** (✅ hecho, `H1`, `D-108`)
 
-Hoy siguen provisionales: `hora: '21:00 hs'`, `recepcion: 'Recepción desde las 20:30 hs'`. No se toca hasta
-que el usuario pase el dato.
+Pedido del usuario (2026-12-21): *"pone de horario 12 hs, al mediodía, porque no sé realmente a qué hora
+es; después lo cambiamos"*. `hora: '12:00 hs'`, `recepcion: 'Recepción desde las 11:30 hs'` (el mismo
+desfasaje de 30 min). Sigue `provisional: true`.
 
 ---
 
@@ -99,12 +100,13 @@ que el usuario pase el dato.
 - `index.html`: `og:description` → *"Una noche en el cosmos · 6 de febrero de 2027. Acompáñame a cruzar la galaxia."*
 - `docs/datos-evento.md`: fecha (sábado 6/2) y dress code (`Elegante sport · sin azul noche ni plateado`).
 - **Terminado cuando:** portada, **Cuándo y dónde** y `og:` muestran el sábado 6 de febrero de 2027; **Qué me pongo** muestra el texto nuevo; `npm run build` verde.
-- Nota: `provisional: true` **queda** mientras el nombre siga provisional (el horario también está pendiente).
+- Nota: `provisional: true` **queda** mientras el nombre y la hora sigan provisionales.
 
-### H1 · Horario real · ⏸️ esperando el dato
+### H1 · Horario provisorio 12:00 hs · ✅ hecho (`D-108`)
 
-- Cuando el usuario pase la hora y la recepción: `src/evento.ts` → `nucleo.hora`, `nucleo.recepcion` + `docs/datos-evento.md`.
-- **Terminado cuando:** **Cuándo y dónde** muestra la hora y la recepción reales, coherentes entre sí.
+- `src/evento.ts` → `nucleo.hora: '12:00 hs'`, `nucleo.recepcion: 'Recepción desde las 11:30 hs'`; `docs/datos-evento.md` al día.
+- **Terminado cuando:** **Cuándo y dónde** muestra la hora y la recepción coherentes entre sí. ✅
+- **Falta:** el horario real → otro tramo corto cuando el usuario lo confirme.
 
 ---
 
@@ -124,4 +126,4 @@ que el usuario pase el dato.
 2. **¿La UI sigue en system-ui** (recomendado) o sumamos **Jost** (+25 KB)?
 3. **Vestimenta:** ¿"Cualquier color, salvo azul noche y plateado. **Tiana va de azul noche.**" o sin la última frase?
 4. **Fecha:** ¿el 6 de febrero queda firme? (la pongo en `evento.ts` igual; el flag `provisional` describe el nombre).
-5. **Horario:** cuando lo tengas, entra como `H1`.
+5. **Horario:** ~~cuando lo tengas, entra como `H1`~~ ✅ provisorio 12:00 hs (`D-108`).

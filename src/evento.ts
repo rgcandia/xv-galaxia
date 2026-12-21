@@ -53,9 +53,11 @@ export const evento = {
       nav: 'La cita',
       eyebrow: 'Núcleo',
       titulo: 'Cuándo y dónde',
-      // 🟡 hora y recepción: provisionales (faltan los datos reales).
-      hora: '21:00 hs',
-      recepcion: 'Recepción desde las 20:30 hs',
+      // 🟡 Hora y recepción: PROVISIONALES (D-108, pedido del usuario 2026-12-21:
+      // "12 hs al mediodía, después lo cambiamos"). La recepción mantiene el
+      // desfasaje de 30 min que ya tenía la versión anterior.
+      hora: '12:00 hs',
+      recepcion: 'Recepción desde las 11:30 hs',
       /* D2 · Lugar confirmado por el usuario (2026-12-20): la ficha de Google
          Maps "La Teresa Eventos" existe con esta dirección. El link de Maps que
          pasó el usuario tiene las coords caídas en Del Viso: cuando confirme el
