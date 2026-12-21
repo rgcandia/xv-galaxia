@@ -3,6 +3,12 @@
 > Puerta de entrada. Si algo no está acá, no es el trabajo de hoy.
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)
 
+> 🆕 **Plan de cambios (2026-12-21) — ⏳ propuesto, esperando OK (sin código)**: [`docs/plan-cambios-2026-12-21.md`](docs/plan-cambios-2026-12-21.md)
+> - **T1 · Tipografía**: hallazgo — **hoy no se carga ninguna fuente** (se ve Times New Roman; el CSS pide *Cormorant Garamond* y nunca se descargó). Opciones medidas: **A Cormorant Garamond** (75 KB, recomendada) · B Playfair Display (75 KB) · C Bodoni Moda (55 KB) · D Italiana/Marcellus (10–14 KB, sin itálica). Self-host en `public/fonts/` + `@font-face` + preload; UI sigue `system-ui`. Página ~2,90 MB → ~2,97 MB (tope 3 MB).
+> - **C1 · Contenido**: fecha → **sábado 6 de febrero de 2027** (`evento.ts`, `og:description`, `datos-evento.md`) · vestimenta → **Elegante sport**, *"Cualquier color, salvo azul noche y plateado. Tiana va de azul noche."* (`evento.ts`).
+> - **H1 · Horario**: ⏸️ esperando el dato del usuario.
+> - Preguntas abiertas: qué fuente, si la UI queda system-ui, copia de vestimenta, si el 6/2 es firme.
+
 > 🆕 **Redacción + música + llave de `/admin` — ✅ publicados (2026-12-20, push `666a04b`→`43bc36e`, 1 deploy; commits `796058b` `R1`, `8067ba8` `M4`, `43bc36e` docs), aprobados por el usuario** ("hacé tu recomendación, incluso el C3; así lo veo directo en main"):
 > - **R1** (`796058b`): `Vení como quieras` · `Qué me pongo` (título y destino del mapa) · `Recepción desde las 20:30 hs` · `Si querés hacerme un regalo` / `Tu presencia es el regalo. Si querés sumar algo más:` · `ya está en la lista.` · botón `Sumar` · el pie `Te espero para volar juntos.` pasa al eco de la confirmación **sólo si «Sí, voy»** · vestimenta **opción A** (se deja Júpiter, `D-101`).
 > - **M4** (`8067ba8`): la música de fondo es **`Day One (Interstellar Theme)` 159,4–192,4 s** —respiración, **clímax 166–182**, cola—, loop de **33,0 s**, `public/media/ambiente3.m4a` (304 789 bytes, −17,7 LUFS, pico −1,5 dBFS, 72 kbps), se borra `ambiente2.m4a`; **4 recortes de prueba** en `public/media/prueba-c1…c4.m4a` (C1 piano · C2 primer clímax · C3 clímax fuerte · C4 entrada del órgano), **temporales**: el usuario escucha y confirma el tramo (`D-100`).
