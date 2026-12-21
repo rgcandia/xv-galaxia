@@ -1,6 +1,6 @@
 # Plan · Revisión completa → dejarla perfecta (R0–R6)
 
-> **Estado:** 📋 **propuesto, sin OK.** No se toca código hasta que el usuario diga cuál.
+> **Estado:** ✅ **`R0` · Textos ejecutado** (2026-12-21, `D-109`). El resto (`R1`…`R6`) sigue 📋 propuesto.
 > **Fecha:** 2026-12-21
 > **Base:** [`docs/revision-2026-12-21.md`](revision-2026-12-21.md) (el diagnóstico, con lo medido).
 > **Manda en:** el orden y el alcance de estos tramos. El plan grande (`plan-invitacion-xv-2026-11-21.md`)
@@ -16,7 +16,7 @@ commitear; **nada de librerías nuevas**; el peso no pasa de **3 MB** (`D-10`, h
 
 | # | Tramo | Qué resuelve | Tamaño | Archivos |
 |---|---|---|---|---|
-| **1** | **`R0` · Textos y redacción** | Lo que "no cierra": **regalos** (T-01/T-02), primera persona (T-03), etc. | ~20 líneas | `src/evento.ts`, `src/components/Universo.tsx`, `index.html` |
+| **1** | **`R0` · Textos y redacción** ✅ | Lo que "no cierra": **regalos** (T-01/T-02), primera persona (T-03), etc. | ~20 líneas | `src/evento.ts`, `src/components/Universo.tsx`, `index.html` |
 | **2** | **`R1` · Docs al día** | Pin de Maps y alias ya ✅; queda como faltante sólo **hora real, nombre definitivo y foto** | sólo docs | `docs/datos-evento.md`, `TASK.md`, `AHORA.md`, `docs/bitacora.md` |
 | **3** | **`R2` · Bugs visibles** | Barra de carga con pesos reales · *Copiar alias* con fallback y aviso · `og.jpg` sin caché de 7 días · **"Sábado 6 de febrero"** | ~30 líneas | `src/App.tsx`, `src/components/Universo.tsx`, `src/evento.ts`, `public/_headers` |
 | **4** | **`R3` · Atrás del navegador** | El "atrás" de Android / gesto de Safari / flecha del WebView vuelve al mapa y no te saca de la invitación | ~30 líneas | `src/App.tsx` (+ `src/components/Universo.tsx`) |

@@ -3,7 +3,11 @@
 > Puerta de entrada. Si algo no está acá, no es el trabajo de hoy.
 > Plan que manda: [`docs/guia-contenido-2026-11-21.md`](docs/guia-contenido-2026-11-21.md)
 
-> 🆕 **Plan de la revisión + textos (2026-12-21) — 📋 propuesto, sin OK** · [`docs/plan-revision-2026-12-21.md`](docs/plan-revision-2026-12-21.md) · diagnóstico en [`docs/revision-2026-12-21.md`](docs/revision-2026-12-21.md)
+> 🆕 **R0 · Textos — ✅ hecho en `main` (2026-12-21, `D-109`)** · plan: [`docs/plan-revision-2026-12-21.md`](docs/plan-revision-2026-12-21.md)
+> - Regalos: `Un regalo, si querés` / `El regalo es que vengas. Y si además querés sumar algo, te dejo mi alias:` · `Titular` = `Thian The GC` con rótulos `Alias`/`Titular` · `Yo voy de azul noche.` · `en la fiesta` · `Sábado 6 de febrero` · `Volver al universo`.
+> - **Sigue abierto:** T-04 `Una noche en el cosmos` (se decide con la hora real) y si el titular de la cuenta es «Thian The GC» de verdad. Tramos siguientes: `R1` docs, `R2` bugs, `R3` atrás, `R4` a11y, `R5` infra, `R6` foto.
+
+> 🆕 **Plan de la revisión + textos (2026-12-21) — 📋 propuesto** · [`docs/plan-revision-2026-12-21.md`](docs/plan-revision-2026-12-21.md) · diagnóstico en [`docs/revision-2026-12-21.md`](docs/revision-2026-12-21.md)
 > - **Tramos en orden:** `R0` textos → `R1` docs al día → `R2` bugs visibles → `R3` atrás del navegador → `R4-a` legibilidad (12 px, contrastes, 44 px, zoom) → `R4-b` teclado y lector → `R5-a` cabeceras → `R5-b` datos e infra → `R6` foto.
 > - **Textos (§7):** lo que "no cierra" es la sección de regalos: el título `Si querés hacerme un regalo` y `Tu presencia es el regalo` se contradicen (`T-01`); `a nombre de Thian The GC` no se lee como titular y no dice Tiana (`T-02`); la vestimenta habla en tercera persona (`Tiana va de azul noche`, `T-03`); `Una noche en el cosmos` choca con la hora provisoria de mediodía (`T-04`). **Falta que el usuario elija las redacciones.** Nada se tocó: no hay código nuevo.
 

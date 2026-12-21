@@ -13,7 +13,7 @@
 | **Hora** | **12:00 hs** (mediodía) · recepción desde las 11:30 hs | 🟡 provisional — el usuario: *"por ahora 12 hs al mediodía, después lo cambiamos"* (`D-108`) |
 | **Lugar** | **La Teresa Eventos** | ✅ cargado en `evento.ts` (D2, 2026-12-20) |
 | **Dirección + Maps** | **Calle 237, B1629 Pilar Centro, Pcia. de Buenos Aires** — ficha de Google Maps "La Teresa Eventos" ✅ (link del usuario) | 🟡 falta confirmar el pin (las coords del link caen en Del Viso) |
-| **Dress code** | **Elegante sport** — cualquier color, salvo **azul noche** y **plateado**; Tiana va de azul noche | ✅ pedido del usuario 2026-12-21 (`D-107`) |
+| **Dress code** | **Elegante sport** — cualquier color, salvo **azul noche** y **plateado**; Tiana va de **azul noche y plateado** (`D-110`) | ✅ pedido del usuario 2026-12-21 (`D-107`) |
 | **Regalos** | **Alias / CBU** (transferencia) — falta el alias concreto | 🟡 falta el dato |
 | **RSVP** | **Nombre y apellido + ¿venís? sí/no** — servidor propio; cada confirma enciende una estrella | ✅ decidido 2026-12-20 (`D-85`, `D-86`) |
 | **Fotos de ella** | _(faltan 3-4)_ | ⬜ |
@@ -42,7 +42,7 @@ Los tres habituales para unos 15:
 | **Temático** | Los invitados siguen una paleta o un motivo | Cuando la fiesta tiene tema fuerte (acá: galaxia) |
 
 **Decidido por el usuario (2026-12-21, `D-107`):** **Elegante sport**, cualquier color **salvo azul
-noche y plateado** (Tiana va de azul noche). En el sitio: `orbita.estilo` = `Elegante sport` y
+noche y plateado** (Tiana va de azul noche y plateado). En el sitio: `orbita.estilo` = `Elegante sport` y
 `orbita.texto` = `Cualquier color, salvo azul noche y plateado. Tiana va de azul noche.`
 
 ## Regalos — alias

@@ -115,7 +115,7 @@
   color: rgba(226, 232, 240, 0.8);
   font-family: var(--font-ui);
   font-size: 0.66rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em; /* D-109 · «Volver al universo» es más largo que «Universo» */
   text-transform: uppercase;
   cursor: pointer;
 }
@@ -418,8 +418,26 @@
 }
 
 /* --- Regalos ------------------------------------------------------------- */
+/* D-109 · Rótulos «Alias» / «Titular»: antes el titular iba suelto debajo del
+   botón y parecía parte del alias. */
+.rotulo {
+  margin: 20px 0 0;
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 240, 0.62);
+}
+
+.titular {
+  margin: 0.3em 0 0;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: var(--c-star);
+  word-break: break-word;
+}
+
 .alias {
-  margin: 20px 0 6px;
+  margin: 0.3em 0 6px;
   font-family: var(--font-ui);
   font-size: 1.12rem;
   letter-spacing: 0.04em;

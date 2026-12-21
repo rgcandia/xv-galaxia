@@ -13,8 +13,8 @@ export const evento = {
 
   /** Fecha del evento (ISO). D-106 · sábado 6 de febrero de 2027 (pedido del usuario, 2026-12-21). */
   fechaISO: '2027-02-06',
-  /** Cómo se muestra la fecha en pantalla. */
-  fechaTexto: '6 de febrero',
+  /** Cómo se muestra la fecha en pantalla. D-109 · con el día de la semana (cae sábado). */
+  fechaTexto: 'Sábado 6 de febrero',
   /** Año, separado para poder mostrarlo chico. */
   anio: '2027',
 
@@ -41,10 +41,10 @@ export const evento = {
      🟡 DATOS INVENTADOS (placeholder). Cambiar acá y nada más.
      ───────────────────────────────────────────────────────────── */
   regalos: {
-    /** Alias para transferencias. */
+    /** Alias para transferencias (confirmado por el usuario, 2026-12-21). */
     alias: 'Mimi.Maffin',
-    /** Titular de la cuenta. */
-    titular: 'a nombre de Thian The GC',
+    /** Titular de la cuenta. El rótulo («Titular») lo pone la pantalla, no este texto. */
+    titular: 'Thian The GC',
   },
 
   /** Etapa 3 · secciones. */
@@ -73,13 +73,19 @@ export const evento = {
       /** D-107 · Elegante sport, cualquier color salvo azul noche y plateado
           (pedido del usuario, 2026-12-21; reemplaza la vestimenta libre de D-83). */
       estilo: 'Elegante sport',
-      texto: 'Cualquier color, salvo azul noche y plateado. Tiana va de azul noche.',
+      /** D-110 · Tiana usa los DOS colores reservados (azul noche y plateado).
+          Primero lo que ella lleva, después el permiso: se lee amable y no
+          suena a prohibición. */
+      texto: 'Yo voy de azul noche y plateado. Elegí cualquier color, menos esos dos.',
     },
     senal: {
       nav: 'Un detalle',
       eyebrow: 'Señal',
-      titulo: 'Si querés hacerme un regalo',
-      texto: 'Tu presencia es el regalo. Si querés sumar algo más:',
+      /** D-109 · El título afirma «Tu presencia es el regalo» y el texto sólo
+          ofrece el alias: ya no se contradicen (antes el título pedía un regalo
+          y la línea siguiente lo negaba). Redacción elegida por el usuario. */
+      titulo: 'Tu presencia es el regalo',
+      texto: 'Si querés sumar algo, te dejo mi alias:',
     },
     /** B1 · La banda sonora: cada invitado busca y suma un tema para el cumple
         (pedido del usuario, 2026-12-20). La búsqueda usa iTunes Search: gratis,
@@ -87,7 +93,7 @@ export const evento = {
     musica: {
       nav: 'La banda sonora',
       eyebrow: 'Banda sonora',
-      titulo: 'Elegí un tema para escuchar en el cumple',
+      titulo: 'Elegí un tema para escuchar en la fiesta',
       texto: 'Buscá la canción, escuchá un pedacito y sumala. Una por persona.',
       gracias: 'ya está en la lista.',
     },

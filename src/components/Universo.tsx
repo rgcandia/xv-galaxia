@@ -127,7 +127,7 @@ export default function Universo({
             strokeLinejoin="round"
           />
         </svg>
-        Universo
+        Volver al universo
       </button>
 
       {/* S1 · El planeta elegido queda de fondo en su sección: cierra el viaje
@@ -214,11 +214,15 @@ export default function Universo({
 
             <div className="card">
               <p className="dato-chico">{senal.texto}</p>
+              <p className="rotulo">Alias</p>
               <p className="alias">{evento.regalos.alias}</p>
               <button className="copiar" onClick={copiarAlias} type="button">
                 {copiado ? 'Copiado ✓' : 'Copiar alias'}
               </button>
-              <p className="dato-chico">{evento.regalos.titular}</p>
+              {/* D-109 · «Titular» como rótulo: antes decía «a nombre de Thian The GC»
+                  suelto debajo del botón y no se leía como titular de la cuenta. */}
+              <p className="rotulo">Titular</p>
+              <p className="titular">{evento.regalos.titular}</p>
             </div>
           </>
         )}
