@@ -97,6 +97,27 @@ export const evento = {
       texto: 'Buscá la canción, escuchá un pedacito y sumala. Una por persona.',
       gracias: 'ya está en la lista.',
     },
+    /** C · Cápsula del tiempo (2026-12-21): las fotos de Tiana de chica.
+        D-116 · La sección se carga recién al entrar; fotos en /media/capsula/
+        (WebP, ≤ 60 KB c/u). `pie` vacío = no se muestra pie. */
+    capsula: {
+      nav: 'La memoria',
+      eyebrow: 'Cápsula del tiempo',
+      titulo: 'Mi cápsula del tiempo',
+      fotos: [
+        { src: '/media/capsula/01.webp', alt: 'Tiana de chica', pie: '' },
+        { src: '/media/capsula/02.webp', alt: 'Tiana de chica', pie: '' },
+        { src: '/media/capsula/03.webp', alt: 'Tiana de chica', pie: '' },
+        { src: '/media/capsula/04.webp', alt: 'Tiana de chica', pie: '' },
+        { src: '/media/capsula/05.webp', alt: 'Tiana de chica', pie: '' },
+        { src: '/media/capsula/06.webp', alt: 'Tiana de chica', pie: '' },
+        { src: '/media/capsula/07.webp', alt: 'Tiana de chica', pie: '' },
+        { src: '/media/capsula/08.webp', alt: 'Tiana de chica', pie: '' },
+        { src: '/media/capsula/09.webp', alt: 'Tiana de chica', pie: '' },
+        { src: '/media/capsula/10.webp', alt: 'Tiana de chica', pie: '' },
+        { src: '/media/capsula/11.webp', alt: 'Tiana hoy', pie: 'De acá vengo. Te espero el 6 de febrero.' },
+      ],
+    },
     /** E1 · Confirmación de asistencia (pedido del usuario, 2026-12-20).
         Se pide nombre y apellido, y sólo "¿venís? sí/no". Sin teléfono ni mail. */
     estrella: {

@@ -1,0 +1,147 @@
+/* C · Cápsula del tiempo (D-116). El carrusel es scroll-snap nativo. */
+.cap {
+  width: 100%;
+  max-width: 420px;
+  margin: 18px auto 0;
+}
+
+.cap-pista {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  border-radius: 14px;
+  outline: none;
+  /* El foco visible va en la pista (ver global.css), no en cada foto. */
+}
+.cap-pista::-webkit-scrollbar {
+  display: none;
+}
+
+.cap-foto {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.cap-abrir {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: zoom-in;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  width: 100%;
+}
+.cap-abrir img {
+  display: block;
+  max-width: 100%;
+  max-height: 48vh;
+  border-radius: 12px;
+  box-shadow: 0 10px 34px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(226, 232, 240, 0.12);
+  /* Fuerza el suavizado en las fotos chicas al agrandarse. */
+  object-fit: contain;
+}
+
+.cap-pie {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.05rem, 4.2vw, 1.3rem);
+  line-height: 1.25;
+  color: rgba(226, 232, 240, 0.88);
+  text-align: center;
+  padding: 0 12px;
+}
+
+.cap-ctrl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.cap-flecha {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(226, 232, 240, 0.28);
+  background: rgba(11, 19, 43, 0.5);
+  color: var(--c-star);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.cap-flecha:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.cap-contador {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  color: rgba(226, 232, 240, 0.8);
+  min-width: 58px;
+  text-align: center;
+}
+
+.cap-puntos {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 8px;
+}
+.cap-puntos i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(226, 232, 240, 0.28);
+}
+.cap-puntos i.is-activo {
+  background: var(--c-cyan);
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.7);
+}
+
+/* Zoom: la foto a su tamaño real, sin recortar. */
+.cap-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(3, 4, 10, 0.94);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 18px;
+  backdrop-filter: blur(6px);
+}
+.cap-zoom img {
+  max-width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.cap-cerrar {
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 232, 240, 0.35);
+  background: rgba(11, 19, 43, 0.7);
+  color: var(--c-star);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+}

@@ -412,6 +412,20 @@ export default function Mapa({
           {p.musica.nav}
         </span>
       </button>
+
+      {/* 🔮 La memoria — la cápsula del tiempo (C3, D-116): un astro dorado
+          chico en el hueco entre la Luna y Saturno. */}
+      <button
+        type="button"
+        data-vista="capsula"
+        className={`cuerpo memoria ${
+          saliendo === 'capsula' || llegando === 'capsula' ? 'is-elegido' : ''
+        } ${enCasa === 'capsula' ? 'en-casa' : ''}`}
+        onClick={(e) => viajar('capsula', e.currentTarget)}
+      >
+        <span className="astro" aria-hidden="true" />
+        <span className="astro-nombre">{p.capsula.nav}</span>
+      </button>
     </section>
   )
 }

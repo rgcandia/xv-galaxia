@@ -506,6 +506,27 @@
 }
 
 /* ☄️ COMETA — "La banda sonora" (B1). Cabeza de luz + cola difusa: 0 KB. */
+/* 🔮 La memoria (C3, D-116): astro dorado chico, en el hueco entre la Luna
+   (arriba a la derecha) y Saturno (abajo a la derecha). */
+.memoria {
+  top: 53%;
+  right: 4%;
+}
+
+.memoria .astro {
+  width: clamp(44px, 12vw, 56px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 36% 32%,
+    #fff 0 12%,
+    rgba(255, 209, 102, 0.95) 30%,
+    rgba(255, 150, 90, 0.45) 58%,
+    transparent 76%
+  );
+  box-shadow: 0 0 22px -4px rgba(255, 209, 102, 0.65);
+}
+
 .cometa {
   top: 25%;
   left: 5%;

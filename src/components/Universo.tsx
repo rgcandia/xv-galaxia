@@ -3,10 +3,11 @@ import { recordarSalida } from '../lib/rincon'
 import { evento } from '../evento'
 import Confirmacion from './Confirmacion'
 import Musica from './Musica'
+import Capsula from './Capsula'
 import Asterismo, { ASTERISMO } from './Asterismo'
 import './universo.css'
 
-export type Vista = 'mapa' | 'cuando' | 'vestimenta' | 'regalos' | 'confirmar' | 'musica'
+export type Vista = 'mapa' | 'cuando' | 'vestimenta' | 'regalos' | 'confirmar' | 'musica' | 'capsula'
 
 /* S8-b · El cuerpo que vuela y el cuerpo que queda de fondo son EL MISMO:
    mismo `.astro`, mismas capas, mismo terminador. Si el del rincón fuera una
@@ -20,6 +21,7 @@ const CUERPO: Record<Vista, string> = {
   regalos: 'saturno',
   confirmar: 'constelacion',
   musica: 'cometa',
+  capsula: 'cometa',
 }
 
 function Titulo({ eyebrow, children }: { eyebrow: string; children: React.ReactNode }) {
@@ -113,7 +115,7 @@ export default function Universo({
     window.setTimeout(onVolver, 380)
   }
 
-  const { nucleo, orbita, senal, estrella, musica } = evento.secciones
+  const { nucleo, orbita, senal, estrella, musica, capsula } = evento.secciones
 
   /** R2 · Antes el fallo se tragaba en silencio: el botón quedaba en «Copiar alias»
       y el invitado no sabía si había copiado. Ahora avisa y señala el alias. */
@@ -221,6 +223,12 @@ export default function Universo({
           </>
         )}
 
+        {vista === 'capsula' && (
+          <>
+            <Titulo eyebrow={capsula.eyebrow}>{capsula.titulo}</Titulo>
+            <Capsula />
+          </>
+        )}
         {vista === 'regalos' && (
           <>
             <Titulo eyebrow={senal.eyebrow}>{senal.titulo}</Titulo>

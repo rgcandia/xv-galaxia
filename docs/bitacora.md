@@ -5,6 +5,7 @@
 
 | Fecha | Qué | Commit |
 |---|---|---|
+| 2026-12-21 | **Cápsula del tiempo `C0–C3` (`D-116`).** 11 fotos WebP (~490 KB) en `public/media/capsula/`, datos en `evento.ts`, sección `Capsula.tsx` + `capsula.css` (scroll-snap, flechas 44 px, contador `aria-live`, zoom con Esc), 6º destino *La memoria* en el mapa. Verificado a 390×844: 6 cuerpos sin solaparse, `2 / 11` al siguiente, zoom abre/cierra, vuelta al mapa, 0 desborde, sólo 3 fotos cargadas al entrar. | _(c)_ |
 | 2026-12-21 | **Plan de la cápsula del tiempo (propuesto, sin código).** `docs/plan-capsula-2026-12-21.md`: 11 fotos medidas (1 de 1600×1066 y diez de 636–1280 px), opción A (destino *La memoria* con carrusel scroll-snap, pie por año, cierre con la foto grande + ¿Venís?), tramos `C0`–`C4`, tope ≤ 600 KB y carga sólo al entrar. | _(docs)_ |
 | 2026-12-21 | **Descargas Excel (`D-115`).** `servidor/xlsx.mjs` (ZIP + XML, sin deps) y rutas `/admin/lista.xlsx` y `/admin/musica.xlsx`; botones Excel antes que CSV en el panel. Probado de punta a punta con una confirmación y un tema de prueba (ya borrados: `cielo` en 0), sin llave → 404. | `cb31cdc` |
 | 2026-12-21 | **Backend reseteado y revisado.** Datos en cero (`rsvp.json` 0 personas, `musica.json` 0 temas) · servicio `xv-galaxia-api` recargado con `ORIGENES` + `127.0.0.1:5199` · `xv-galaxia-backup.timer` diario 04:30 (systemd user, node explícito del nvm) probado OK · verificado: `/salud`, `/api/cielo` `{0,0}`, `/admin` 404 sin llave / 200 con llave y 0 filas, CSVs vacíos con cabecera, RSVP inválido → 400. | `f8ed47f` |
