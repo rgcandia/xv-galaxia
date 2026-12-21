@@ -1,0 +1,7 @@
+[Unit]
+Description=Backup diario de los datos de la invitacion (rsvp + musica)
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/proyectos/xv-galaxia
+ExecStart=/home/tic/.nvm/versions/node/v22.23.1/bin/node servidor/backup.mjs
