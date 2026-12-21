@@ -77,6 +77,9 @@ export default function Confirmacion() {
           className="estrella-form"
           onSubmit={(e) => {
             e.preventDefault()
+            /* R4-b · Enter en el formulario = la acción principal («Sí, voy»),
+               como en cualquier form. Antes no hacía nada. */
+            if (!enviando) confirmar('si')
           }}
         >
           <p className="dato-chico">{sec.texto}</p>

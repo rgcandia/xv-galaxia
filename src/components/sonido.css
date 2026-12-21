@@ -16,7 +16,7 @@
   backdrop-filter: blur(12px);
   color: rgba(226, 232, 240, 0.72);
   font-family: var(--font-ui);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   cursor: pointer;

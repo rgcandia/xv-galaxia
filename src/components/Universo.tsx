@@ -26,7 +26,9 @@ function Titulo({ eyebrow, children }: { eyebrow: string; children: React.ReactN
   return (
     <>
       <p className="s-eyebrow">{eyebrow}</p>
-      <h2 className="s-titulo">{children}</h2>
+      <h2 className="s-titulo" tabIndex={-1}>
+        {children}
+      </h2>
     </>
   )
 }
@@ -75,6 +77,15 @@ export default function Universo({
       raiz.style.removeProperty('--alto-vista')
     }
   }, [])
+
+  /* R4-b · Al entrar a la sección el foco va al título: el lector de pantalla
+     anuncia dónde estás y el teclado no queda en un botón que ya no existe. */
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      document.querySelector<HTMLElement>('.universo .s-titulo')?.focus({ preventScroll: true })
+    }, 60)
+    return () => window.clearTimeout(t)
+  }, [vista])
 
   /* S9 · La vuelta empieza acá: la sección se apaga (el texto primero, el cielo
      después) y el planeta del rincón queda solo sobre `#03040a`. Ese es

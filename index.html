@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
     />
     <meta name="theme-color" content="#0B132B" />
     <!-- Icono de la pestaña: estrella de 4 puntas dorada sobre azul noche (SVG; respaldo PNG para iOS) -->
@@ -38,6 +38,12 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- R4-b · sin JavaScript no hay invitación: al menos se avisa -->
+    <noscript>
+      <p style="margin:0;padding:24px;font-family:system-ui,sans-serif;font-size:16px;line-height:1.5;color:#e2e8f0;background:#03040a">
+        Esta invitación necesita JavaScript para verse. Activalo en tu navegador y volvé a abrir el link.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

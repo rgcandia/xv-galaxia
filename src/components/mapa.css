@@ -126,7 +126,7 @@
 
 .mapa-eyebrow {
   margin: 0;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.34em;
   text-transform: uppercase;
   color: rgba(0, 240, 255, 0.72);
@@ -176,10 +176,10 @@
 }
 
 .astro-nombre {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(226, 232, 240, 0.75);
+  color: rgba(226, 232, 240, 0.8);
   white-space: nowrap;
 }
 

@@ -92,3 +92,28 @@ body {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* R4-b · Foco visible para teclado en todo el sitio (antes sólo en el CTA,
+   los links del mapa y los inputs). */
+:focus-visible {
+  outline: 2px solid var(--c-cyan);
+  outline-offset: 3px;
+}
+/* El título recibe el foco al cambiar de sección, pero no es un control:
+   no lleva anillo. */
+.s-titulo:focus {
+  outline: none;
+}
+/* R4-a · WCAG 2.5.5 · toda caja táctil mide al menos 44 px de alto */
+.volver,
+.copiar,
+.cambiar,
+.elegir,
+.escuchar,
+.mapa-link,
+.sonido,
+.skip,
+.estrella-form button,
+.campo input {
+  min-height: 44px;
+}

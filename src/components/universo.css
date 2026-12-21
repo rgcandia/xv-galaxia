@@ -114,7 +114,7 @@
   backdrop-filter: blur(12px);
   color: rgba(226, 232, 240, 0.8);
   font-family: var(--font-ui);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em; /* D-109 · «Volver al universo» es más largo que «Universo» */
   text-transform: uppercase;
   cursor: pointer;
@@ -127,7 +127,7 @@
 
 .s-eyebrow {
   margin: 0 0 10px;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   letter-spacing: 0.34em;
   text-transform: uppercase;
   color: rgba(0, 240, 255, 0.75);
@@ -194,7 +194,7 @@
   padding: 11px 20px;
   border-radius: 999px;
   border: 1px solid rgba(0, 240, 255, 0.42);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--c-cyan);
@@ -255,8 +255,8 @@
 .tema-artista {
   margin: 2px 0 0;
   overflow: hidden;
-  color: rgba(226, 232, 240, 0.55);
-  font-size: 0.72rem;
+  color: rgba(226, 232, 240, 0.7);
+  font-size: 0.75rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -275,7 +275,7 @@
   border-radius: 50%;
   background: rgba(11, 19, 43, 0.5);
   color: var(--c-cyan);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   cursor: pointer;
 }
 
@@ -302,7 +302,7 @@
   background: none;
   color: var(--c-cyan);
   font-family: var(--font-ui);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   cursor: pointer;
@@ -331,10 +331,10 @@
 .campo span {
   display: block;
   margin-bottom: 5px;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(226, 232, 240, 0.55);
+  color: rgba(226, 232, 240, 0.7);
 }
 
 .campo input {
@@ -379,14 +379,14 @@
   background: none;
   color: var(--c-cyan);
   font-family: var(--font-ui);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   cursor: pointer;
 }
 
 .respuestas button.no {
-  color: rgba(226, 232, 240, 0.6);
+  color: rgba(226, 232, 240, 0.7);
   border-bottom-color: var(--glass-brd);
 }
 
@@ -407,13 +407,13 @@
   margin-top: 14px;
   font-size: 0.78rem;
   letter-spacing: 0.1em;
-  color: rgba(226, 232, 240, 0.45);
+  color: rgba(226, 232, 240, 0.66);
 }
 
 .cambiar {
   margin-top: 18px;
-  font-size: 0.62rem;
-  color: rgba(226, 232, 240, 0.55);
+  font-size: 0.75rem;
+  color: rgba(226, 232, 240, 0.7);
   border-bottom-color: var(--glass-brd);
 }
 
@@ -422,7 +422,7 @@
    botón y parecía parte del alias. */
 .rotulo {
   margin: 20px 0 0;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: rgba(226, 232, 240, 0.62);
@@ -453,7 +453,7 @@
   background: rgba(255, 255, 255, 0.06);
   color: var(--c-star);
   font-family: var(--font-ui);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   cursor: pointer;
@@ -472,13 +472,13 @@
   text-align: center;
   font-size: 0.78rem;
   letter-spacing: 0.1em;
-  color: rgba(226, 232, 240, 0.45);
+  color: rgba(226, 232, 240, 0.66);
 }
 
 .pie-nota {
   margin-top: 6px;
-  font-size: 0.72rem;
-  color: rgba(226, 232, 240, 0.3);
+  font-size: 0.75rem;
+  color: rgba(226, 232, 240, 0.66);
 }
 
 /* --- Navegación flotante ------------------------------------------------- */
@@ -502,7 +502,7 @@
   padding: 9px 16px;
   border-radius: 999px;
   font-family: var(--font-ui);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgba(226, 232, 240, 0.72);
