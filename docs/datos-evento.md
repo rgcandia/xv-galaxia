@@ -43,7 +43,7 @@ Los tres habituales para unos 15:
 
 **Decidido por el usuario (2026-12-21, `D-107`):** **Elegante sport**, cualquier color **salvo azul
 noche y plateado** (Tiana va de azul noche y plateado). En el sitio: `orbita.estilo` = `Elegante sport` y
-`orbita.texto` = `Yo voy de azul noche y plateado. Elegí cualquier color, menos esos dos.` (`D-110`)
+`orbita.texto` = `Yo voy de azul noche y plateado: ese look lo reservo yo, la cumpleañera. Elegí cualquier otro color.` (`D-110`)
 
 ## Regalos — alias
 

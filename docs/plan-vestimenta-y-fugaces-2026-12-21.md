@@ -1,6 +1,6 @@
 # Plan · Vestimenta (texto) + estrellas fugaces en las secciones — 2026-12-21
 
-> **Estado: PROPUESTO** — sin código hasta el OK (D-12).
+> **Estado: ✅ EJECUTADO V1 + U1 (2026-12-21, D-118 / D-119)** — texto A y fugaces en calma.
 
 ## V1 · Texto de vestimenta
 
