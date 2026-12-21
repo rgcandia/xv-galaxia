@@ -44,7 +44,7 @@ export default function Universo({
   onVolver: () => void
   alPrevio?: (sonandoPrevio: boolean) => void
 }) {
-  const [copiado, setCopiado] = useState(false)
+  const [copiado, setCopiado] = useState<'ok' | 'error' | null>(null)
   const [saliendo, setSaliendo] = useState(false)
   const saliendoRef = useRef(false)
 
@@ -104,14 +104,16 @@ export default function Universo({
 
   const { nucleo, orbita, senal, estrella, musica } = evento.secciones
 
+  /** R2 · Antes el fallo se tragaba en silencio: el botón quedaba en «Copiar alias»
+      y el invitado no sabía si había copiado. Ahora avisa y señala el alias. */
   async function copiarAlias() {
     try {
       await navigator.clipboard.writeText(evento.regalos.alias)
-      setCopiado(true)
-      window.setTimeout(() => setCopiado(false), 1800)
+      setCopiado('ok')
     } catch {
-      /* si el navegador no deja copiar, el alias igual está a la vista */
+      setCopiado('error')
     }
+    window.setTimeout(() => setCopiado(null), 2600)
   }
 
   return (
@@ -217,7 +219,7 @@ export default function Universo({
               <p className="rotulo">Alias</p>
               <p className="alias">{evento.regalos.alias}</p>
               <button className="copiar" onClick={copiarAlias} type="button">
-                {copiado ? 'Copiado ✓' : 'Copiar alias'}
+                {copiado === 'ok' ? 'Copiado ✓' : copiado === 'error' ? 'Copialo a mano ↑' : 'Copiar alias'}
               </button>
               {/* D-109 · «Titular» como rótulo: antes decía «a nombre de Thian The GC»
                   suelto debajo del botón y no se leía como titular de la cuenta. */}

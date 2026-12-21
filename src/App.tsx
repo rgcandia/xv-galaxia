@@ -11,8 +11,10 @@ import './styles/portada.css'
    no manda Content-Length, así que el progreso se mide contra estos números. */
 const PESOS_IMG: Array<[string, number]> = [
   ['/media/galaxia-mobile.avif', 53746],
-  ['/media/luna.avif', 22965],
-  ['/media/jupiter.avif', 6495],
+  // R2 · pesos reales medidos el 2026-12-21 (antes 22 965 y 6 495: la barra
+  // declaraba ~80 KB menos de los que descarga y llegaba al 100 % antes de tiempo)
+  ['/media/luna.avif', 91838],
+  ['/media/jupiter.avif', 16325],
   ['/media/poster.webp', 24134],
   ['/media/saturno.webp', 4486],
 ]
@@ -25,6 +27,22 @@ export default function App() {
   /* S9 · La vuelta: al salir de una sección se recuerda de cuál, para que el
      mapa sepa qué cuerpo tiene que volar desde el rincón hasta su lugar. */
   const [volverDe, setVolverDe] = useState<Vista | null>(null)
+
+  /* R3 · El «atrás» del navegador (Android, gesto de Safari) vuelve al mapa.
+     El estado actual vive en un ref para que el listener, montado una sola vez,
+     lea siempre la vista vigente. */
+  const vistaRef = useRef<Vista>(vista)
+  vistaRef.current = vista
+  useEffect(() => {
+    const alAtras = () => {
+      const v = vistaRef.current
+      if (v === 'mapa') return
+      setVolverDe(v)
+      setVista('mapa')
+    }
+    window.addEventListener('popstate', alAtras)
+    return () => window.removeEventListener('popstate', alAtras)
+  }, [])
   /* El aterrizaje blanco es para coser el flash del video con la escena: una
      sola vez. Sin esto, cada vuelta al mapa re-disparaba el destello. */
   const [yaEntro, setYaEntro] = useState(false)
@@ -407,6 +425,13 @@ export default function App() {
           onIr={(v) => {
             setYaEntro(true)
             setVista(v)
+            /* R3 · cada sección deja una entrada en el historial para que
+               «atrás» del navegador vuelva al mapa en vez de sacarte del sitio */
+            try {
+              history.pushState({ vista: v }, '')
+            } catch {
+              /* navegador sin history API: el botón de la app sigue andando */
+            }
           }}
           volverDe={volverDe}
         />
@@ -414,6 +439,17 @@ export default function App() {
         <Universo
           vista={vista}
           onVolver={() => {
+            /* R3 · si la entrada actual es la sección, se deshace con back():
+               el botón de la app y «atrás» del navegador hacen lo mismo y el
+               historial no crece */
+            if (history.state && (history.state as { vista?: string }).vista) {
+              try {
+                history.back()
+                return
+              } catch {
+                /* sin history: sigue el camino directo */
+              }
+            }
             setVolverDe(vista)
             setVista('mapa')
           }}

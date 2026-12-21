@@ -15,6 +15,11 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+# R2 · og.jpg es la miniatura que agarra WhatsApp al compartir: si queda 7 días
+# en caché, un cambio de imagen se ve recién la semana siguiente. Sin caché.
+/media/og.jpg
+  Cache-Control: public, max-age=0, must-revalidate
+
 /media/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
