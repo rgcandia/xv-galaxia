@@ -180,6 +180,7 @@ export default function Universo({
               <div className="linea" />
               <p className="dato-medio">{nucleo.hora}</p>
               <p className="dato-chico">{nucleo.recepcion}</p>
+              <p className="dato-chico">{nucleo.entrada}</p>
             </div>
 
             <div className="card">

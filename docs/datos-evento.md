@@ -1,7 +1,7 @@
 # Datos del evento
 
 > **Estado:** 🟡 provisional — el usuario dijo *"por ahora pongamos eso, después cambia"* (2026-11-21).
-> **Fecha:** 2026-12-21 (fecha 6/2, dress code y hora `12:00 hs` provisoria; `D-106`/`D-107`/`D-108`)
+> **Fecha:** 2026-12-21 (fecha 6/2, dress code y **hora `21:00 hs`, Tiana entra 22:30 hs**; `D-106`/`D-107`/`D-121`)
 > **Manda:** este doc para el contenido; el [plan](plan-invitacion-xv-2026-11-21.md) para el cómo.
 > ⚠️ **Nada de esto se hardcodea en el código**: en `F1-b` se vuelca a un único archivo `src/evento.ts`.
 
@@ -10,7 +10,7 @@
 | **Nombre completo** | Tiana Anahí González Candia | 🟡 provisional ("por ahí cambia") |
 | **Cómo le dicen** | _(falta)_ | ⬜ |
 | **Fecha de la fiesta** | **6 de febrero** (2027) — cae **sábado** | ✅ pedido del usuario 2026-12-21 (`D-106`) |
-| **Hora** | **12:00 hs** (mediodía) · recepción desde las 11:30 hs | 🟡 provisional — el usuario: *"por ahora 12 hs al mediodía, después lo cambiamos"* (`D-108`) |
+| **Hora** | **21:00 hs** · recepción desde las 21:00 hs · **Tiana entra a las 22:30 hs** | ✅ confirmada (2026-12-21, `D-121`) |
 | **Lugar** | **La Teresa Eventos** | ✅ cargado en `evento.ts` (D2, 2026-12-20) |
 | **Dirección + Maps** | **Calle 237, B1629 Pilar Centro, Pcia. de Buenos Aires** — ficha de Google Maps "La Teresa Eventos" · pin ✅ **confirmado por el usuario** (2026-12-21) | ✅ |
 | **Dress code** | **Elegante sport** — cualquier color, salvo **azul noche** y **plateado**; Tiana va de **azul noche y plateado** (`D-110`) | ✅ pedido del usuario 2026-12-21 (`D-107`) |
@@ -23,8 +23,7 @@
 
 - **"Mis 15"** va como título; el nombre completo se usa en el sobre de apertura y en el `og:title`.
 - **Fecha:** el usuario pidió **el 6 de febrero de 2027** (2026-12-21, `D-106`), que cae **sábado**.
-  (El 2 de febrero caía martes.) La **hora** queda en **12:00 hs** (recepción 11:30 hs) como **provisoria**
-  hasta que el usuario confirme el horario real (`D-108`).
+  (El 2 de febrero caía martes.) La **hora** quedó confirmada el 2026-12-21: **21:00 hs** (recepción desde las 21:00) y **Tiana entra a las 22:30 hs** (`D-121`).
 - **El lugar es placeholder a propósito**: se usa "Salón Cosmos, Av. Siempre Viva 742" en las pruebas y
   se cambia por el real. Nunca publicar con el placeholder.
 
